@@ -354,7 +354,7 @@ body{
   display: flex; gap: 60px;
   animation: ticker-scroll 25s linear infinite;
   white-space: nowrap;
-  font-size: 10px; letter-spacing: 0.08em;
+  font-size:11px; letter-spacing: 0.08em;
   color: var(--blue);
 }
 
@@ -422,7 +422,7 @@ body{
 
 [data-fun="true"] .ctrl-name {
   color: var(--text-2);
-  font-size: 10px;
+  font-size:11px;
   letter-spacing: 0.05em;
 }
 
@@ -468,7 +468,7 @@ input[type="range"]::-moz-range-thumb{
 .freq{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:8px; }
 .freq-btn{
   padding:7px 4px; background:var(--surface2); border:1px solid var(--border);
-  border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:10px;
+  border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:11px;
   color:var(--text-2); cursor:pointer; text-align:center; transition:all 0.12s;
 }
 .freq-btn.active{ background:var(--blue-dim); border-color:var(--blue-mid); color:var(--blue); }
@@ -526,7 +526,7 @@ input[type="range"]::-moz-range-thumb{
 }
 
 .stat-label{
-  font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.1em;
+  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em;
   text-transform:uppercase; color:var(--text-3); margin-bottom:6px;
 }
 .stat.accent .stat-label{ color:rgba(22,199,132,0.6); }
@@ -553,7 +553,7 @@ input[type="range"]::-moz-range-thumb{
   border-radius:var(--radius);
 }
 .ticker-item{ display:flex; align-items:center; gap:5px; }
-.ticker-key{ font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.07em; color:var(--text-3); text-transform:uppercase; }
+.ticker-key{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.07em; color:var(--text-3); text-transform:uppercase; }
 .ticker-val{ font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; }
 .ticker-val.up{ color:var(--green); }
 .ticker-val.neu{ color:var(--text-2); }
@@ -570,7 +570,7 @@ input[type="range"]::-moz-range-thumb{
    CHART
 ═══════════════════════════════════════════ */
 .legend{ display:flex; gap:14px; margin-bottom:10px; }
-.legend-item{ display:flex; align-items:center; gap:5px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-3); }
+.legend-item{ display:flex; align-items:center; gap:5px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-3); }
 .legend-sq{ width:9px; height:9px; border-radius:2px; flex-shrink:0; }
 
 .chart-wrap{ position:relative; width:100%; height:190px; }
@@ -593,7 +593,7 @@ input[type="range"]::-moz-range-thumb{
   padding:11px 18px; border-bottom:1px solid var(--border);
 }
 .table-title{ font-size:11px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2); }
-.table-badge{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-3); }
+.table-badge{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-3); }
 .table-scroll{ max-height:280px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--surface3) transparent; }
 
 [data-fun="true"] .table-panel{
@@ -604,7 +604,7 @@ input[type="range"]::-moz-range-thumb{
 
 table{ width:100%; border-collapse:collapse; }
 thead th{
-  padding:8px 18px; font-family:'JetBrains Mono',monospace; font-size:9px;
+  padding:8px 18px; font-family:'JetBrains Mono',monospace; font-size:11px;
   letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3);
   text-align:right; background:var(--surface); border-bottom:1px solid var(--border);
   position:sticky; top:0;
@@ -616,7 +616,7 @@ tbody tr:last-child{ border-bottom:none; }
 tbody tr:nth-child(5n){ background:var(--surface2); }
 tbody tr:nth-child(5n):hover{ background:var(--surface3); }
 tbody td{ padding:8px 18px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-2); text-align:right; }
-tbody td:first-child{ text-align:left; color:var(--text-3); font-size:10px; }
+tbody td:first-child{ text-align:left; color:var(--text-3); font-size:11px; }
 tbody td.up{ color:var(--green); }
 tbody td.tot{ color:var(--text); font-weight:500; }
 
@@ -653,7 +653,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 
 .edu-hero-tag{
   display:inline-flex; align-items:center; gap:6px;
-  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
   color:var(--blue); background:var(--blue-dim); border:1px solid var(--blue-mid);
   border-radius:4px; padding:3px 9px; margin-bottom:14px;
 }
@@ -684,7 +684,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .level-tab.active-l400{ background:var(--purple-dim); border-color:rgba(139,92,246,0.3);          color:var(--purple); }
 .level-tab.active-all { background:var(--surface3);   border-color:var(--border2);                color:var(--text);   }
 
-[data-fun="true"] .level-tab { border-radius:0; font-size:10px; letter-spacing:0.05em; }
+[data-fun="true"] .level-tab { border-radius:0; font-size:11px; letter-spacing:0.05em; }
 [data-fun="true"] .level-tab.active-l100 { box-shadow:0 0 10px rgba(0,229,255,0.3); }
 [data-fun="true"] .level-tab.active-l200 { box-shadow:0 0 10px rgba(57,255,20,0.3); }
 [data-fun="true"] .level-tab.active-l300 { box-shadow:0 0 10px rgba(255,204,0,0.3); }
@@ -720,7 +720,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .card-icon{ width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
 .card-meta{ flex:1; }
 .card-level{
-  font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.12em;
+  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em;
   text-transform:uppercase; border-radius:3px; padding:2px 6px; margin-bottom:5px; display:inline-block;
 }
 .l100{ background:var(--blue-dim);   color:var(--blue);   border:1px solid var(--blue-mid); }
@@ -826,7 +826,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 }
 .footer-note{ font-size:11px; color:var(--text-3); line-height:1.6; }
 .footer-note strong{ color:var(--red); font-weight:500; }
-.footer-brand{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-3); }
+.footer-brand{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-3); }
 .footer-brand span{ color:var(--blue); }
 
 [data-fun="true"] .footer-brand span{ text-shadow:0 0 6px var(--blue); }
@@ -842,7 +842,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .tool-hero-left{}
 .tool-hero-tag{
   display:inline-flex; align-items:center; gap:6px;
-  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
   color:var(--blue); background:var(--blue-dim); border:1px solid var(--blue-mid);
   border-radius:4px; padding:3px 9px; margin-bottom:10px;
 }
@@ -859,7 +859,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .four-col{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
 @media(max-width:680px){ .four-col{ grid-template-columns:repeat(2,1fr); } }
 
-.sub-label{ font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3); margin-bottom:6px; }
+.sub-label{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3); margin-bottom:6px; }
 .big-num{ font-family:'JetBrains Mono',monospace; font-size:clamp(16px,2.5vw,22px); font-weight:500; line-height:1; color:var(--text); }
 .big-num.green{ color:var(--green); }
 .big-num.amber{ color:var(--amber); }
@@ -890,7 +890,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .holding-name{ flex:1; font-weight:500; color:var(--text); font-size:13px; }
 .holding-value{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--blue); width:90px; text-align:right; }
 .holding-cat{
-  font-size:10px; padding:2px 6px; border-radius:3px;
+  font-size:11px; padding:2px 6px; border-radius:3px;
   background:var(--surface3); color:var(--text-3);
   white-space:nowrap; width:72px; text-align:center;
 }
@@ -957,7 +957,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 
 .pct-table{ width:100%; border-collapse:collapse; font-size:12px; }
 .pct-table td{ padding:7px 14px; border-bottom:1px solid var(--border); }
-.pct-table td:first-child{ color:var(--text-3); font-family:'JetBrains Mono',monospace; font-size:10px; }
+.pct-table td:first-child{ color:var(--text-3); font-family:'JetBrains Mono',monospace; font-size:11px; }
 .pct-table td:last-child{ text-align:right; font-family:'JetBrains Mono',monospace; color:var(--text); font-weight:500; }
 
 /* ─── Fee / Tax ─── */
@@ -969,7 +969,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .fee-card.best{ border-color:var(--green-mid); background:var(--green-dim); }
 .fee-card.worst{ border-color:rgba(229,57,43,0.25); background:var(--red-dim); }
 .fee-card-name{ font-size:11px; font-weight:500; color:var(--text-2); margin-bottom:4px; }
-.fee-card-pct{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-3); margin-bottom:10px; }
+.fee-card-pct{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-3); margin-bottom:10px; }
 .fee-card-val{ font-family:'JetBrains Mono',monospace; font-size:clamp(14px,2vw,18px); font-weight:500; color:var(--text); line-height:1; }
 .fee-card.best .fee-card-val{ color:var(--green); }
 .fee-card.worst .fee-card-val{ color:var(--red); }
@@ -977,12 +977,78 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .fee-card.worst .fee-card-loss{ color:var(--red); }
 [data-fun="true"] .fee-card.best{ box-shadow:0 0 10px rgba(57,255,20,0.2); }
 [data-fun="true"] .fee-card.worst{ box-shadow:0 0 10px rgba(255,0,110,0.15); }
+
+/* Contrast and keyboard accessibility — shared across all screens and modes. */
+[data-theme="dark"] {
+  --text:#f1f5fc; --text-2:#c9d5e6; --text-3:#aebdd2;
+  --control-border:#8293ac; --on-accent:#0e1219; --border:#39465c; --border2:#56667e;
+  --teal:#72e1db; --pink:#ff9dce;
+  --blue:#8bbcff; --blue-dim:#8bbcff1f; --blue-mid:#8bbcff47;
+  --green:#6de6ae; --green-dim:#6de6ae1f; --green-mid:#6de6ae47;
+  --red:#ff9b93; --red-dim:#ff9b931f; --red-mid:#ff9b9347;
+  --amber:#ffd17a; --amber-dim:#ffd17a1f; --amber-mid:#ffd17a47;
+  --purple:#c6abff; --purple-dim:#c6abff1f; --purple-mid:#c6abff47;
+}
+[data-theme="light"] {
+  --text:#172033; --text-2:#35445a; --text-3:#4b5b72;
+  --control-border:#66778d; --on-accent:#ffffff; --border:#c2cbd8; --border2:#8998ad;
+  --teal:#07635e; --pink:#9b2262;
+  --blue:#174eaa; --blue-dim:#174eaa1f; --blue-mid:#174eaa47;
+  --green:#11613d; --green-dim:#11613d1f; --green-mid:#11613d47;
+  --red:#a52621; --red-dim:#a526211f; --red-mid:#a5262147;
+  --amber:#805000; --amber-dim:#8050001f; --amber-mid:#80500047;
+  --purple:#6536aa; --purple-dim:#6536aa1f; --purple-mid:#6536aa47;
+}
+[data-fun="true"] {
+  --text:#e0ffe0; --text-2:#afffe8; --text-3:#8ce8d4;
+  --control-border:#00a8b4; --on-accent:#05050f; --border:#245563; --border2:#44828c;
+  --teal:#72e1db; --pink:#ff9dce;
+  --blue:#00e5ff; --blue-dim:#00e5ff1f; --blue-mid:#00e5ff47;
+  --green:#79ff59; --green-dim:#79ff591f; --green-mid:#79ff5947;
+  --red:#ff81ac; --red-dim:#ff81ac1f; --red-mid:#ff81ac47;
+  --amber:#ffdf70; --amber-dim:#ffdf701f; --amber-mid:#ffdf7047;
+  --purple:#e8a5ff; --purple-dim:#e8a5ff1f; --purple-mid:#e8a5ff47;
+}
+.nav-icon svg { fill:var(--on-accent); }
+.seg-btn.active,.add-btn,.holding-del:hover { color:var(--on-accent); font-weight:600; }
+.stat.accent .stat-label,[data-fun="true"] .stat.accent .stat-label { color:var(--green); }
+[data-fun="true"] .stat-label,[data-fun="true"] .ticker-key,[data-fun="true"] thead th { color:var(--text-2); }
+.freq-btn,.icon-btn,.seg,.add-row input,.add-row select,.holding-del,.level-tab,.tab-strip { border-color:var(--control-border); }
+.freq-btn.active,.level-tab.active-l100,.level-tab.active-l200,.level-tab.active-l300,.level-tab.active-l400 { border-color:currentColor; }
+input[type="range"],[data-fun="true"] input[type="range"] { height:5px; background:var(--control-border); }
+input[type="range"]::-webkit-slider-thumb { width:19px; height:19px; }
+input[type="range"]::-moz-range-thumb { width:19px; height:19px; }
+input::placeholder { color:var(--text-3); opacity:1; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.add-row input:focus-visible,.add-row select:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+.add-btn:hover { opacity:1; box-shadow:0 0 0 2px var(--control-border); }
+[data-fun="true"] .ctrl-val,[data-fun="true"] .nav-brand-name { animation:none; }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
 </style>
 </head>
 <body>
 <div id="root"></div>
 <script type="text/babel">
 const { useState, useEffect, useRef, useCallback } = React;
+const uiColor = name => getComputedStyle(document.documentElement).getPropertyValue('--'+name).trim();
+const chartPalette = () => ({
+  tick:uiColor('text-2'), grid:uiColor('border2'), surface:uiColor('surface'),
+  tooltip:uiColor('surface3'), title:uiColor('text'), body:uiColor('text-2'),
+});
+function refreshChartContrast(){
+  const p=chartPalette();
+  Object.values(Chart.instances).forEach(chart=>{
+    Object.values(chart.options.scales || {}).forEach(axis=>{
+      if(axis.ticks) axis.ticks.color=p.tick;
+      if(axis.grid) axis.grid.color=p.grid;
+      if(axis.border) axis.border.color=p.grid;
+    });
+    const tt=chart.options.plugins?.tooltip;
+    if(tt){tt.backgroundColor=p.tooltip;tt.titleColor=p.title;tt.bodyColor=p.body;tt.borderColor=p.grid;tt.borderWidth=1;}
+    if(chart.config.type==='doughnut') chart.data.datasets.forEach(d=>{d.borderColor=p.surface;});
+    chart.update('none');
+  });
+}
 
 /* ─────────────────────────────────────────
    FUN TEXT TRANSLATIONS
@@ -1255,7 +1321,7 @@ function Slider({ label, min, max, step, value, onChange, display, fun }){
 /* ─────────────────────────────────────────
    CALCULATOR PAGE
 ───────────────────────────────────────── */
-function CalculatorPage({ fun }){
+function CalculatorPage({ fun, theme }){
   const [principal,setPrincipal] = useState(5000);
   const [rate,setRate]           = useState(7);
   const [years,setYears]         = useState(20);
@@ -1275,16 +1341,11 @@ function CalculatorPage({ fun }){
   const multiplier  = (finalBal/totalInvest).toFixed(2);
   const cagr        = ((Math.pow(finalBal/totalInvest,1/years)-1)*100).toFixed(1);
 
-  // Chart colors
-  const C = fun
-    ? { interest:'rgba(57,255,20,0.75)', invested:'rgba(0,229,255,0.4)',
-        tooltip:'#080818', ttBorder:'rgba(0,229,255,0.3)',
-        ttTitle:'rgba(0,229,255,0.5)', ttBody:'#e0ffe0',
-        gridColor:'rgba(0,229,255,0.06)', tickColor:'rgba(0,229,255,0.3)' }
-    : { interest:'rgba(22,199,132,0.7)', invested:'rgba(26,110,240,0.38)',
-        tooltip:'#1a2132', ttBorder:'rgba(255,255,255,0.1)',
-        ttTitle:'rgba(220,228,240,0.5)', ttBody:'#dce4f0',
-        gridColor:'rgba(255,255,255,0.04)', tickColor:'rgba(220,228,240,0.28)' };
+  // Use the same accessible colours as the UI in every mode.
+  const p=chartPalette();
+  const C={interest:uiColor('green'),invested:uiColor('blue'),
+    tooltip:p.tooltip,ttBorder:p.grid,ttTitle:p.title,ttBody:p.body,
+    gridColor:p.grid,tickColor:p.tick};
 
   useEffect(()=>{
     if(!canvasRef.current) return;
@@ -1319,7 +1380,7 @@ function CalculatorPage({ fun }){
             tooltip:{
               backgroundColor:C.tooltip,borderColor:C.ttBorder,borderWidth:1,
               titleColor:C.ttTitle,bodyColor:C.ttBody,
-              titleFont:{family:'JetBrains Mono',size:10},bodyFont:{family:'JetBrains Mono',size:11},
+              titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},
               callbacks:{
                 title:ctx=>`Year ${ctx[0].label.replace('Y','')}`,
                 label:ctx=>` ${ctx.dataset.label}: ${sym}${Math.round(ctx.raw).toLocaleString(locale)}`,
@@ -1327,15 +1388,15 @@ function CalculatorPage({ fun }){
             },
           },
           scales:{
-            x:{stacked:true,grid:{display:false},border:{color:'rgba(255,255,255,0.06)'},
-              ticks:{color:C.tickColor,font:{family:'JetBrains Mono',size:9},autoSkip:true,maxTicksLimit:12}},
+            x:{stacked:true,grid:{display:false},border:{color:uiColor('border2')},
+              ticks:{color:C.tickColor,font:{family:'JetBrains Mono',size:11},autoSkip:true,maxTicksLimit:12}},
             y:{stacked:true,grid:{color:C.gridColor},border:{display:false},
-              ticks:{color:C.tickColor,font:{family:'JetBrains Mono',size:9},callback:v=>fmtK(v,sym)}},
+              ticks:{color:C.tickColor,font:{family:'JetBrains Mono',size:11},callback:v=>fmtK(v,sym)}},
           },
         },
       });
     }
-  },[principal,rate,years,monthly,freq,currency,fun]);
+  },[principal,rate,years,monthly,freq,currency,fun,theme]);
 
   useEffect(()=>()=>{if(chartInst){chartInst.destroy();chartInst=null;}},[]);
 
@@ -1414,11 +1475,11 @@ function CalculatorPage({ fun }){
           </div>
           <div className="legend">
             <div className="legend-item">
-              <span className="legend-sq" style={{background:fun?'rgba(57,255,20,0.75)':'rgba(22,199,132,0.7)'}}></span>
+              <span className="legend-sq" style={{background:'var(--green)'}}></span>
               {fun?'🤑 free money':'Interest earned'}
             </div>
             <div className="legend-item">
-              <span className="legend-sq" style={{background:fun?'rgba(0,229,255,0.5)':'rgba(26,110,240,0.45)',border:fun?'1px solid rgba(0,229,255,0.4)':'1px solid rgba(26,110,240,0.4)'}}></span>
+              <span className="legend-sq" style={{background:'var(--blue)'}}></span>
               {fun?'💸 money put in':'Amount invested'}
             </div>
           </div>
@@ -1603,6 +1664,7 @@ const CAT_COLORS = {
   'Crypto':     '#ff006e','Other':     '#64748b',
 };
 const CAT_LIST   = Object.keys(CAT_COLORS);
+const categoryColor = cat => uiColor(({ETF:'blue',Stocks:'green',Bonds:'amber',Cash:'purple',Property:'teal',Commodities:'red',Crypto:'pink',Other:'text-3'})[cat]||'text-3');
 const SECTOR_LIST= ['Technology','Healthcare','Finance','Consumer','Energy','Industrials','Materials','Utilities','Real Estate','Communication','Global','Government','Cash','Other'];
 
 const DEFAULT_HOLDINGS = [
@@ -1613,7 +1675,7 @@ const DEFAULT_HOLDINGS = [
   {id:5,name:'Cash ISA',             value:2000, cat:'Cash',   sector:'Cash'      },
 ];
 
-function PortfolioPage({ fun }){
+function PortfolioPage({ fun, theme }){
   const [holdings,  setHoldings ] = useState(DEFAULT_HOLDINGS);
   const [nextId,    setNextId   ] = useState(6);
   const [newName,   setNewName  ] = useState('');
@@ -1630,7 +1692,7 @@ function PortfolioPage({ fun }){
   holdings.forEach(h=>{ catMap[h.cat]=(catMap[h.cat]||0)+h.value; });
   const catLabels = Object.keys(catMap);
   const catVals   = catLabels.map(c=>catMap[c]);
-  const catColors = catLabels.map(c=>CAT_COLORS[c]||'#64748b');
+  const catColors = catLabels.map(c=>categoryColor(c));
 
   // Build sector bar data
   const secMap = {};
@@ -1646,27 +1708,27 @@ function PortfolioPage({ fun }){
     if(portCharts.donut){ portCharts.donut.data.labels=catLabels; portCharts.donut.data.datasets[0].data=catVals; portCharts.donut.data.datasets[0].backgroundColor=catColors; portCharts.donut.update('none'); }
     else portCharts.donut=new Chart(donutRef.current,{
       type:'doughnut',
-      data:{labels:catLabels,datasets:[{data:catVals,backgroundColor:catColors,borderWidth:2,borderColor:'var(--surface)'}]},
+      data:{labels:catLabels,datasets:[{data:catVals,backgroundColor:catColors,borderWidth:2,borderColor:uiColor('surface')}]},
       options:{responsive:true,maintainAspectRatio:false,cutout:'65%',animation:false,
-        plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a2132',titleColor:'rgba(220,228,240,0.5)',bodyColor:'#dce4f0',titleFont:{family:'JetBrains Mono',size:10},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.label}: £${Math.round(ctx.raw).toLocaleString('en-GB')} (${((ctx.raw/total)*100).toFixed(1)}%)`}}}},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.label}: £${Math.round(ctx.raw).toLocaleString('en-GB')} (${((ctx.raw/total)*100).toFixed(1)}%)`}}}},
     });
-  },[holdings]);
+  },[holdings,fun,theme]);
 
   useEffect(()=>{
     if(!barRef.current) return;
-    const colors = secLabels.map((_,i)=>`hsl(${(i*47)%360},60%,55%)`);
+    const colors = secLabels.map((_,i)=>uiColor(['blue','green','amber','purple','teal','red','pink','text-3'][i%8]));
     if(portCharts.bar){ portCharts.bar.data.labels=secLabels; portCharts.bar.data.datasets[0].data=secVals; portCharts.bar.data.datasets[0].backgroundColor=colors; portCharts.bar.update('none'); }
     else portCharts.bar=new Chart(barRef.current,{
       type:'bar',
       data:{labels:secLabels,datasets:[{data:secVals,backgroundColor:colors,borderRadius:3}]},
       options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,
-        plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a2132',bodyColor:'#dce4f0',bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` £${Math.round(ctx.raw).toLocaleString('en-GB')} (${((ctx.raw/total)*100).toFixed(1)}%)`}}},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),bodyColor:uiColor('text-2'),bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` £${Math.round(ctx.raw).toLocaleString('en-GB')} (${((ctx.raw/total)*100).toFixed(1)}%)`}}},
         scales:{
-          x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(220,228,240,0.28)',font:{family:'JetBrains Mono',size:9},callback:v=>'£'+(v>=1000?(v/1000).toFixed(0)+'k':v)},border:{display:false}},
-          y:{grid:{display:false},ticks:{color:'rgba(220,228,240,0.35)',font:{family:'JetBrains Mono',size:9}},border:{display:false}},
+          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},callback:v=>'£'+(v>=1000?(v/1000).toFixed(0)+'k':v)},border:{display:false}},
+          y:{grid:{display:false},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11}},border:{display:false}},
         }},
     });
-  },[holdings]);
+  },[holdings,fun,theme]);
 
   useEffect(()=>()=>{Object.values(portCharts).forEach(c=>c.destroy()); portCharts={};},[]);
 
@@ -1707,10 +1769,10 @@ function PortfolioPage({ fun }){
           <div style={{maxHeight:260,overflowY:'auto',scrollbarWidth:'thin',scrollbarColor:'var(--surface3) transparent'}}>
             {holdings.map(h=>(
               <div className="holding-row" key={h.id}>
-                <div style={{width:8,height:8,borderRadius:'50%',background:CAT_COLORS[h.cat]||'#64748b',flexShrink:0}}></div>
+                <div style={{width:8,height:8,borderRadius:'50%',background:categoryColor(h.cat),flexShrink:0}}></div>
                 <div className="holding-name">{h.name}</div>
                 <div className="holding-value">{fmtC(h.value)}</div>
-                <div className="holding-cat" style={{background:CAT_COLORS[h.cat]+'22',color:CAT_COLORS[h.cat]}}>{h.cat}</div>
+                <div className="holding-cat" style={{background:categoryColor(h.cat)+'1f',color:categoryColor(h.cat)}}>{h.cat}</div>
                 <div style={{fontFamily:'JetBrains Mono,monospace',fontSize:10,color:'var(--text-3)',width:42,textAlign:'right'}}>{pct(h.value)}</div>
                 <button className="holding-del" onClick={()=>removeHolding(h.id)}>×</button>
               </div>
@@ -1797,7 +1859,7 @@ function runMC(P, contrib, years, meanPct, stdPct, n){
   return { byYear, finalVals:sims.map(s=>s[years]) };
 }
 
-function MonteCarloPage({ fun }){
+function MonteCarloPage({ fun, theme }){
   const [portVal,  setPortVal ] = useState(50000);
   const [contrib,  setContrib ] = useState(500);
   const [years,    setYears   ] = useState(30);
@@ -1824,18 +1886,18 @@ function MonteCarloPage({ fun }){
   useEffect(()=>{
     if(!result||!canvasRef.current) return;
     const labels = Array.from({length:years+1},(_,i)=>i===0?'Now':`Y${i}`);
-    const thinLine = fun ? 'rgba(0,229,255,0.25)' : 'rgba(26,110,240,0.2)';
-    const midLine  = fun ? 'rgba(0,229,255,0.5)'  : 'rgba(26,110,240,0.45)';
-    const thickLine= fun ? '#00e5ff'               : '#1a6ef0';
-    const fillA    = fun ? 'rgba(0,229,255,0.04)'  : 'rgba(26,110,240,0.04)';
-    const fillB    = fun ? 'rgba(0,229,255,0.08)'  : 'rgba(26,110,240,0.08)';
+    const thinLine = uiColor('text-3');
+    const midLine  = uiColor('teal');
+    const thickLine= uiColor('blue');
+    const fillA    = uiColor('blue')+'0d';
+    const fillB    = uiColor('blue')+'1f';
 
     const datasets = [
-      {label:'95th',data:result.byYear.map(y=>y[95]),borderColor:thinLine,borderWidth:1,borderDash:[3,3],fill:false,pointRadius:0,tension:0.4},
-      {label:'75th',data:result.byYear.map(y=>y[75]),borderColor:midLine,borderWidth:1,fill:'-1',backgroundColor:fillA,pointRadius:0,tension:0.4},
+      {label:'95th',data:result.byYear.map(y=>y[95]),borderColor:thinLine,borderWidth:1.5,borderDash:[3,3],fill:false,pointRadius:0,tension:0.4},
+      {label:'75th',data:result.byYear.map(y=>y[75]),borderColor:midLine,borderWidth:1.75,fill:'-1',backgroundColor:fillA,pointRadius:0,tension:0.4},
       {label:'Median',data:result.byYear.map(y=>y[50]),borderColor:thickLine,borderWidth:2.5,fill:false,pointRadius:0,tension:0.4},
-      {label:'25th',data:result.byYear.map(y=>y[25]),borderColor:midLine,borderWidth:1,fill:'+1',backgroundColor:fillB,pointRadius:0,tension:0.4},
-      {label:'5th',data:result.byYear.map(y=>y[5]),borderColor:thinLine,borderWidth:1,borderDash:[3,3],fill:false,pointRadius:0,tension:0.4},
+      {label:'25th',data:result.byYear.map(y=>y[25]),borderColor:midLine,borderWidth:1.75,fill:'+1',backgroundColor:fillB,pointRadius:0,tension:0.4},
+      {label:'5th',data:result.byYear.map(y=>y[5]),borderColor:thinLine,borderWidth:1.5,borderDash:[3,3],fill:false,pointRadius:0,tension:0.4},
     ];
 
     if(mcChart){ mcChart.data.labels=labels; mcChart.data.datasets=datasets; mcChart.update('none'); }
@@ -1843,13 +1905,13 @@ function MonteCarloPage({ fun }){
       type:'line', data:{labels,datasets},
       options:{responsive:true,maintainAspectRatio:false,animation:false,
         interaction:{mode:'index',intersect:false},
-        plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a2132',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,titleColor:'rgba(220,228,240,0.5)',bodyColor:'#dce4f0',titleFont:{family:'JetBrains Mono',size:10},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),borderColor:uiColor('border2'),borderWidth:1,titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
         scales:{
-          x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(220,228,240,0.28)',font:{family:'JetBrains Mono',size:9},autoSkip:true,maxTicksLimit:12},border:{display:false}},
-          y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(220,228,240,0.28)',font:{family:'JetBrains Mono',size:9},callback:v=>fmtK(v)},border:{display:false}},
+          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},autoSkip:true,maxTicksLimit:12},border:{display:false}},
+          y:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},callback:v=>fmtK(v)},border:{display:false}},
         }},
     });
-  },[result,fun]);
+  },[result,fun,theme]);
 
   useEffect(()=>()=>{if(mcChart){mcChart.destroy();mcChart=null;}},[]);
 
@@ -1924,9 +1986,9 @@ function MonteCarloPage({ fun }){
           </div>
           <div style={{marginBottom:8}}>
             <div className="legend" style={{gap:12}}>
-              <div className="legend-item"><span style={{width:18,height:2,background:fun?'#00e5ff':'#1a6ef0',display:'inline-block',borderRadius:1}}></span>Median</div>
-              <div className="legend-item"><span style={{width:18,height:2,background:fun?'rgba(0,229,255,0.3)':'rgba(26,110,240,0.3)',display:'inline-block',borderRadius:1}}></span>25–75th pct</div>
-              <div className="legend-item"><span style={{width:18,height:1,background:fun?'rgba(0,229,255,0.2)':'rgba(26,110,240,0.2)',display:'inline-block',borderStyle:'dashed'}}></span>5–95th pct</div>
+              <div className="legend-item"><span style={{width:18,height:2,background:'var(--blue)',display:'inline-block',borderRadius:1}}></span>Median</div>
+              <div className="legend-item"><span style={{width:18,height:2,background:'var(--teal)',display:'inline-block',borderRadius:1}}></span>25–75th pct</div>
+              <div className="legend-item"><span style={{width:18,height:1,background:'var(--text-3)',display:'inline-block',borderStyle:'dashed'}}></span>5–95th pct</div>
             </div>
           </div>
           <div className="chart-wrap-lg"><canvas ref={canvasRef}></canvas></div>
@@ -1974,7 +2036,7 @@ function computeFeeSchedule(P, contrib, years, grossReturn, feePct){
   return vals;
 }
 
-function FeeTaxPage({ fun }){
+function FeeTaxPage({ fun, theme }){
   const [tab,      setTab     ] = useState('fee');
   const [portVal,  setPortVal ] = useState(20000);
   const [contrib,  setContrib ] = useState(300);
@@ -2020,7 +2082,7 @@ function FeeTaxPage({ fun }){
 
   useEffect(()=>{
     if(tab!=='fee'||!feeCanvasRef.current) return;
-    const colors = [fun?'#39ff14':'#16c784','#1a6ef0','#f59e0b',fun?'#ff006e':'#e5392b'];
+    const colors = ['green','blue','amber','red'].map(uiColor);
     const datasets = FEE_TIERS.map((t,i)=>({
       label:`${t.name} (${t.fee}%)`,data:schedules[i],
       borderColor:colors[i],borderWidth:i===0?2.5:1.5,
@@ -2031,34 +2093,34 @@ function FeeTaxPage({ fun }){
     else feeChart=new Chart(feeCanvasRef.current,{
       type:'line',data:{labels,datasets},
       options:{responsive:true,maintainAspectRatio:false,animation:false,
-        plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a2132',titleColor:'rgba(220,228,240,0.5)',bodyColor:'#dce4f0',titleFont:{family:'JetBrains Mono',size:10},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
         scales:{
-          x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(220,228,240,0.28)',font:{family:'JetBrains Mono',size:9},autoSkip:true,maxTicksLimit:12},border:{display:false}},
-          y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(220,228,240,0.28)',font:{family:'JetBrains Mono',size:9},callback:v=>fmtK(v)},border:{display:false}},
+          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},autoSkip:true,maxTicksLimit:12},border:{display:false}},
+          y:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},callback:v=>fmtK(v)},border:{display:false}},
         }},
     });
-  },[tab,portVal,contrib,years,grossRet,fun]);
+  },[tab,portVal,contrib,years,grossRet,fun,theme]);
 
   useEffect(()=>{
     if(tab!=='tax'||!taxCanvasRef.current) return;
     const datasets = [
-      {label:'ISA (0% tax)',data:isaVals,borderColor:fun?'#39ff14':'#16c784',borderWidth:2.5,fill:false,pointRadius:0,tension:0.4},
-      {label:'GIA (taxable)',data:giaVals,borderColor:fun?'#ff006e':'#e5392b',borderWidth:1.5,fill:false,pointRadius:0,tension:0.4,borderDash:[4,3]},
+      {label:'ISA (0% tax)',data:isaVals,borderColor:uiColor('green'),borderWidth:2.5,fill:false,pointRadius:0,tension:0.4},
+      {label:'GIA (taxable)',data:giaVals,borderColor:uiColor('red'),borderWidth:1.5,fill:false,pointRadius:0,tension:0.4,borderDash:[4,3]},
     ];
     if(taxChart){ taxChart.data.labels=taxLabels; taxChart.data.datasets=datasets; taxChart.update('none'); }
     else taxChart=new Chart(taxCanvasRef.current,{
       type:'line',data:{labels:taxLabels,datasets},
       options:{responsive:true,maintainAspectRatio:false,animation:false,
-        plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a2132',titleColor:'rgba(220,228,240,0.5)',bodyColor:'#dce4f0',titleFont:{family:'JetBrains Mono',size:10},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
         scales:{
-          x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(220,228,240,0.28)',font:{family:'JetBrains Mono',size:9},autoSkip:true,maxTicksLimit:12},border:{display:false}},
-          y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(220,228,240,0.28)',font:{family:'JetBrains Mono',size:9},callback:v=>fmtK(v)},border:{display:false}},
+          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},autoSkip:true,maxTicksLimit:12},border:{display:false}},
+          y:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},callback:v=>fmtK(v)},border:{display:false}},
         }},
     });
-  },[tab,taxPortVal,taxContrib,taxYears,taxReturn,fun]);
+  },[tab,taxPortVal,taxContrib,taxYears,taxReturn,fun,theme]);
 
   useEffect(()=>()=>{[feeChart,taxChart].forEach(c=>{if(c)c.destroy()});feeChart=null;taxChart=null;},[]);
-  useEffect(()=>{if(feeChart){feeChart.destroy();feeChart=null;} if(taxChart){taxChart.destroy();taxChart=null;}},[tab]);
+  useEffect(()=>{if(tab!=='fee'&&feeChart){feeChart.destroy();feeChart=null;} if(tab!=='tax'&&taxChart){taxChart.destroy();taxChart=null;}},[tab]);
 
   const SlC=({label,min,max,step,value,onChange,display})=>(
     <div className="ctrl">
@@ -2107,7 +2169,7 @@ function FeeTaxPage({ fun }){
             <div className="chart-wrap-lg"><canvas ref={feeCanvasRef}></canvas></div>
             <div className="legend" style={{marginTop:8}}>
               {FEE_TIERS.map((t,i)=>{
-                const colors=[fun?'#39ff14':'#16c784','#1a6ef0','#f59e0b',fun?'#ff006e':'#e5392b'];
+                const colors=['green','blue','amber','red'].map(uiColor);
                 return <div className="legend-item" key={t.name}><span className="legend-sq" style={{background:colors[i]}}></span>{t.fee}%</div>;
               })}
             </div>
@@ -2147,14 +2209,14 @@ function FeeTaxPage({ fun }){
                 <div className="stat-val" style={{color:'var(--amber)'}}>{fmtK(giaVals[taxYears])}</div>
               </div>
               <div className="stat" style={{borderColor:'var(--green-mid)',background:'var(--green-dim)'}}>
-                <div className="stat-label" style={{color:'rgba(22,199,132,0.6)'}}>{fun?'tax saved 🤑':'Tax shelter benefit'}</div>
+                <div className="stat-label" style={{color:'var(--green)'}}>{fun?'tax saved 🤑':'Tax shelter benefit'}</div>
                 <div className="stat-val" style={{color:'var(--green)'}}>{fmtK(taxSaving)}</div>
               </div>
             </div>
             <div className="chart-wrap-lg"><canvas ref={taxCanvasRef}></canvas></div>
             <div className="legend" style={{marginTop:8}}>
-              <div className="legend-item"><span className="legend-sq" style={{background:fun?'#39ff14':'#16c784'}}></span>ISA (0% tax)</div>
-              <div className="legend-item"><span className="legend-sq" style={{background:fun?'#ff006e':'#e5392b'}}></span>GIA (taxable)</div>
+              <div className="legend-item"><span className="legend-sq" style={{background:uiColor('green')}}></span>ISA (0% tax)</div>
+              <div className="legend-item"><span className="legend-sq" style={{background:uiColor('red')}}></span>GIA (taxable)</div>
             </div>
           </div>
         </div>
@@ -2202,6 +2264,7 @@ function App(){
     setTheme(next);
     document.documentElement.setAttribute('data-theme', next);
     if(fun) document.documentElement.setAttribute('data-fun','true'); // keep fun override
+    refreshChartContrast();
   };
 
   const toggleFun = ()=>{
@@ -2210,11 +2273,7 @@ function App(){
     document.documentElement.setAttribute('data-fun', next?'true':'false');
     if(next) document.documentElement.setAttribute('data-theme','dark');
     else      document.documentElement.setAttribute('data-theme', theme);
-    if(chartInst){ chartInst.destroy(); chartInst=null; }
-    if(mcChart){ mcChart.destroy(); mcChart=null; }
-    if(feeChart){ feeChart.destroy(); feeChart=null; }
-    if(taxChart){ taxChart.destroy(); taxChart=null; }
-    Object.values(portCharts).forEach(c=>c.destroy()); portCharts={};
+    refreshChartContrast();
   };
 
   const navigate = key=>{
@@ -2290,10 +2349,10 @@ function App(){
       {fun && <FunTape/>}
 
       {/* Pages */}
-      {page==='calculator' && <CalculatorPage fun={fun}/>}
-      {page==='portfolio'  && <PortfolioPage  fun={fun}/>}
-      {page==='montecarlo' && <MonteCarloPage fun={fun}/>}
-      {page==='feetax'     && <FeeTaxPage     fun={fun}/>}
+      {page==='calculator' && <CalculatorPage fun={fun} theme={theme}/>}
+      {page==='portfolio'  && <PortfolioPage fun={fun} theme={theme}/>}
+      {page==='montecarlo' && <MonteCarloPage fun={fun} theme={theme}/>}
+      {page==='feetax'     && <FeeTaxPage fun={fun} theme={theme}/>}
       {page==='education'  && <EducationPage  fun={fun}/>}
     </>
   );
