@@ -1037,6 +1037,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .viz3d-hint{ font:10.5px JetBrains Mono,monospace; color:var(--text-3); text-align:center; margin-top:4px; }
 .viz3d-legend{ display:flex; gap:14px; flex-wrap:wrap; font:11px JetBrains Mono,monospace; color:var(--text-2); }
 .viz3d-legend i{ display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+.viz3d-axes{ display:none; justify-content:center; flex-wrap:wrap; gap:6px 16px; margin-top:6px; font:500 13px JetBrains Mono,monospace; color:var(--text-2); }
+.viz3d-axes b{ color:var(--teal); margin-right:6px; font-weight:700; }
+@media (max-width:640px){
+  .viz3d-panel{ padding:16px 10px 14px; }
+  .viz3d-panel .viz3d-head{ padding:0 6px; }
+  .viz3d-panel .panel-label{ font-size:13px; }
+  .viz3d-badge{ font-size:10.5px; }
+  .viz3d-take{ font-size:15px; line-height:1.55; }
+  .viz3d-legend{ font-size:13px; gap:8px 16px; }
+  .viz3d-legend i{ width:18px; height:4px; }
+  .viz3d-axes{ display:flex; }
+  .viz3d-hint{ font-size:12.5px; margin-top:8px; }
+  .viz3d-tip{ font-size:13px; padding:8px 11px; }
+  .viz3d-tip b{ font-size:16px; }
+}
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
 </style>
 </head>
@@ -1313,6 +1328,8 @@ function Viz3D({ mode='surface', xs, ys, z, zMax, ramp=['blue','teal','green'], 
     function frame(now){
       S.raf=0; if(!S.w) return;
       const D=data.current; if(!D.xs||!D.ys||!D.z) return;
+      const narrow=S.w<560, homeP=S.home.pitch+(narrow?0.26:0);
+      if(!S.user&&!S.drag) S.pitch=homeP;
       const animate=!reduce&&!S.user&&S.visible&&!S.drag;
       if(animate){ S.t=(now||0)/1000; S.yaw=S.home.yaw+Math.sin(S.t*0.35)*0.22; }
       drawViz3D(g,S,D);
@@ -1333,7 +1350,8 @@ function Viz3D({ mode='surface', xs, ys, z, zMax, ramp=['blue','teal','green'], 
       const r=cv.getBoundingClientRect(); pick(e.clientX-r.left,e.clientY-r.top);
     };
     const up=e=>{ if(S.drag&&e.pointerId===S.drag.id){ const tap=S.drag.moved<6; S.drag=null; if(tap){ const r=cv.getBoundingClientRect(); pick(e.clientX-r.left,e.clientY-r.top); } } };
-    const leave=()=>{ if(!S.drag) hideTip(); };
+    const leave=e=>{ if(e.pointerType!=='touch'&&!S.drag) hideTip(); };   // on touch, keep the tapped value up
+    const outside=e=>{ if(e.target!==cv) hideTip(); };
     function pick(x,y){
       let best=null,bd=22*22;
       for(const v of S.verts){ const d=(v.sx-x)**2+(v.sy-y)**2; if(d<bd||(best&&Math.abs(d-bd)<9&&v.depth<best.depth)){ if(d<bd) bd=d; best=v; } }
@@ -1350,9 +1368,9 @@ function Viz3D({ mode='surface', xs, ys, z, zMax, ramp=['blue','teal','green'], 
     const key=e=>{ const k={ArrowLeft:[-0.12,0],ArrowRight:[0.12,0],ArrowUp:[0,-0.08],ArrowDown:[0,0.08]}[e.key];
       if(e.key==='0'){ dbl(); return; } if(!k) return; e.preventDefault(); S.user=true; S.yaw+=k[0]; S.pitch=Math.max(0.08,Math.min(1.25,S.pitch+k[1])); kick(); };
     cv.addEventListener('pointerdown',down); addEventListener('pointermove',move); addEventListener('pointerup',up); addEventListener('pointercancel',up);
-    cv.addEventListener('pointerleave',leave); cv.addEventListener('dblclick',dbl); cv.addEventListener('keydown',key);
+    cv.addEventListener('pointerleave',leave); addEventListener('pointerdown',outside); cv.addEventListener('dblclick',dbl); cv.addEventListener('keydown',key);
     return ()=>{ ro.disconnect(); io.disconnect(); cancelAnimationFrame(S.raf); S.raf=0;
-      removeEventListener('pointermove',move); removeEventListener('pointerup',up); removeEventListener('pointercancel',up); };
+      removeEventListener('pointermove',move); removeEventListener('pointerdown',outside); removeEventListener('pointerup',up); removeEventListener('pointercancel',up); };
   },[]);
 
   useEffect(()=>{ st.current.kick&&st.current.kick(); });
@@ -1361,7 +1379,10 @@ function Viz3D({ mode='surface', xs, ys, z, zMax, ramp=['blue','teal','green'], 
     <div className="viz3d" ref={wrapRef}>
       <canvas ref={cvRef} style={{height}} tabIndex={0} role="img" aria-label={ariaLabel}></canvas>
       <div className="viz3d-tip" ref={tipRef} aria-hidden="true"></div>
-      <div className="viz3d-hint">{fun?'🖱️ drag to spin · tap for numbers':'Drag to rotate · hover or tap for values · double-click to reset'}</div>
+      {(xLabel||yLabel||zLabel)&&<div className="viz3d-axes">
+        {(xLabel||yLabel)&&<span><b>Floor</b>{[xLabel,yLabel].filter(Boolean).join(' × ')}</span>}{zLabel&&<span><b>Height</b>{zLabel}</span>}
+      </div>}
+      <div className="viz3d-hint">{fun?'👆 swipe sideways to spin · tap for numbers':(typeof matchMedia!=='undefined'&&matchMedia('(pointer:coarse)').matches?'Swipe sideways to rotate · tap the surface for values':'Drag to rotate · hover or tap for values · double-click to reset')}</div>
     </div>
   );
 }
@@ -1384,7 +1405,7 @@ function drawViz3D(g,S,D){
   // fit the whole scene, axis labels included, to the canvas
   let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
   for(const px of [-E,E]) for(const py of [-E,E]) for(const pz of [0,H*1.08]){ const r=R(px,py,pz); mnx=Math.min(mnx,r[0]); mxx=Math.max(mxx,r[0]); mny=Math.min(mny,r[1]); mxy=Math.max(mxy,r[1]); }
-  const padX=compact?30:44, padT=24, padB=compact?16:22;
+  const padX=compact?20:44, padT=compact?20:24, padB=compact?14:22;
   const tsc=Math.min((w-2*padX)/(mxx-mnx),(h-padT-padB)/(mxy-mny));
   const tgt={scale:tsc, ox:w/2-tsc*(mnx+mxx)/2, oy:padT+tsc*mxy+((h-padT-padB)-tsc*(mxy-mny))/2};
   if(!S.fit||S.fitW!==w||S.fitH!==h||S.drag||S.user){ S.fit=tgt; S.fitW=w; S.fitH=h; }
@@ -1394,7 +1415,7 @@ function drawViz3D(g,S,D){
   const col=n=>cssRGB(getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim()||n);
   const lightBg=(()=>{ const c=col('surface'); return (0.3*c[0]+0.59*c[1]+0.11*c[2])>150; })();
   const stops=D.ramp.map(col).map(c=>lightBg?c.map(v=>v+(255-v)*0.28):c), ink=col('text-2'), faint=col('text-3'), line=col('border2'), surf=col('surface');
-  const font='10.5px JetBrains Mono, monospace';
+  const fs=compact?12.5:11, font=`500 ${fs}px JetBrains Mono, monospace`;
   g.font=font; g.lineJoin='round';
 
   // floor grid + walls
@@ -1443,11 +1464,11 @@ function drawViz3D(g,S,D){
 
   // overlay lines (paths on the surface)
   for(const L2 of D.lines||[]){
-    const c=col(L2.color); g.strokeStyle=rgbStr(c,1); g.lineWidth=L2.width||2.4; g.setLineDash(L2.dash||[]);
+    const c=col(L2.color); g.strokeStyle=rgbStr(c,1); g.lineWidth=(L2.width||2.4)*(compact?1.25:1); g.setLineDash(L2.dash||[]);
     g.shadowColor=rgbStr(c,0.6); g.shadowBlur=L2.glow===false?0:6;
     g.beginPath(); L2.pts.forEach(([x,y,zz],k)=>{ const p=P(X(x),Y(y),Z(zz)+0.004); k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]); }); g.stroke();
     g.shadowBlur=0; g.setLineDash([]);
-    if(L2.label){ const [x,y,zz]=L2.pts[L2.pts.length-1], p=P(X(x),Y(y),Z(zz)); g.fillStyle=rgbStr(c,1); g.font='600 10.5px JetBrains Mono, monospace'; g.textAlign='left'; g.fillText(L2.label,p[0]+6,p[1]-4); g.font=font; }
+    if(L2.label&&!(compact&&D.lines.length>1)){ const [x,y,zz]=L2.pts[L2.pts.length-1], p=P(X(x),Y(y),Z(zz)); g.fillStyle=rgbStr(c,1); g.font=`700 ${fs}px JetBrains Mono, monospace`; g.textAlign='left'; g.fillText(L2.label,p[0]+6,p[1]-4); g.font=font; }
   }
 
   // marker pin
@@ -1455,10 +1476,10 @@ function drawViz3D(g,S,D){
     const m=D.marker, top=P(X(m.x),Y(m.y),Z(m.z)), bot=P(X(m.x),Y(m.y),0), c=col(m.color||'amber');
     g.strokeStyle=rgbStr(c,0.9); g.lineWidth=1.4; g.setLineDash([3,3]); g.beginPath(); g.moveTo(bot[0],bot[1]); g.lineTo(top[0],top[1]); g.stroke(); g.setLineDash([]);
     g.fillStyle=rgbStr(c,0.25); g.beginPath(); g.arc(top[0],top[1],11,0,7); g.fill();
-    g.fillStyle=rgbStr(c,1); g.strokeStyle=rgbStr(surf,1); g.lineWidth=2; g.beginPath(); g.arc(top[0],top[1],5.5,0,7); g.fill(); g.stroke();
-    if(m.label){ g.font='600 11px JetBrains Mono, monospace'; const tw=g.measureText(m.label).width, bx=Math.max(4,Math.min(w-tw-14,top[0]-tw/2-5)), by=Math.max(4,top[1]-34);
-      g.fillStyle=rgbStr(surf,0.92); g.strokeStyle=rgbStr(c,0.9); g.lineWidth=1; g.beginPath(); g.roundRect?g.roundRect(bx,by,tw+10,19,4):g.rect(bx,by,tw+10,19); g.fill(); g.stroke();
-      g.fillStyle=rgbStr(c,1); g.textAlign='left'; g.textBaseline='middle'; g.fillText(m.label,bx+5,by+10); g.textBaseline='alphabetic'; g.font=font; }
+    g.fillStyle=rgbStr(c,1); g.strokeStyle=rgbStr(surf,1); g.lineWidth=2; g.beginPath(); g.arc(top[0],top[1],compact?7:5.5,0,7); g.fill(); g.stroke();
+    if(m.label){ g.font=`700 ${fs+0.5}px JetBrains Mono, monospace`; const tw=g.measureText(m.label).width, bx=Math.max(4,Math.min(w-tw-14,top[0]-tw/2-5)), by=Math.max(4,top[1]-34);
+      g.fillStyle=rgbStr(surf,0.92); g.strokeStyle=rgbStr(c,0.9); g.lineWidth=1; g.beginPath(); g.roundRect?g.roundRect(bx,by,tw+10,fs+9,4):g.rect(bx,by,tw+10,fs+9); g.fill(); g.stroke();
+      g.fillStyle=rgbStr(c,1); g.textAlign='left'; g.textBaseline='middle'; g.fillText(m.label,bx+5,by+(fs+9)/2); g.textBaseline='alphabetic'; g.font=font; }
   }
 
   // hover dot
@@ -1469,17 +1490,17 @@ function drawViz3D(g,S,D){
   g.fillStyle=rgbStr(ink,1); g.textBaseline='middle';
   const label=(pt,txt,dx=0,dy=0,align='center')=>{ const p=P(...pt); g.textAlign=align; g.fillText(txt,p[0]+dx,p[1]+dy); };
   const xt=compact?Math.max(2,Math.ceil(D.xTicks/2)):D.xTicks;
-  for(let k=0;k<=xt;k++){ const v=x0+(x1-x0)*k/xt; label([X(v),frontY*1.14,0],D.fmtX(v),0,6); }
+  for(let k=compact?1:0;k<=xt;k++){ const v=x0+(x1-x0)*k/xt; label([X(v),frontY*1.14,0],D.fmtX(v),0,6); }
   (D.yTickVals||[0,0.25,0.5,0.75,1].map(t=>y0+(y1-y0)*t)).filter((_,k,arr)=>!compact||k%2===0||k===arr.length-1).forEach(v=>label([frontX*1.16,Y(v),0],D.fmtY(v),0,6));
   zt.slice(1).filter((_,k,a)=>!compact||(a.length-1-k)%2===0).forEach(v=>label([backX,frontY,Z(v)],D.fmtZ(v),backX>0?6:-6,0,backX>0?'left':'right'));
-  g.fillStyle=rgbStr(faint.map((c,i)=>(c+ink[i])/2),1); g.font='600 10px JetBrains Mono, monospace';
+  g.fillStyle=rgbStr(faint.map((c,i)=>(c+ink[i])/2),1); g.font=`700 ${fs-0.5}px JetBrains Mono, monospace`;
   if(D.xLabel&&!compact) label([0,frontY*1.34,0],D.xLabel.toUpperCase(),0,8);
   if(D.yLabel&&!compact) label([frontX*1.42,0,0],D.yLabel.toUpperCase(),0,8);
   if(D.zLabel&&!compact){ const p=P(backX,frontY,Z(zm)*1.08), t=D.zLabel.toUpperCase(), tw=g.measureText(t).width; let x=backX>0?p[0]+6:p[0]-6-tw; x=Math.max(4,Math.min(w-tw-4,x)); g.textAlign='left'; g.fillText(t,x,p[1]-10); }
   g.textBaseline='alphabetic';
 }
 
-const VIZ_H='clamp(300px, 50vw, 470px)';
+const VIZ_H='clamp(320px, 50vw, 470px)';
 function fvClosed(P,rate,years,monthly,freqN){ const r=rate/100/freqN,n=years*freqN,c=monthly*12/freqN,gr=Math.pow(1+r,n); return r>0?P*gr+c*(gr-1)/r:P+c*n; }
 function VizPanel({ title, take, legend, children, fun }){
   return <div className="panel viz3d-panel">
