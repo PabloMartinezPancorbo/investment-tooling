@@ -56,10 +56,10 @@ No npm install.   No webpack.   No Docker.   No API keys.   Just open index.html
 
 | Tool | Description |
 |---|---|
-| Investment Calculator | Compound growth modeller with live chart and year-by-year breakdown table |
+| Investment Calculator | Compound growth modeller with live chart, year-by-year breakdown table and a 3D growth landscape (value by years × return) |
 | Portfolio Analyzer | Holdings tracker with allocation donut chart, sector bar chart, and concentration warnings |
-| Monte Carlo Simulator | 500-path probabilistic retirement simulator with percentile fan chart |
-| Fee and Tax Optimizer | Fee tier comparison plus ISA vs taxable account tax drag calculator |
+| Monte Carlo Simulator | 500-path probabilistic retirement simulator with percentile fan chart and a 3D outcome terrain (one ridge per year) |
+| Fee and Tax Optimizer | Fee tier comparison with a 3D fee drag surface, plus ISA vs taxable account tax drag calculator |
 | Education Hub | 16 topics from L100 foundations to L400 expert, each with a full modal deep-dive |
 | Dark / Light Mode | Full theme toggle, persisted within the session |
 | Fun Mode | Neon grid, CRT scanlines, Orbitron headings, animated ticker tape |

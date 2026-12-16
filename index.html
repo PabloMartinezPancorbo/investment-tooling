@@ -1023,6 +1023,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .add-row input:focus-visible,.add-row select:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
 .add-btn:hover { opacity:1; box-shadow:0 0 0 2px var(--control-border); }
 [data-fun="true"] .ctrl-val,[data-fun="true"] .nav-brand-name { animation:none; }
+.viz3d-panel{ margin-top:16px; }
+.viz3d-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px 24px; flex-wrap:wrap; margin-bottom:6px; }
+.viz3d-head .panel-head{ margin-bottom:6px; }
+.viz3d-badge{ font:600 9.5px JetBrains Mono,monospace; letter-spacing:.08em; padding:2px 6px; border-radius:4px; color:var(--on-accent,#fff); background:linear-gradient(120deg,var(--blue),var(--teal)); margin-left:6px; }
+.viz3d-take{ font-size:12.5px; color:var(--text-2); line-height:1.55; max-width:62ch; margin:0; }
+.viz3d-take b{ color:var(--text); font-weight:600; }
+.viz3d{ position:relative; }
+.viz3d canvas{ width:100%; display:block; cursor:grab; touch-action:pan-y; border-radius:var(--radius); background:radial-gradient(ellipse 70% 60% at 50% 45%,var(--surface2),transparent 75%); }
+.viz3d canvas:active{ cursor:grabbing; }
+.viz3d-tip{ position:absolute; left:0; top:0; pointer-events:none; opacity:0; transition:opacity .12s; background:var(--surface3); border:1px solid var(--border2); border-radius:var(--radius); padding:6px 9px; font:11px JetBrains Mono,monospace; color:var(--text-2); white-space:nowrap; box-shadow:var(--shadow); z-index:2; }
+.viz3d-tip b{ display:block; color:var(--text); font-size:13px; font-weight:600; margin-top:2px; }
+.viz3d-hint{ font:10.5px JetBrains Mono,monospace; color:var(--text-3); text-align:center; margin-top:4px; }
+.viz3d-legend{ display:flex; gap:14px; flex-wrap:wrap; font:11px JetBrains Mono,monospace; color:var(--text-2); }
+.viz3d-legend i{ display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px; }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
 </style>
 </head>
@@ -1263,6 +1277,223 @@ function buildSchedule(P,rate,years,monthly,freqN){
   });
 }
 
+
+/* ─────────────────────────────────────────
+   VIZ3D · one small canvas 3D renderer shared by every tool
+   <Viz3D mode="surface"|"ridges" xs ys z={[i][j]} ... />
+   x runs left→right, y runs front→back, z is height.
+───────────────────────────────────────── */
+const _cssColorCtx = document.createElement('canvas').getContext('2d');
+function cssRGB(c){
+  _cssColorCtx.fillStyle='#000'; _cssColorCtx.fillStyle=c||'#000';
+  const s=_cssColorCtx.fillStyle;
+  if(s[0]==='#') return [1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
+  const m=s.match(/[\d.]+/g)||[0,0,0]; return m.slice(0,3).map(Number);
+}
+function rampRGB(stops,t){
+  t=Math.max(0,Math.min(1,t)); const k=t*(stops.length-1), i=Math.min(stops.length-2,Math.floor(k)), f=k-i;
+  return stops[i].map((v,c)=>v+(stops[i+1][c]-v)*f);
+}
+const rgbStr=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+
+function Viz3D({ mode='surface', xs, ys, z, zMax, ramp=['blue','teal','green'], colorBy,
+  xLabel, yLabel, zLabel, fmtX=v=>v, fmtY=v=>v, fmtZ=v=>v, xTicks=5, yTickVals, zTicks=4,
+  marker, lines=[], tip, height=360, ariaLabel, view={yaw:0.55,pitch:0.42}, flipY=false, theme, fun }){
+  const wrapRef=useRef(null), cvRef=useRef(null), tipRef=useRef(null);
+  const st=useRef({ yaw:view.yaw, pitch:view.pitch, home:{...view}, t:0, user:false, drag:null, hover:null, raf:0, visible:true, w:0, h:0, verts:[] });
+  const data=useRef(null);
+  data.current={flipY,mode,xs,ys,z,zMax,ramp,colorBy,xLabel,yLabel,zLabel,fmtX,fmtY,fmtZ,xTicks,yTickVals,zTicks,marker,lines,tip};
+
+  useEffect(()=>{
+    const cv=cvRef.current, S=st.current, g=cv.getContext('2d');
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const resize=()=>{ const r=cv.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
+      S.w=r.width; S.h=r.height; cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr); g.setTransform(dpr,0,0,dpr,0,0); kick(); };
+    const kick=()=>{ if(!S.raf) S.raf=requestAnimationFrame(frame); };
+    function frame(now){
+      S.raf=0; if(!S.w) return;
+      const D=data.current; if(!D.xs||!D.ys||!D.z) return;
+      const animate=!reduce&&!S.user&&S.visible&&!S.drag;
+      if(animate){ S.t=(now||0)/1000; S.yaw=S.home.yaw+Math.sin(S.t*0.35)*0.22; }
+      drawViz3D(g,S,D);
+      if(animate) kick();
+    }
+    S.kick=kick;
+    const ro=new ResizeObserver(resize); ro.observe(cv); resize();
+    const io=new IntersectionObserver(es=>{ S.visible=es[es.length-1].isIntersecting; if(S.visible) kick(); }); io.observe(cv);
+    const down=e=>{ S.drag={x:e.clientX,y:e.clientY,id:e.pointerId,moved:0}; S.user=true; };
+    const move=e=>{
+      if(S.drag&&e.pointerId===S.drag.id){
+        const dx=e.clientX-S.drag.x, dy=e.clientY-S.drag.y; S.drag.x=e.clientX; S.drag.y=e.clientY; S.drag.moved+=Math.abs(dx)+Math.abs(dy);
+        if(S.drag.moved>4&&e.pointerType!=='touch') cv.setPointerCapture?.(e.pointerId);
+        S.yaw+=dx*0.008; if(e.pointerType!=='touch') S.pitch=Math.max(0.08,Math.min(1.25,S.pitch+dy*0.006));
+        hideTip(); kick(); return;
+      }
+      if(e.target!==cv) return;
+      const r=cv.getBoundingClientRect(); pick(e.clientX-r.left,e.clientY-r.top);
+    };
+    const up=e=>{ if(S.drag&&e.pointerId===S.drag.id){ const tap=S.drag.moved<6; S.drag=null; if(tap){ const r=cv.getBoundingClientRect(); pick(e.clientX-r.left,e.clientY-r.top); } } };
+    const leave=()=>{ if(!S.drag) hideTip(); };
+    function pick(x,y){
+      let best=null,bd=22*22;
+      for(const v of S.verts){ const d=(v.sx-x)**2+(v.sy-y)**2; if(d<bd||(best&&Math.abs(d-bd)<9&&v.depth<best.depth)){ if(d<bd) bd=d; best=v; } }
+      const tp=tipRef.current;
+      if(!best){ hideTip(); return; }
+      S.hover=best; const D=data.current;
+      tp.innerHTML=D.tip?D.tip(best.i,best.j):`${D.fmtX(D.xs[best.i])} · ${D.fmtY(D.ys[best.j])}<b>${D.fmtZ(D.z[best.i][best.j])}</b>`;
+      tp.style.opacity=1;
+      const tw=tp.offsetWidth; tp.style.left=Math.max(4,Math.min(S.w-tw-4,best.sx-tw/2))+'px'; tp.style.top=Math.max(4,best.sy-tp.offsetHeight-14)+'px';
+      kick();
+    }
+    function hideTip(){ if(S.hover){ S.hover=null; kick(); } if(tipRef.current) tipRef.current.style.opacity=0; }
+    const dbl=()=>{ S.yaw=S.home.yaw; S.pitch=S.home.pitch; S.user=false; kick(); };
+    const key=e=>{ const k={ArrowLeft:[-0.12,0],ArrowRight:[0.12,0],ArrowUp:[0,-0.08],ArrowDown:[0,0.08]}[e.key];
+      if(e.key==='0'){ dbl(); return; } if(!k) return; e.preventDefault(); S.user=true; S.yaw+=k[0]; S.pitch=Math.max(0.08,Math.min(1.25,S.pitch+k[1])); kick(); };
+    cv.addEventListener('pointerdown',down); addEventListener('pointermove',move); addEventListener('pointerup',up); addEventListener('pointercancel',up);
+    cv.addEventListener('pointerleave',leave); cv.addEventListener('dblclick',dbl); cv.addEventListener('keydown',key);
+    return ()=>{ ro.disconnect(); io.disconnect(); cancelAnimationFrame(S.raf); S.raf=0;
+      removeEventListener('pointermove',move); removeEventListener('pointerup',up); removeEventListener('pointercancel',up); };
+  },[]);
+
+  useEffect(()=>{ st.current.kick&&st.current.kick(); });
+
+  return(
+    <div className="viz3d" ref={wrapRef}>
+      <canvas ref={cvRef} style={{height}} tabIndex={0} role="img" aria-label={ariaLabel}></canvas>
+      <div className="viz3d-tip" ref={tipRef} aria-hidden="true"></div>
+      <div className="viz3d-hint">{fun?'🖱️ drag to spin · tap for numbers':'Drag to rotate · hover or tap for values · double-click to reset'}</div>
+    </div>
+  );
+}
+
+function drawViz3D(g,S,D){
+  const {w,h}=S; g.clearRect(0,0,w,h);
+  const nx=D.xs.length, ny=D.ys.length;
+  const x0=D.xs[0], x1=D.xs[nx-1], y0=D.ys[0], y1=D.ys[ny-1];
+  let zm=D.zMax; if(!zm){ zm=0; for(const r of D.z) for(const v of r) if(v>zm) zm=v; } zm=zm||1;
+  const H=0.95;
+  const X=v=>(v-x0)/((x1-x0)||1)*2-1, Y=v=>((v-y0)/((y1-y0)||1)*2-1)*(D.flipY?-1:1), Z=v=>Math.max(0,Math.min(1.15,v/zm))*H;
+  const cy=Math.cos(S.yaw), sy=Math.sin(S.yaw), cp=Math.cos(S.pitch), sp=Math.sin(S.pitch);
+  const dist=5.2;
+  const R=(px,py,pz)=>{ // px: x, py: depth (y), pz: height → camera-space units
+    const a=px*cy-py*sy, b=px*sy+py*cy, hgt=pz-0.42;
+    const yy=hgt*cp+b*sp, depth=b*cp-hgt*sp, f=dist/(dist+depth);
+    return [a*f, yy*f, depth];
+  };
+  const compact=w<560, E=compact?1.22:1.3;
+  // fit the whole scene, axis labels included, to the canvas
+  let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
+  for(const px of [-E,E]) for(const py of [-E,E]) for(const pz of [0,H*1.08]){ const r=R(px,py,pz); mnx=Math.min(mnx,r[0]); mxx=Math.max(mxx,r[0]); mny=Math.min(mny,r[1]); mxy=Math.max(mxy,r[1]); }
+  const padX=compact?30:44, padT=24, padB=compact?16:22;
+  const tsc=Math.min((w-2*padX)/(mxx-mnx),(h-padT-padB)/(mxy-mny));
+  const tgt={scale:tsc, ox:w/2-tsc*(mnx+mxx)/2, oy:padT+tsc*mxy+((h-padT-padB)-tsc*(mxy-mny))/2};
+  if(!S.fit||S.fitW!==w||S.fitH!==h||S.drag||S.user){ S.fit=tgt; S.fitW=w; S.fitH=h; }
+  else for(const k in tgt) S.fit[k]+=(tgt[k]-S.fit[k])*0.08;
+  const {scale,ox,oy}=S.fit;
+  const P=(px,py,pz)=>{ const r=R(px,py,pz); return [ox+r[0]*scale, oy-r[1]*scale, r[2]]; };
+  const col=n=>cssRGB(getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim()||n);
+  const lightBg=(()=>{ const c=col('surface'); return (0.3*c[0]+0.59*c[1]+0.11*c[2])>150; })();
+  const stops=D.ramp.map(col).map(c=>lightBg?c.map(v=>v+(255-v)*0.28):c), ink=col('text-2'), faint=col('text-3'), line=col('border2'), surf=col('surface');
+  const font='10.5px JetBrains Mono, monospace';
+  g.font=font; g.lineJoin='round';
+
+  // floor grid + walls
+  g.lineWidth=1; g.strokeStyle=rgbStr(line,0.9);
+  const seg=(a,b)=>{ const p=P(...a), q=P(...b); g.beginPath(); g.moveTo(p[0],p[1]); g.lineTo(q[0],q[1]); g.stroke(); };
+  for(let k=0;k<=4;k++){ const t=-1+k/2; seg([t,-1,0],[t,1,0]); seg([-1,t,0],[1,t,0]); }
+  // back walls: choose the walls farthest from the camera
+  const backX = P(-1,0,0)[2] > P(1,0,0)[2] ? -1 : 1, backY = P(0,-1,0)[2] > P(0,1,0)[2] ? -1 : 1;
+  const zt=[]; for(let k=0;k<=D.zTicks;k++) zt.push(zm*k/D.zTicks);
+  g.strokeStyle=rgbStr(line,0.55);
+  zt.forEach(v=>{ const hz=Z(v); seg([-1,backY,hz],[1,backY,hz]); seg([backX,-1,hz],[backX,1,hz]); });
+  seg([backX,backY,0],[backX,backY,Z(zm)]);
+
+  // geometry
+  const polys=[]; S.verts=[];
+  const lightDir=[0.35,-0.45,0.82], ln=Math.hypot(...lightDir); const L=lightDir.map(v=>v/ln);
+  const cb=D.colorBy||((i,j)=>D.z[i][j]/zm);
+  if(D.mode==='surface'){
+    const pv=[]; for(let i=0;i<nx;i++){ pv.push([]); for(let j=0;j<ny;j++){ const p=P(X(D.xs[i]),Y(D.ys[j]),Z(D.z[i][j])); pv[i].push(p); S.verts.push({i,j,sx:p[0],sy:p[1],depth:p[2]}); } }
+    for(let i=0;i<nx-1;i++) for(let j=0;j<ny-1;j++){
+      const a=[X(D.xs[i]),Y(D.ys[j]),Z(D.z[i][j])], b=[X(D.xs[i+1]),Y(D.ys[j]),Z(D.z[i+1][j])], c=[X(D.xs[i]),Y(D.ys[j+1]),Z(D.z[i][j+1])];
+      const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+      let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]; const nn=Math.hypot(...n)||1; n=n.map(q=>q/nn); if(n[2]<0) n=n.map(q=>-q);
+      const shade=0.62+0.48*Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
+      const t=(cb(i,j)+cb(i+1,j)+cb(i,j+1)+cb(i+1,j+1))/4;
+      const q=[pv[i][j],pv[i+1][j],pv[i+1][j+1],pv[i][j+1]];
+      polys.push({pts:q,depth:(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4,fill:rampRGB(stops,t).map(c=>Math.min(255,c*shade)),alpha:0.94});
+    }
+    polys.sort((a,b)=>b.depth-a.depth);
+    for(const p of polys){ g.beginPath(); p.pts.forEach((q,k)=>k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.closePath();
+      g.fillStyle=rgbStr(p.fill,p.alpha); g.fill(); g.strokeStyle=rgbStr(p.fill.map(c=>c*0.82),0.55); g.lineWidth=0.6; g.stroke(); }
+  } else { // ridges: one slice per x, drawn back to front
+    const order=[...Array(nx).keys()].sort((a,b)=>P(X(D.xs[b]),0,0)[2]-P(X(D.xs[a]),0,0)[2]);
+    for(const i of order){
+      const xi=X(D.xs[i]); const top=[];
+      for(let j=0;j<ny;j++){ const p=P(xi,Y(D.ys[j]),Z(D.z[i][j])); top.push(p); if(D.z[i][j]>zm*0.02) S.verts.push({i,j,sx:p[0],sy:p[1],depth:p[2]}); }
+      const t=nx>1?i/(nx-1):1, c=rampRGB(stops,t);
+      const base0=P(xi,Y(D.ys[0]),0), base1=P(xi,Y(D.ys[ny-1]),0);
+      const grd=g.createLinearGradient(0,Math.min(...top.map(p=>p[1])),0,Math.max(base0[1],base1[1]));
+      grd.addColorStop(0,rgbStr(c,0.78)); grd.addColorStop(1,rgbStr(c,0.10));
+      g.beginPath(); g.moveTo(base0[0],base0[1]); top.forEach(p=>g.lineTo(p[0],p[1])); g.lineTo(base1[0],base1[1]); g.closePath();
+      g.fillStyle=grd; g.fill();
+      g.beginPath(); top.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.strokeStyle=rgbStr(c.map(v=>Math.min(255,v*1.15)),1); g.lineWidth=1.3; g.stroke();
+    }
+  }
+
+  // overlay lines (paths on the surface)
+  for(const L2 of D.lines||[]){
+    const c=col(L2.color); g.strokeStyle=rgbStr(c,1); g.lineWidth=L2.width||2.4; g.setLineDash(L2.dash||[]);
+    g.shadowColor=rgbStr(c,0.6); g.shadowBlur=L2.glow===false?0:6;
+    g.beginPath(); L2.pts.forEach(([x,y,zz],k)=>{ const p=P(X(x),Y(y),Z(zz)+0.004); k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]); }); g.stroke();
+    g.shadowBlur=0; g.setLineDash([]);
+    if(L2.label){ const [x,y,zz]=L2.pts[L2.pts.length-1], p=P(X(x),Y(y),Z(zz)); g.fillStyle=rgbStr(c,1); g.font='600 10.5px JetBrains Mono, monospace'; g.textAlign='left'; g.fillText(L2.label,p[0]+6,p[1]-4); g.font=font; }
+  }
+
+  // marker pin
+  if(D.marker){
+    const m=D.marker, top=P(X(m.x),Y(m.y),Z(m.z)), bot=P(X(m.x),Y(m.y),0), c=col(m.color||'amber');
+    g.strokeStyle=rgbStr(c,0.9); g.lineWidth=1.4; g.setLineDash([3,3]); g.beginPath(); g.moveTo(bot[0],bot[1]); g.lineTo(top[0],top[1]); g.stroke(); g.setLineDash([]);
+    g.fillStyle=rgbStr(c,0.25); g.beginPath(); g.arc(top[0],top[1],11,0,7); g.fill();
+    g.fillStyle=rgbStr(c,1); g.strokeStyle=rgbStr(surf,1); g.lineWidth=2; g.beginPath(); g.arc(top[0],top[1],5.5,0,7); g.fill(); g.stroke();
+    if(m.label){ g.font='600 11px JetBrains Mono, monospace'; const tw=g.measureText(m.label).width, bx=Math.max(4,Math.min(w-tw-14,top[0]-tw/2-5)), by=Math.max(4,top[1]-34);
+      g.fillStyle=rgbStr(surf,0.92); g.strokeStyle=rgbStr(c,0.9); g.lineWidth=1; g.beginPath(); g.roundRect?g.roundRect(bx,by,tw+10,19,4):g.rect(bx,by,tw+10,19); g.fill(); g.stroke();
+      g.fillStyle=rgbStr(c,1); g.textAlign='left'; g.textBaseline='middle'; g.fillText(m.label,bx+5,by+10); g.textBaseline='alphabetic'; g.font=font; }
+  }
+
+  // hover dot
+  if(S.hover){ const v=S.hover; g.fillStyle=rgbStr(col('text'),1); g.strokeStyle=rgbStr(surf,1); g.lineWidth=2; g.beginPath(); g.arc(v.sx,v.sy,4.5,0,7); g.fill(); g.stroke(); }
+
+  // axis ticks + labels on the front edges
+  const frontX=-backX, frontY=-backY;
+  g.fillStyle=rgbStr(ink,1); g.textBaseline='middle';
+  const label=(pt,txt,dx=0,dy=0,align='center')=>{ const p=P(...pt); g.textAlign=align; g.fillText(txt,p[0]+dx,p[1]+dy); };
+  const xt=compact?Math.max(2,Math.ceil(D.xTicks/2)):D.xTicks;
+  for(let k=0;k<=xt;k++){ const v=x0+(x1-x0)*k/xt; label([X(v),frontY*1.14,0],D.fmtX(v),0,6); }
+  (D.yTickVals||[0,0.25,0.5,0.75,1].map(t=>y0+(y1-y0)*t)).filter((_,k,arr)=>!compact||k%2===0||k===arr.length-1).forEach(v=>label([frontX*1.16,Y(v),0],D.fmtY(v),0,6));
+  zt.slice(1).filter((_,k,a)=>!compact||(a.length-1-k)%2===0).forEach(v=>label([backX,frontY,Z(v)],D.fmtZ(v),backX>0?6:-6,0,backX>0?'left':'right'));
+  g.fillStyle=rgbStr(faint.map((c,i)=>(c+ink[i])/2),1); g.font='600 10px JetBrains Mono, monospace';
+  if(D.xLabel&&!compact) label([0,frontY*1.34,0],D.xLabel.toUpperCase(),0,8);
+  if(D.yLabel&&!compact) label([frontX*1.42,0,0],D.yLabel.toUpperCase(),0,8);
+  if(D.zLabel&&!compact){ const p=P(backX,frontY,Z(zm)*1.08), t=D.zLabel.toUpperCase(), tw=g.measureText(t).width; let x=backX>0?p[0]+6:p[0]-6-tw; x=Math.max(4,Math.min(w-tw-4,x)); g.textAlign='left'; g.fillText(t,x,p[1]-10); }
+  g.textBaseline='alphabetic';
+}
+
+const VIZ_H='clamp(300px, 50vw, 470px)';
+function fvClosed(P,rate,years,monthly,freqN){ const r=rate/100/freqN,n=years*freqN,c=monthly*12/freqN,gr=Math.pow(1+r,n); return r>0?P*gr+c*(gr-1)/r:P+c*n; }
+function VizPanel({ title, take, legend, children, fun }){
+  return <div className="panel viz3d-panel">
+    <div className="viz3d-head">
+      <div>
+        <div className="panel-head"><div className="panel-dot" style={{background:'var(--teal)'}}></div><span className="panel-label">{title}</span><span className="viz3d-badge">3D</span></div>
+        <p className="viz3d-take">{take}</p>
+      </div>
+      {legend&&<div className="viz3d-legend">{legend}</div>}
+    </div>
+    {children}
+  </div>;
+}
+
 /* ─── Floating decorators in fun mode ─── */
 const FLOATERS = [
   { emoji:'📈', style:{ top:'15%',  left:'2%',  animationDelay:'0s',    animationDuration:'3.2s' } },
@@ -1400,6 +1631,16 @@ function CalculatorPage({ fun, theme }){
 
   useEffect(()=>()=>{if(chartInst){chartInst.destroy();chartInst=null;}},[]);
 
+  // 3D growth landscape: final value for every (years, return) pair
+  const land = React.useMemo(()=>{
+    const Ymax=Math.min(50,Math.max(10,Math.round(years*1.5))), Rmax=Math.min(30,Math.max(10,Math.ceil(rate*1.6)));
+    const xs=Array.from({length:26},(_,i)=>Ymax*i/25), ys=Array.from({length:21},(_,j)=>Rmax*j/20);
+    const z=xs.map(Y=>ys.map(R=>fvClosed(principal,R,Y,monthly,freqN)));
+    const path=xs.filter(Y=>Y<years).concat([years]).map(Y=>[Y,rate,fvClosed(principal,rate,Y,monthly,freqN)]);
+    const plus=Math.min(Ymax,years+10);
+    return {xs,ys,z,path,plus,plusVal:fvClosed(principal,rate,plus,monthly,freqN),plus2:fvClosed(principal,Math.min(Rmax,rate+2),years,monthly,freqN)};
+  },[principal,rate,years,monthly,freqN]);
+
   const title = T('Investment Calculator', fun);
   const sub   = T('Compound return projector', fun);
 
@@ -1488,6 +1729,18 @@ function CalculatorPage({ fun, theme }){
           </div>
         </div>
       </div>
+
+      <VizPanel fun={fun} title={fun?'🏔️ money mountain':'Growth landscape'}
+        take={<>Every combination of time and return, with your plan as the pin. At {rate}%, {land.plus>years?<>waiting {land.plus-years} more years takes {fmtK(finalBal,sym)} to <b>{fmtK(land.plusVal,sym)}</b>; </>:null}2 points more return over {years} years would give <b>{fmtK(land.plus2,sym)}</b>.</>}
+        legend={<><span><i style={{background:'var(--amber)'}}></i>Your path</span><span><i style={{background:'linear-gradient(90deg,var(--blue),var(--teal),var(--green))'}}></i>Final value</span></>}>
+        <Viz3D mode="surface" xs={land.xs} ys={land.ys} z={land.z} height={VIZ_H} theme={theme} fun={fun}
+          xLabel="Years" yLabel="Return % p.a." zLabel="Value"
+          fmtX={v=>Math.round(v)+'y'} fmtY={v=>(+v).toFixed(v%1?1:0)+'%'} fmtZ={v=>fmtK(v,sym)}
+          tip={(i,j)=>`${Math.round(land.xs[i])} yrs at ${land.ys[j].toFixed(1)}%<b>${fmtK(land.z[i][j],sym)}</b>`}
+          lines={[{pts:land.path,color:'amber',width:2.6}]}
+          marker={{x:years,y:rate,z:finalBal,label:`You · ${fmtK(finalBal,sym)}`,color:'amber'}}
+          ariaLabel={`3D surface of final portfolio value by years invested and annual return. Your plan: ${years} years at ${rate}% reaches ${fmtN(finalBal,sym,locale)}.`}/>
+      </VizPanel>
 
       <div className="table-panel">
         <div className="table-top">
@@ -1856,7 +2109,7 @@ function runMC(P, contrib, years, meanPct, stdPct, n){
     pctiles.forEach(p=>{ obj[p]=vals[Math.max(0,Math.floor(p/100*vals.length)-1)]; });
     return obj;
   });
-  return { byYear, finalVals:sims.map(s=>s[years]) };
+  return { byYear, finalVals:sims.map(s=>s[years]), sims };
 }
 
 function MonteCarloPage({ fun, theme }){
@@ -1924,6 +2177,29 @@ function MonteCarloPage({ fun, theme }){
         ? (result.finalVals.filter(v=>v>portVal*0.5).length/result.finalVals.length*100).toFixed(0)
         : (result.finalVals.filter(v=>v>portVal+contrib*12*years).length/result.finalVals.length*100).toFixed(0))
     : 0;
+
+  // 3D outcome terrain: one ridge per year, showing where the 500 futures land (log value axis)
+  const terrain = React.useMemo(()=>{
+    if(!result||!result.sims) return null;
+    const Y=result.sims[0].length-1, step=Math.max(1,Math.ceil(Y/14)), yrs=[];
+    for(let y=step;y<Y;y+=step) yrs.push(y); yrs.push(Y);
+    const fin=result.sims.map(s=>s[Y]).sort((a,b)=>a-b);
+    const early=result.sims.map(s=>s[yrs[0]]).sort((a,b)=>a-b);
+    const lo=Math.log10(Math.max(100,early[Math.floor(early.length*0.01)]*0.85)), hi=Math.log10(Math.max(fin[Math.floor(fin.length*0.985)]*1.08,Math.pow(10,lo)*4));
+    const NB=56, ys=Array.from({length:NB},(_,j)=>lo+(hi-lo)*j/(NB-1)), bw=(hi-lo)/(NB-1);
+    const shares=[], z=yrs.map(y=>{
+      const c=new Array(NB).fill(0);
+      result.sims.forEach(s=>{ const v=Math.log10(Math.max(1,s[y])); const j=Math.round((v-lo)/bw); if(j>=0&&j<NB) c[j]++; });
+      const sm=c.map((_,j)=>[-2,-1,0,1,2].reduce((a,k)=>a+(c[j+k]||0)*[1,2,3,2,1][k+2],0)/9);
+      shares.push(c.map(n=>n/result.sims.length));
+      const mx=Math.max(...sm)||1; return sm.map(v=>v/mx);
+    });
+    const med=yrs.map((y,i)=>{ const v=Math.log10(Math.max(1,result.byYear[y][50])); const j=Math.max(0,Math.min(NB-1,Math.round((v-lo)/bw))); return [y,v,z[i][j]]; });
+    const nice=[]; [1,2,5].forEach(m=>{ for(let e=2;e<9;e++){ const v=m*Math.pow(10,e); if(Math.log10(v)>=lo&&Math.log10(v)<=hi) nice.push(Math.log10(v)); } });
+    nice.sort((a,b)=>a-b); const ticks=nice.length>5?nice.filter((_,k)=>k%Math.ceil(nice.length/5)===0):nice;
+    const above=fin.filter(v=>v>2*result.byYear[Y][50]).length/fin.length*100;
+    return {xs:yrs,ys,z,shares,bw,med,ticks,above};
+  },[result]);
 
   const SlC = ({ label, min, max, step, value, onChange, display }) => (
     <div className="ctrl">
@@ -1994,6 +2270,17 @@ function MonteCarloPage({ fun, theme }){
           <div className="chart-wrap-lg"><canvas ref={canvasRef}></canvas></div>
         </div>
       </div>
+
+      {terrain&&<VizPanel fun={fun} title={fun?'🌋 500 futures, as mountains':'Outcome terrain'}
+        take={<>Each ridge is one year, and its height shows where the 500 simulated portfolios cluster. The ridges widen as uncertainty compounds, and the long right tail is the lucky few: <b>{terrain.above.toFixed(0)}%</b> of futures end above double the median.</>}
+        legend={<><span><i style={{background:'var(--amber)'}}></i>Median path</span><span><i style={{background:'linear-gradient(90deg,var(--blue),var(--teal),var(--green))'}}></i>Early → late years</span></>}>
+        <Viz3D mode="ridges" view={{yaw:1.15,pitch:0.5}} flipY xs={terrain.xs} ys={terrain.ys} z={terrain.z} zMax={1} height={VIZ_H} theme={theme} fun={fun}
+          xLabel="Year" yLabel="Value (log scale)" zLabel="Likelihood" zTicks={1}
+          fmtX={v=>'Y'+Math.round(v)} fmtY={v=>fmtK(Math.pow(10,v))} fmtZ={v=>v>=1?'peak':''} yTickVals={terrain.ticks}
+          tip={(i,j)=>`Year ${terrain.xs[i]} · ${fmtK(Math.pow(10,terrain.ys[j]-terrain.bw/2))}–${fmtK(Math.pow(10,terrain.ys[j]+terrain.bw/2))}<b>${(terrain.shares[i][j]*100).toFixed(1)}% of futures</b>`}
+          lines={[{pts:terrain.med,color:'amber',width:2.4,label:'median'}]}
+          ariaLabel="3D ridge chart: for each year, the distribution of simulated portfolio values on a log scale. The distributions widen over time and develop a long right tail."/>
+      </VizPanel>}
 
       {result&&<div className="panel">
         <div className="panel-head"><div className="panel-dot" style={{background:'var(--purple)'}}></div><span className="panel-label">{fun?'📋 the breakdown':'Percentile breakdown'}</span></div>
@@ -2079,6 +2366,16 @@ function FeeTaxPage({ fun, theme }){
 
   const labels = Array.from({length:years+1},(_,i)=>i===0?'Now':`Y${i}`);
   const taxLabels = Array.from({length:taxYears+1},(_,i)=>i===0?'Now':`Y${i}`);
+
+  // 3D fee drag: money lost versus a zero-fee fund, for every fee level and year
+  const drag = React.useMemo(()=>{
+    const fees=Array.from({length:21},(_,j)=>j*0.1), nX=Math.min(years,25)+1;
+    const xs=Array.from({length:nX},(_,i)=>years*i/(nX-1));
+    const at=(fee,y)=>{ const r=(grossRet-fee)/100; let v=portVal; const whole=Math.floor(y); for(let k=0;k<whole;k++) v=v*(1+r)+contrib*12; const f=y-whole; return f?v+(v*r+contrib*12)*f:v; };
+    const z=xs.map(y=>{ const base=at(0,y); return fees.map(fee=>Math.max(0,base-at(fee,y))); });
+    const tiers=FEE_TIERS.map((t,k)=>({pts:xs.map(y=>[y,t.fee,Math.max(0,at(0,y)-at(t.fee,y))]),color:['green','blue','amber','red'][k],width:k===0?2.6:2,label:k?'−'+fmtK(Math.max(0,at(0,years)-at(t.fee,years))):null}));
+    return {xs,ys:fees,z,tiers,one:Math.max(0,at(0,years)-at(1,years)),base:at(0,years)};
+  },[portVal,contrib,years,grossRet]);
 
   useEffect(()=>{
     if(tab!=='fee'||!feeCanvasRef.current) return;
@@ -2175,6 +2472,17 @@ function FeeTaxPage({ fun, theme }){
             </div>
           </div>
         </div>
+        <VizPanel fun={fun} title={fun?'🕳️ the fee black hole':'Fee drag surface'}
+          take={<>Money lost against a zero-fee fund, for every fee level and year. It climbs along both axes because fees compound too: a 1% fee costs <b>{fmtK(drag.one)}</b> over {years} years, <b>{(drag.one/drag.base*100).toFixed(0)}%</b> of what you would otherwise have.</>}
+          legend={FEE_TIERS.map((t,i)=><span key={t.name}><i style={{background:`var(--${['green','blue','amber','red'][i]})`}}></i>{t.name}</span>)}>
+          <Viz3D mode="surface" xs={drag.xs} ys={drag.ys} z={drag.z} height={VIZ_H} theme={theme} fun={fun} ramp={['green','amber','red']}
+            xLabel="Years" yLabel="Annual fee" zLabel="Lost to fees"
+            fmtX={v=>Math.round(v)+'y'} fmtY={v=>(+v).toFixed(1)+'%'} fmtZ={v=>fmtK(v)} yTickVals={[0,0.5,1,1.5,2]}
+            tip={(i,j)=>`${Math.round(drag.xs[i])} yrs at ${drag.ys[j].toFixed(1)}% fee<b>−${fmtK(drag.z[i][j])}</b>`}
+            lines={drag.tiers}
+            ariaLabel={`3D surface of money lost to fees by fee level and years. A 1% fee costs ${fmtK(drag.one)} over ${years} years.`}/>
+        </VizPanel>
+
         {bestVal-finalVals[3]>0&&<div className="warn-box">
           <span className="warn-icon">💡</span>
           <span style={{color:'var(--amber)'}}>
