@@ -2155,11 +2155,12 @@ function MonteCarloPage({ fun, theme }){
     },10);
   },[portVal,contrib,years,retMean,retStd]);
 
-  useEffect(()=>{ simulate(); },[]);
+  // re-run automatically (debounced) whenever an input changes, so every view always matches the sliders
+  useEffect(()=>{ const t=setTimeout(simulate,220); return ()=>clearTimeout(t); },[simulate]);
 
   useEffect(()=>{
     if(!result||!canvasRef.current) return;
-    const labels = Array.from({length:years+1},(_,i)=>i===0?'Now':`Y${i}`);
+    const labels = Array.from({length:result.byYear.length},(_,i)=>i===0?'Now':`Y${i}`);
     const thinLine = uiColor('text-3');
     const midLine  = uiColor('teal');
     const thickLine= uiColor('blue');
@@ -2190,13 +2191,14 @@ function MonteCarloPage({ fun, theme }){
   useEffect(()=>()=>{if(mcChart){mcChart.destroy();mcChart=null;}},[]);
 
   // Stats
-  const median    = result ? result.byYear[years][50] : 0;
-  const p95       = result ? result.byYear[years][95] : 0;
-  const p5        = result ? result.byYear[years][5]  : 0;
+  const rY        = result ? result.byYear.length-1 : years;   // horizon of the run on screen (never index past it)
+  const median    = result ? result.byYear[rY][50] : 0;
+  const p95       = result ? result.byYear[rY][95] : 0;
+  const p5        = result ? result.byYear[rY][5]  : 0;
   const successPct= result
     ? (withdraw>0
         ? (result.finalVals.filter(v=>v>portVal*0.5).length/result.finalVals.length*100).toFixed(0)
-        : (result.finalVals.filter(v=>v>portVal+contrib*12*years).length/result.finalVals.length*100).toFixed(0))
+        : (result.finalVals.filter(v=>v>portVal+contrib*12*rY).length/result.finalVals.length*100).toFixed(0))
     : 0;
 
   // 3D outcome terrain: one ridge per year, showing where the 500 futures land (log value axis)
@@ -2307,7 +2309,7 @@ function MonteCarloPage({ fun, theme }){
         <div className="panel-head"><div className="panel-dot" style={{background:'var(--purple)'}}></div><span className="panel-label">{fun?'📋 the breakdown':'Percentile breakdown'}</span></div>
         <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(280px,1fr))',gap:10}}>
           {[5,10,25,50,75,90,95].map(p=>{
-            const v=result.byYear[years][p];
+            const v=result.byYear[rY][p];
             const isGood=p>=50, isGreat=p>=75;
             return <div key={p} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'10px 14px',background:'var(--surface2)',border:'1px solid var(--border)',borderRadius:'var(--radius)'}}>
               <span style={{fontFamily:'JetBrains Mono,monospace',fontSize:11,color:'var(--text-3)'}}>P{p} {p===50?'(median)':p<=10?'(bad luck)':p>=90?'(lucky)':''}</span>
