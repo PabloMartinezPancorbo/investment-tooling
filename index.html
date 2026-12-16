@@ -417,7 +417,17 @@ body{
 
 .ctrl{ margin-bottom:18px; }
 .ctrl:last-child{ margin-bottom:0; }
-.ctrl-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.ctrl-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:10px; }
+.ctrl-val-btn{ cursor:text; display:inline-flex; align-items:center; gap:6px; line-height:1.4; }
+.ctrl-val-btn:hover{ border-color:var(--blue); }
+.ctrl-edit{ font-size:11px; opacity:.6; }
+.ctrl-val-btn:hover .ctrl-edit{ opacity:1; }
+.ctrl-input{ width:9.5em; text-align:right; font:500 13px 'JetBrains Mono',monospace; color:var(--text); background:var(--surface2);
+  border:1px solid var(--blue); border-radius:4px; padding:3px 8px; outline:none; box-shadow:0 0 0 3px var(--blue-dim); }
+.ctrl-input.bad{ border-color:var(--red); box-shadow:0 0 0 3px var(--red-dim); }
+.ctrl-beyond{ font:11px 'JetBrains Mono',monospace; color:var(--amber); margin-top:6px; }
+input[type="range"].beyond{ opacity:.55; }
+@media (max-width:640px){ .ctrl-input{ font-size:16px; width:8.5em; } .ctrl-val-btn{ font-size:13px; padding:4px 10px; } }
 .ctrl-name{ font-size:12px; color:var(--text-2); }
 
 [data-fun="true"] .ctrl-name {
@@ -618,6 +628,7 @@ tbody tr:nth-child(5n):hover{ background:var(--surface3); }
 tbody td{ padding:8px 18px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-2); text-align:right; }
 tbody td:first-child{ text-align:left; color:var(--text-3); font-size:11px; }
 tbody td.up{ color:var(--green); }
+tbody td.down{ color:var(--red); }
 tbody td.tot{ color:var(--text); font-weight:500; }
 
 [data-fun="true"] thead th{ color:rgba(0,229,255,0.5); }
@@ -1279,8 +1290,8 @@ const FREQS = [
   { label:'Monthly', key:'monthly',   n:12  },
   { label:'Daily',   key:'daily',     n:365 },
 ];
-const fmtN = (n,s,l) => s+Math.round(n).toLocaleString(l);
-const fmtK = (n,s) => n>=1e6?s+(n/1e6).toFixed(1)+'M':n>=1000?s+(n/1000).toFixed(0)+'k':s+Math.round(n);
+const fmtN = (n,s,l) => (n<0?'−':'')+s+Math.abs(Math.round(n)).toLocaleString(l);
+const fmtK = (n,s) => n<0?'−'+fmtK(-n,s):n>=1e9?s+(n/1e9).toFixed(1)+'bn':n>=1e6?s+(n/1e6).toFixed(1)+'M':n>=1000?s+(n/1000).toFixed(0)+'k':s+Math.round(n);
 
 function buildSchedule(P,rate,years,monthly,freqN){
   const r=(rate/100)/freqN,mpp=12/freqN;
@@ -1501,7 +1512,7 @@ function drawViz3D(g,S,D){
 }
 
 const VIZ_H='clamp(320px, 50vw, 470px)';
-function fvClosed(P,rate,years,monthly,freqN){ const r=rate/100/freqN,n=years*freqN,c=monthly*12/freqN,gr=Math.pow(1+r,n); return r>0?P*gr+c*(gr-1)/r:P+c*n; }
+function fvClosed(P,rate,years,monthly,freqN){ const r=rate/100/freqN,n=years*freqN,c=monthly*12/freqN,gr=Math.pow(1+r,n); return r!==0?P*gr+c*(gr-1)/r:P+c*n; }
 function VizPanel({ title, take, legend, children, fun }){
   return <div className="panel viz3d-panel">
     <div className="viz3d-head">
@@ -1557,18 +1568,69 @@ function FunTape(){
 /* ─────────────────────────────────────────
    SLIDER
 ───────────────────────────────────────── */
-function Slider({ label, min, max, step, value, onChange, display, fun }){
+/* ─────────────────────────────────────────
+   SLIDER CONTROL · shared by every tool
+   Drag the slider, or click the value and type any number
+   (accepts £, %, commas, and k / m shorthands such as 250k or 1.2m).
+───────────────────────────────────────── */
+const KIND_LIMITS = {
+  money:  { lo:0,    hi:1e9, int:false },
+  years:  { lo:1,    hi:100, int:true  },
+  ret:    { lo:-50,  hi:100, int:false },
+  vol:    { lo:0,    hi:100, int:false },
+};
+function kindOf(label){
+  const l=label.toLowerCase();
+  if(/year|horizon/.test(l)) return 'years';
+  if(/volatil|std/.test(l)) return 'vol';
+  if(/return|rate/.test(l)) return 'ret';
+  return 'money';
+}
+function parseTyped(txt){
+  let t=String(txt).trim().toLowerCase().replace(/[£$€,\s%]|yrs?|years?/g,'');
+  let mult=1; if(/k$/.test(t)){ mult=1e3; t=t.slice(0,-1); } else if(/m$/.test(t)){ mult=1e6; t=t.slice(0,-1); }
+  if(!/^-?\d*\.?\d+$/.test(t)) return null;
+  return parseFloat(t)*mult;
+}
+function SliderCtrl({ label, min, max, step, value, onChange, display, fun, kind }){
+  const k=KIND_LIMITS[kind||kindOf(label)];
+  const [editing,setEditing]=useState(false);
+  const [draft,setDraft]=useState('');
+  const [bad,setBad]=useState(false);
+  const inRef=useRef(null);
+  useEffect(()=>{ if(editing&&inRef.current){ inRef.current.focus(); inRef.current.select(); } },[editing]);
+  const start=()=>{ setDraft(String(value)); setBad(false); setEditing(true); };
+  const commit=()=>{
+    const v=parseTyped(draft);
+    if(v===null||!isFinite(v)){ setBad(true); inRef.current&&inRef.current.focus(); return; }
+    let x=Math.min(k.hi,Math.max(k.lo,v)); if(k.int) x=Math.round(x); else x=Math.round(x*100)/100;
+    onChange(x); setEditing(false);
+  };
+  const name = fun ? (FUN[label] || label.toLowerCase()) : label;
+  const outside = value<min||value>max;
   return(
     <div className="ctrl">
       <div className="ctrl-top">
-        <span className="ctrl-name">{T(label,fun)}</span>
-        <span className="ctrl-val">{display}</span>
+        <span className="ctrl-name">{name}</span>
+        {editing
+          ? <input ref={inRef} className={`ctrl-input${bad?' bad':''}`} type="text" inputMode="decimal" enterKeyHint="done"
+              aria-label={`Type ${label.toLowerCase()}`} value={draft}
+              onChange={e=>{ setDraft(e.target.value); setBad(false); }}
+              onKeyDown={e=>{ if(e.key==='Enter'){ e.preventDefault(); commit(); } else if(e.key==='Escape'){ setEditing(false); } }}
+              onBlur={()=>{ const v=parseTyped(draft); if(v===null) setEditing(false); else commit(); }}/>
+          : <button type="button" className="ctrl-val ctrl-val-btn" onClick={start}
+              title="Click to type an exact value" aria-label={`${label}: ${display}. Click to type a value`}>
+              {display}<span className="ctrl-edit" aria-hidden="true">✎</span>
+            </button>}
       </div>
-      <input type="range" min={min} max={max} step={step} value={value}
+      <input type="range" min={min} max={max} step={step} value={Math.min(max,Math.max(min,value))}
+        className={outside?'beyond':''} aria-label={label}
         onChange={e=>onChange(Number(e.target.value))}/>
+      {outside&&<div className="ctrl-beyond">{fun?'custom value — beyond the slider 🚀':'Typed value, beyond the slider range'}</div>}
     </div>
   );
 }
+const Slider = SliderCtrl;
 
 /* ─────────────────────────────────────────
    CALCULATOR PAGE
@@ -1590,8 +1652,8 @@ function CalculatorPage({ fun, theme }){
   const finalBal    = last.balance;
   const totalInvest = last.totalContrib;
   const interest    = last.totalGain;
-  const multiplier  = (finalBal/totalInvest).toFixed(2);
-  const cagr        = ((Math.pow(finalBal/totalInvest,1/years)-1)*100).toFixed(1);
+  const multiplier  = totalInvest>0 ? (finalBal/totalInvest).toFixed(2) : '–';
+  const cagr        = totalInvest>0&&finalBal>0 ? ((Math.pow(finalBal/totalInvest,1/years)-1)*100).toFixed(1) : '–';
 
   // Use the same accessible colours as the UI in every mode.
   const p=chartPalette();
@@ -1654,8 +1716,8 @@ function CalculatorPage({ fun, theme }){
 
   // 3D growth landscape: final value for every (years, return) pair
   const land = React.useMemo(()=>{
-    const Ymax=Math.min(50,Math.max(10,Math.round(years*1.5))), Rmax=Math.min(30,Math.max(10,Math.ceil(rate*1.6)));
-    const xs=Array.from({length:26},(_,i)=>Ymax*i/25), ys=Array.from({length:21},(_,j)=>Rmax*j/20);
+    const Ymax=Math.max(10,Math.round(years*1.5)), Rmax=Math.max(10,Math.ceil(rate*1.6)), Rmin=Math.min(0,Math.floor(rate*1.3));
+    const xs=Array.from({length:26},(_,i)=>Ymax*i/25), ys=Array.from({length:21},(_,j)=>Rmin+(Rmax-Rmin)*j/20);
     const z=xs.map(Y=>ys.map(R=>fvClosed(principal,R,Y,monthly,freqN)));
     const path=xs.filter(Y=>Y<years).concat([years]).map(Y=>[Y,rate,fvClosed(principal,rate,Y,monthly,freqN)]);
     const plus=Math.min(Ymax,years+10);
@@ -1786,9 +1848,9 @@ function CalculatorPage({ fun, theme }){
                     <td>Y{row.year}</td>
                     <td className="tot">{fmtN(row.balance,sym,locale)}</td>
                     <td>{fmtN(row.totalContrib,sym,locale)}</td>
-                    <td className="up">+{fmtN(row.yearInterest,sym,locale)}</td>
-                    <td className="up">+{fmtN(row.balance-row.totalContrib,sym,locale)}</td>
-                    <td className="up">+{pct}%</td>
+                    <td className={row.yearInterest<0?'down':'up'}>{row.yearInterest>=0?'+':''}{fmtN(row.yearInterest,sym,locale)}</td>
+                    <td className={row.balance<row.totalContrib?'down':'up'}>{row.balance>=row.totalContrib?'+':''}{fmtN(row.balance-row.totalContrib,sym,locale)}</td>
+                    <td className={pct<0?'down':'up'}>{pct>=0?'+':''}{pct}%</td>
                   </tr>
                 );
               })}
@@ -2145,7 +2207,7 @@ function MonteCarloPage({ fun, theme }){
   const canvasRef = useRef(null);
   const sym='£', locale='en-GB';
   const fmtC = v => sym+Math.round(v).toLocaleString(locale);
-  const fmtK = v => v>=1e6?sym+(v/1e6).toFixed(1)+'M':v>=1000?sym+(v/1000).toFixed(0)+'k':sym+Math.round(v);
+  const fmtK = v => v>=1e9?sym+(v/1e9).toFixed(1)+'bn':v>=1e6?sym+(v/1e6).toFixed(1)+'M':v>=1000?sym+(v/1000).toFixed(0)+'k':sym+Math.round(v);
 
   const simulate = useCallback(()=>{
     setRunning(true);
@@ -2224,12 +2286,6 @@ function MonteCarloPage({ fun, theme }){
     return {xs:yrs,ys,z,shares,bw,med,ticks,above};
   },[result]);
 
-  const SlC = ({ label, min, max, step, value, onChange, display }) => (
-    <div className="ctrl">
-      <div className="ctrl-top"><span className="ctrl-name">{fun?label.toLowerCase():label}</span><span className="ctrl-val">{display}</span></div>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={e=>onChange(Number(e.target.value))}/>
-    </div>
-  );
 
   return(
     <div className="page">
@@ -2250,11 +2306,11 @@ function MonteCarloPage({ fun, theme }){
       <div className="two-col">
         <div className="panel">
           <div className="panel-head"><div className="panel-dot"></div><span className="panel-label">{fun?'⚙️ variables':'Parameters'}</span></div>
-          <SlC label="Starting portfolio"  min={1000}  max={500000} step={1000}  value={portVal}  onChange={setPortVal}  display={'£'+portVal.toLocaleString()}/>
-          <SlC label="Monthly contribution" min={0}    max={5000}   step={50}    value={contrib}  onChange={setContrib}  display={contrib===0?'None':'£'+contrib.toLocaleString()}/>
-          <SlC label="Time horizon (years)" min={5}    max={50}     step={1}     value={years}    onChange={setYears}    display={`${years} yrs`}/>
-          <SlC label="Expected return"      min={1}    max={20}     step={0.5}   value={retMean}  onChange={setRetMean}  display={`${retMean}%`}/>
-          <SlC label="Volatility (std dev)" min={2}    max={35}     step={0.5}   value={retStd}   onChange={setRetStd}   display={`${retStd}%`}/>
+          <SliderCtrl fun={fun} label="Starting portfolio"  min={1000}  max={500000} step={1000}  value={portVal}  onChange={setPortVal}  display={'£'+portVal.toLocaleString()}/>
+          <SliderCtrl fun={fun} label="Monthly contribution" min={0}    max={5000}   step={50}    value={contrib}  onChange={setContrib}  display={contrib===0?'None':'£'+contrib.toLocaleString()}/>
+          <SliderCtrl fun={fun} label="Time horizon (years)" min={5}    max={50}     step={1}     value={years}    onChange={setYears}    display={`${years} yrs`}/>
+          <SliderCtrl fun={fun} label="Expected return"      min={1}    max={20}     step={0.5}   value={retMean}  onChange={setRetMean}  display={`${retMean}%`}/>
+          <SliderCtrl fun={fun} label="Volatility (std dev)" min={2}    max={35}     step={0.5}   value={retStd}   onChange={setRetStd}   display={`${retStd}%`}/>
           <button className="add-btn" style={{width:'100%',padding:'10px',fontSize:13,marginTop:8}} onClick={simulate}>
             {running?(fun?'crunching numbers... ⚙️':'Running 500 simulations...'):(fun?'🎲 run the sims':'▶ Run Simulation')}
           </button>
@@ -2360,7 +2416,7 @@ function FeeTaxPage({ fun, theme }){
   const feeCanvasRef = useRef(null);
   const taxCanvasRef = useRef(null);
   const sym='£', locale='en-GB';
-  const fmtK = v => v>=1e6?sym+(v/1e6).toFixed(1)+'M':v>=1000?sym+(v/1000).toFixed(0)+'k':sym+Math.round(v);
+  const fmtK = v => v>=1e9?sym+(v/1e9).toFixed(1)+'bn':v>=1e6?sym+(v/1e6).toFixed(1)+'M':v>=1000?sym+(v/1000).toFixed(0)+'k':sym+Math.round(v);
   const fmtC = v => sym+Math.round(v).toLocaleString(locale);
 
   // Fee schedules
@@ -2442,12 +2498,6 @@ function FeeTaxPage({ fun, theme }){
   useEffect(()=>()=>{[feeChart,taxChart].forEach(c=>{if(c)c.destroy()});feeChart=null;taxChart=null;},[]);
   useEffect(()=>{if(tab!=='fee'&&feeChart){feeChart.destroy();feeChart=null;} if(tab!=='tax'&&taxChart){taxChart.destroy();taxChart=null;}},[tab]);
 
-  const SlC=({label,min,max,step,value,onChange,display})=>(
-    <div className="ctrl">
-      <div className="ctrl-top"><span className="ctrl-name">{fun?label.toLowerCase():label}</span><span className="ctrl-val">{display}</span></div>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={e=>onChange(Number(e.target.value))}/>
-    </div>
-  );
 
   return(
     <div className="page">
@@ -2468,10 +2518,10 @@ function FeeTaxPage({ fun, theme }){
         <div className="two-col">
           <div className="panel">
             <div className="panel-head"><div className="panel-dot"></div><span className="panel-label">{fun?'⚙️ settings':'Parameters'}</span></div>
-            <SlC label="Starting value"      min={1000}  max={200000} step={500}  value={portVal}  onChange={setPortVal}  display={fmtC(portVal)}/>
-            <SlC label="Monthly contribution" min={0}    max={3000}   step={50}   value={contrib}  onChange={setContrib}  display={contrib===0?'None':'£'+contrib}/>
-            <SlC label="Time horizon"         min={5}    max={40}     step={1}    value={years}    onChange={setYears}    display={`${years} yrs`}/>
-            <SlC label="Gross annual return"  min={2}    max={20}     step={0.5}  value={grossRet} onChange={setGrossRet} display={`${grossRet}%`}/>
+            <SliderCtrl fun={fun} label="Starting value"      min={1000}  max={200000} step={500}  value={portVal}  onChange={setPortVal}  display={fmtC(portVal)}/>
+            <SliderCtrl fun={fun} label="Monthly contribution" min={0}    max={3000}   step={50}   value={contrib}  onChange={setContrib}  display={contrib===0?'None':'£'+contrib}/>
+            <SliderCtrl fun={fun} label="Time horizon"         min={5}    max={40}     step={1}    value={years}    onChange={setYears}    display={`${years} yrs`}/>
+            <SliderCtrl fun={fun} label="Gross annual return"  min={2}    max={20}     step={0.5}  value={grossRet} onChange={setGrossRet} display={`${grossRet}%`}/>
           </div>
           <div className="panel">
             <div className="panel-head"><div className="panel-dot" style={{background:'var(--green)'}}></div><span className="panel-label">{fun?'💀 fee damage':'After-fee outcomes'}</span></div>
@@ -2520,10 +2570,10 @@ function FeeTaxPage({ fun, theme }){
         <div className="two-col">
           <div className="panel">
             <div className="panel-head"><div className="panel-dot"></div><span className="panel-label">{fun?'⚙️ settings':'Parameters'}</span></div>
-            <SlC label="Starting value"       min={1000}  max={200000} step={500} value={taxPortVal}  onChange={setTaxPortVal}  display={fmtC(taxPortVal)}/>
-            <SlC label="Monthly contribution" min={0}     max={3000}   step={50}  value={taxContrib}  onChange={setTaxContrib}  display={taxContrib===0?'None':'£'+taxContrib}/>
-            <SlC label="Time horizon"         min={5}     max={40}     step={1}   value={taxYears}    onChange={setTaxYears}    display={`${taxYears} yrs`}/>
-            <SlC label="Annual return"        min={2}     max={20}     step={0.5} value={taxReturn}   onChange={setTaxReturn}   display={`${taxReturn}%`}/>
+            <SliderCtrl fun={fun} label="Starting value"       min={1000}  max={200000} step={500} value={taxPortVal}  onChange={setTaxPortVal}  display={fmtC(taxPortVal)}/>
+            <SliderCtrl fun={fun} label="Monthly contribution" min={0}     max={3000}   step={50}  value={taxContrib}  onChange={setTaxContrib}  display={taxContrib===0?'None':'£'+taxContrib}/>
+            <SliderCtrl fun={fun} label="Time horizon"         min={5}     max={40}     step={1}   value={taxYears}    onChange={setTaxYears}    display={`${taxYears} yrs`}/>
+            <SliderCtrl fun={fun} label="Annual return"        min={2}     max={20}     step={0.5} value={taxReturn}   onChange={setTaxReturn}   display={`${taxReturn}%`}/>
             <div style={{marginTop:8,padding:'10px 12px',background:'var(--surface2)',border:'1px solid var(--border)',borderRadius:'var(--radius)',fontSize:12,color:'var(--text-2)',lineHeight:1.6}}>
               {fun?'📌 assumes ~20% tax drag on GIA gains (CGT + dividend tax) vs 0% inside ISA. actual tax depends on ur situation':'Assumes ~20% effective tax drag on GIA returns (CGT + dividend tax). ISA returns are completely tax-free. Consult an adviser for your situation.'}
             </div>
