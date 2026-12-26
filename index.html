@@ -28,58 +28,66 @@
   <div class="scenes">
     <section class="ask" data-scene="ask">
       <div>
+        <p class="step-n">Step 1 of 5 · Your plan</p>
         <h1>Would your money have lasted?</h1>
-        <p class="sub">Test your retirement plan against every year of market history since 1871.</p>
+        <p class="sub">Can your savings pay for life after work? Find out using real ups and downs since 1871.</p>
         <form id="form" novalidate>
-          <p class="say">I’m <label><span class="vh">Your age</span><input id="q-age" inputmode="numeric" autocomplete="off" size="2" maxlength="2"></label> with <label>£<input id="q-pot" inputmode="numeric" autocomplete="off" size="8" maxlength="9" aria-label="Pensions and ISAs, in pounds"></label> in pensions and ISAs.
+          <p class="say">I’m <label><span class="vh">Your age</span><input id="q-age" inputmode="numeric" autocomplete="off" size="2" maxlength="2"></label> with <label>£<input id="q-pot" inputmode="numeric" autocomplete="off" size="8" maxlength="9" aria-label="Pensions and ISAs, in pounds"></label> saved in pensions and ISAs.
           <span class="working">I’ll stop work at <label><span class="vh">Age you’ll stop work</span><input id="q-retire" inputmode="numeric" autocomplete="off" size="2" maxlength="2"></label>, saving <label>£<span class="vh">Monthly saving until then, in pounds</span><input id="q-save" inputmode="numeric" autocomplete="off" size="5" maxlength="5"></label> a month until then.</span>
-          In retirement I’ll spend <label>£<span class="vh">Monthly spending in retirement, in pounds</span><input id="q-spend" inputmode="numeric" autocomplete="off" size="5" maxlength="6"></label> a month.</p>
+          After that I’ll spend <label>£<span class="vh">Monthly spending in retirement, in pounds</span><input id="q-spend" inputmode="numeric" autocomplete="off" size="5" maxlength="6"></label> a month.</p>
           <label class="tick"><input type="checkbox" id="q-stopped"> I’ve already stopped work</label>
           <details class="guide"><summary>Not sure what you’ll spend?</summary><div>
             <button type="button" data-spend="1160">Basic <b>£1,160</b></button><button type="button" data-spend="2725">Moderate <b>£2,725</b></button><button type="button" data-spend="3780">Comfortable <b>£3,780</b></button>
             <small>A month, one person, no rent or mortgage. <a href="https://www.retirementlivingstandards.org.uk/">Retirement Living Standards</a>, 2026.</small>
           </div></details>
           <p class="bad" id="bad" role="alert"></p>
-          <button class="go" type="submit">Test my plan</button>
+          <button class="go" type="submit">Show my answer</button>
         </form>
         <p class="note" id="note">These are example numbers. Use yours: they stay on this device.</p>
       </div>
     </section>
     <section class="verdict" data-scene="verdict" id="verdict">
       <div>
+        <p class="step-n">Step 2 of 5 · Your answer</p>
         <h2 id="v-head"></h2>
         <p id="v-text" class="big"></p>
-        <p class="legend"><span><i class="g"></i>Lasted</span><span><i class="r"></i>Ran out</span><span><i class="o"></i>Still going</span></p>
-        <p class="note">Each line is your plan, started in a different year. Higher means more money.</p>
-        <label class="scrub"><span class="try">Slide to try any starting year</span><canvas id="bars" aria-hidden="true"></canvas><input type="range" id="year" aria-label="Choose a starting year"><span id="scrubtext" aria-live="polite"></span></label>
-        <button class="line" type="button" id="fly">Watch this year play out</button>
+        <p class="legend"><span><i class="g"></i>Money lasted</span><span><i class="r"></i>Ran out</span><span><i class="o"></i>Not finished</span></p>
+        <label class="scrub"><span class="try">What if the future went like the years after…</span><canvas id="bars" aria-hidden="true"></canvas><input type="range" id="year" aria-label="Choose a starting year"><span id="scrubtext" aria-live="polite"></span></label>
+        <button class="line" type="button" id="fly"></button>
+        <button class="next" type="button" data-go="levers">Next: what you could change ↓</button>
       </div>
     </section>
     <section class="levers" data-scene="levers" id="levers">
       <div>
+        <p class="step-n">Step 3 of 5 · Try changes</p>
         <h2>What could you change?</h2>
         <p class="score" aria-live="polite"><b id="l-n"></b> <span id="l-of"></span></p>
         <div id="rescue"></div>
         <div id="sliders"></div>
         <button class="line" type="button" id="undo" hidden>Back to my original plan</button>
+        <button class="next" type="button" data-go="flight">Next: bad times ↓</button>
       </div>
     </section>
     <section class="flight" data-scene="flight" id="flight">
       <div>
-        <h2>Live through a hard time</h2>
+        <p class="step-n">Step 4 of 5 · Bad times</p>
+        <h2>What if bad times hit?</h2>
         <div class="pick" id="pick" role="group" aria-label="Choose a starting year"></div>
         <button class="go" type="button" id="play">Play it</button>
         <div id="beats"></div>
+        <button class="next" type="button" data-go="money">Next: your monthly money ↓</button>
       </div>
     </section>
   </div>
 </div>
 
-<section class="uk">
+<section class="uk" id="money">
   <div class="wide">
-    <h2>Your money, month by month</h2>
-    <p class="lead">A UK retirement has rules about what you can touch, and when. This is your plan under the 2026/27 rules.</p>
-    <label class="choose">If you had started in <select id="hist"></select></label>
+    <p class="step-n">Step 5 of 5 · Monthly money</p>
+    <h2>Where your money comes from</h2>
+    <p class="lead">After you stop work, money can come from three places:</p>
+    <ul class="places"><li><b>State Pension</b>, paid by the government</li><li><b>Your pension</b>, which you can’t touch until 55 or 57</li><li><b>Your ISA</b>, tax-free savings you can use any time</li></ul>
+    <label class="choose">Show the future that goes like <select id="hist"></select></label>
     <div class="months" id="months"></div>
     <p class="key" id="key"></p>
     <p class="note" id="chartnote"></p>
@@ -92,8 +100,8 @@
 
 <section class="keep">
   <div class="wide">
-    <h2>Keep this plan</h2>
-    <p class="lead">Your plan is a link. There’s no account, and your numbers aren’t sent to us or anyone else. The link contains them, so only share it with people you’d tell.</p>
+    <h2>Save your plan</h2>
+    <p class="lead">You don’t need an account. This link holds your numbers, and we never receive them. Only share it with people you trust.</p>
     <p class="url" id="url"></p>
     <p class="row"><button class="go" type="button" id="copy">Copy my link</button><button class="line" type="button" id="share" hidden>Share it</button><button class="line" type="button" id="forget">Forget my numbers</button></p>
     <p class="note" id="kept" role="status"></p>
@@ -102,14 +110,14 @@
 
 <section class="how">
   <div class="wide">
-    <h2>How it works, and where it’s wrong</h2>
-    <div class="cols">
-      <div><h3>It’s American history</h3><p>It uses US shares and 10-year government bonds, after US inflation. The US did better than most countries, so British history would probably look harsher. Prices are monthly averages, which softens the worst days.</p></div>
-      <div><h3>The past isn’t a forecast</h3><p><span id="count">The score</span> counts past starting years. It isn’t your chance of success. Neighbouring years share most of their markets, so there are far fewer truly separate histories than lines.</p></div>
-      <div><h3>Everything is in today’s money</h3><p>Spending, tax bands and the State Pension all keep pace with prices. In fact, income tax bands are frozen until 2031, so real tax bills are likely to be higher.</p></div>
-      <div><h3>What’s left out</h3><p>Couples, Scottish tax bands, workplace pensions that pay a set income, savings outside an ISA or pension, tax relief on what you pay in, care costs, inheritance tax, and pay earned after retiring.</p></div>
-      <div><h3>How you spend</h3><p>Each January you take the year’s spending: State Pension first, then enough pension to use your tax-free allowance, then your ISA, then more pension. A quarter of each pension withdrawal is tax-free.</p></div>
-      <div><h3>When it fails</h3><p>A history fails in the first year you can’t pay for everything before you turn 95. Real people would cut back sooner, so failing here means your plan needed to change.</p></div>
+    <h2>Good to know</h2>
+    <div class="qa">
+      <details><summary>Is this a prediction?</summary><p><span id="count">The score</span> counts how often your plan worked in the past. It isn’t your chance of success. Years next to each other share most of their history, so there are fewer truly different tries than it looks.</p></details>
+      <details><summary>Whose markets are these?</summary><p>American shares and government bonds, since 1871. America did better than most countries, so British history would probably look worse.</p></details>
+      <details><summary>What does “today’s prices” mean?</summary><p>Rising prices are already taken out, so £100 buys the same in any year shown. Tax bands are assumed to rise with prices too. They are actually frozen until 2031, so you may pay more tax.</p></details>
+      <details><summary>What is left out?</summary><p>Couples, Scottish tax, pensions that pay a set income, savings outside an ISA or pension, tax relief on what you pay in, care costs, inheritance tax and pay from work after you stop.</p></details>
+      <details><summary>In what order is money used?</summary><p>Each January you take a year of spending: State Pension first, then some of your pension up to the tax-free limit, then your ISA, then more pension. A quarter of each pension withdrawal is tax-free.</p></details>
+      <details><summary>What counts as running out?</summary><p>The first year you can’t pay for everything before you turn 95. In real life you would probably spend less before that, so read it as “this plan needs to change”.</p></details>
     </div>
     <p class="note">Market data prepared by Robert Shiller, from <a href="https://github.com/datasets/s-and-p-500">this open dataset</a>, to September 2026. Check your own State Pension with the <a href="https://www.gov.uk/check-state-pension">GOV.UK forecast</a>. This is for learning. It isn’t financial advice, and I’m not a financial adviser.</p>
   </div>

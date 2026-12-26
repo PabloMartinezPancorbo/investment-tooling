@@ -2,7 +2,7 @@ const L = window.InvestIQLife, $ = i => document.getElementById(i), calm = match
 const NF = n => Math.round(n).toLocaleString('en-GB'), near = n => { const a = Math.abs(n); return a >= 1e6 ? '£' + (n / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace(/\.0$/, '') + ' million' : a >= 1e4 ? '£' + NF(Math.round(n / 1e3) * 1e3) : '£' + NF(Math.round(n / 100) * 100) };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], when = (start, m) => MONTHS[m % 12] + ' ' + (start + Math.floor(m / 12)), pct = x => Math.round(x * 100) + '%';
 const EXAMPLE = { ...L.DEFAULTS, spend: 2700 };
-const PAST = { 1929: 'Shares have boomed for years. The Wall Street Crash is nine months away.', 1973: 'An oil shock and years of high inflation are about to begin.', 2008: 'Banks are about to fail around the world.' };
+const PAST = { 1929: 'Shares have been rising for years. A huge crash is nine months away.', 1973: 'Oil is about to get expensive, and prices in shops will soar.', 2008: 'Big banks are about to fail.' };
 
 const E = L.make(await (await fetch('data/history.json')).json()), store = { get() { try { return localStorage.getItem(KEY) } catch { return null } }, set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY) } catch { } } };
 let mine = L.decode(location.hash) || L.decode(store.get()), base = mine || L.clean(EXAMPLE), plan = base, res = E.all(plan), picks = E.pick(res), sel = picks.worst ?? 1929, custom = null, land = null, shown = null, run_ = null, playing = 0, played = 1;
@@ -20,33 +20,33 @@ function use(p, { own = true, fresh = false } = {}) {
 
 // ---------- the verdict, and one year at a time
 const run = y => res.runs[y - L.FROM];
-function outcome(r) { const end = r.start + r.pots.length - 1; return r.state === 'failed' ? r.why === 'locked' ? `you can’t pay the bills at ${r.failAge}: the rest is locked in your pension.` : `your money runs out at ${r.failAge}.` : r.state === 'lasted' ? `you reach ${L.END} with ${near(r.end)} left.` : `you’d have ${near(r.end)} today. This one isn’t over, so it isn’t counted.` }
+function outcome(r) { const n = r.pots.length - 1; return r.state === 'failed' ? r.why === 'locked' ? `you can’t pay your bills at ${r.failAge}, because your pension is still locked.` : `your money runs out at age ${r.failAge}.` : r.state === 'lasted' ? `you still have ${near(r.end)} at age ${L.END}.` : `after ${n} years you have ${near(r.end)}. This one isn’t finished, so we don’t count it.` }
 function bars() {
   const c = $('bars'), d = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight; if (!w) return; c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.scale(d, d); const n = res.runs.length, s = (w - 26) / (n - 1);
   res.runs.forEach((r, i) => { const x = 13 + i * s, on = r.start === sel, tall = r.state === 'failed' ? .35 + .55 * (r.failAge - plan.age) / (L.END - plan.age) : .92; g.fillStyle = r.state === 'failed' ? '#c42f19' : r.state === 'lasted' ? '#00796d' : '#a9bcc0'; const bw = on ? 5 : Math.max(1, s * .62); g.fillRect(x - bw / 2, on ? 0 : h * (1 - tall), bw, on ? h : h * tall) })
 }
-function year() { const r = run(sel); $('scrubtext').textContent = `${sel === picks.worst ? 'Your toughest start, ' + sel : 'Start in ' + sel}: ${outcome(r)}`; $('year').setAttribute('aria-valuetext', $('scrubtext').textContent); $('fly').textContent = `Watch ${sel} play out`; if (land) { land.sel = scene === 'verdict' ? sel - L.FROM : -1; land.dirty = 1 } bars() }
+function year() { const r = run(sel); $('scrubtext').textContent = `${sel === picks.worst ? sel + ', your worst case' : sel}: ${outcome(r)}`; $('year').setAttribute('aria-valuetext', $('scrubtext').textContent); $('fly').textContent = `Watch ${sel}`; if (land) { land.sel = scene === 'verdict' ? sel - L.FROM : -1; land.dirty = 1 } bars() }
 
 // ---------- living through one history
-const EVENT = { 1929: 'The Crash', 1973: 'Oil shock', 2008: 'Bank crisis' };
+const EVENT = { 1929: 'Great crash', 1973: 'Oil crisis', 2008: 'Bank crisis' };
 function story(y) {
   const r = E.live(plan, y, true), m = r.monthly, ix = r.index, n = m.length - 1, stop = r.failAge === null ? n : (r.failAge - plan.age) * 12, age = i => plan.age + Math.floor(i / 12), out = [];
   const deepest = to => { let peak = 0, best = { fall: 0 }; for (let i = 0; i <= to; i++) { if (ix[i] > ix[peak]) peak = i; const f = 1 - ix[i] / ix[peak]; if (f > best.fall) best = { fall: f, i, peak } } return best }; // market falls only, before any spending
   const early = deepest(Math.min(stop, 120)), ever = deepest(stop);
-  out.push({ at: .02, text: PAST[y] || (y === picks.worst ? 'This is the toughest finished start for your plan.' : 'You don’t know what’s coming. Nobody did.') });
-  if (early.fall > .05) { out.push({ at: early.i / n, text: `By ${when(y, early.i)}, aged ${age(early.i)}, your investments are down ${pct(early.fall)} after inflation, with ${near(m[early.i])} left.` }); let back = -1; for (let i = early.i; i <= stop; i++) if (ix[i] >= ix[early.peak]) { back = i; break } if (back > 0) out.push({ at: back / n, text: `They recover by ${when(y, back)}.` }) }
-  else out.push({ at: .1, text: 'Your first ten years bring no big fall.' });
-  if (ever.fall > early.fall + .1) out.push({ at: ever.i / n, text: `A bigger fall comes later: down ${pct(ever.fall)} by ${when(y, ever.i)}, when you’re ${age(ever.i)}.` });
+  out.push({ at: .02, text: PAST[y] || (y === picks.worst ? 'This was the worst time to start your plan.' : 'You don’t know what’s coming. Nobody did.') });
+  if (early.fall > .05) { out.push({ at: early.i / n, text: `${when(y, early.i)}, age ${age(early.i)}: your investments have fallen ${pct(early.fall)}. You have ${near(m[early.i])}.` }); let back = -1; for (let i = early.i; i <= stop; i++) if (ix[i] >= ix[early.peak]) { back = i; break } if (back > 0) out.push({ at: back / n, text: `By ${when(y, back)} they have recovered.` }) }
+  else out.push({ at: .1, text: 'No big fall in your first ten years.' });
+  if (ever.fall > early.fall + .1) out.push({ at: ever.i / n, text: `Later, a bigger fall: ${pct(ever.fall)} by ${when(y, ever.i)}, when you’re ${age(ever.i)}.` });
   const spa = L.statePensionAge(plan.age), f = r.failAge; let end;
   if (r.state === 'failed') end = r.why === 'locked' ? `In ${y + f - plan.age} you’re ${f} and can’t pay the bills. The rest is locked in your pension until 57.` : `In ${y + f - plan.age}, at ${f}, the money runs out. ${f >= spa ? 'From here you’d have only the State Pension.' : `Your State Pension doesn’t start until ${spa}.`}`;
-  else if (r.state === 'lasted') end = `You reach ${L.END} with ${near(r.end)} left.`; else end = `By ${when(y, n)} you’re ${age(n)}, with ${near(m[n])}. History stops here.`;
+  else if (r.state === 'lasted') end = `At age ${L.END} you still have ${near(r.end)}.`; else end = `Today, in this story, you’d be ${age(n)} with ${near(m[n])}. We don’t know the rest yet.`;
   out.push({ at: r.state === 'failed' ? Math.min(.985, stop / n) : .97, text: end, end: r.state }); return { r, beats: out.sort((a, b) => a.at - b.at) }
 }
 const years = () => [...new Set([1929, 1973, 2008, custom ?? picks.worst ?? 1966])];
 function reveal(p) { prog = p; if (run_) for (const b of run_.beats) b.p.classList.toggle('on', p >= b.at - .012); if (land && scene === 'flight') { land.head = p; land.dirty = 1 } }
 function stopPlay() { cancelAnimationFrame(playing); playing = 0; $('play').textContent = run_ && played ? 'Play it' : 'Show the ending' }
 function show(y) {
-  stopPlay(); shown = y; run_ = story(y); const box = $('beats'); box.innerHTML = `<p class="when">You start in January ${y}.</p>`; for (const b of run_.beats) { const p = document.createElement('p'); p.className = 'beat ' + (b.end ? 'end ' + b.end : ''); p.textContent = b.text; box.append(p); b.p = p }
+  stopPlay(); shown = y; run_ = story(y); const box = $('beats'); box.innerHTML = `<p class="when">Imagine you start in January ${y}. Money is shown at today’s prices.</p>`; for (const b of run_.beats) { const p = document.createElement('p'); p.className = 'beat ' + (b.end ? 'end ' + b.end : ''); p.textContent = b.text; box.append(p); b.p = p }
   for (const b of $('pick').children) b.setAttribute('aria-pressed', +b.dataset.y === y); played = 1; reveal(1); $('play').textContent = 'Play it'; if (land && scene === 'flight') { land.fly(run_.r); land.head = prog; land.dirty = 1 }
 }
 function play() {
@@ -56,27 +56,27 @@ function play() {
 }
 $('play').onclick = play;
 function buildStory() {
-  const ys = years(); $('pick').innerHTML = ys.map(y => `<button type="button" data-y="${y}"><b>${y}</b> <span>${EVENT[y] || (y === picks.worst ? 'Your worst' : 'Your pick')}</span></button>`).join('');
+  const ys = years(); $('pick').innerHTML = ys.map(y => `<button type="button" data-y="${y}"><b>${y}</b> <span>${EVENT[y] || (y === picks.worst ? 'Your worst' : 'Your choice')}</span></button>`).join('');
   for (const b of $('pick').children) b.onclick = () => { show(+b.dataset.y); play() };
   show(ys.includes(shown) ? shown : ys[0])
 }
 
 // ---------- what could you change
-const SL = [['retire', 'Stop work at', () => plan.age, () => Math.max(75, plan.age), 1, v => v, 1], ['spend', 'Spend a month', () => 500, () => Math.max(6000, base.spend * 1.5), 25, v => '£' + NF(v), 100], ['save', 'Save a month', () => 0, () => Math.max(3000, base.save), 25, v => '£' + NF(v), 100], ['stocks', 'Money in shares', () => 0, () => 100, 5, v => v + '%', 10]];
-const UKSL = [['pension', 'Share held in pensions, not ISAs', () => 0, () => 100, 5, v => v + '%', 10], ['state', 'Share of the full State Pension I’ll get', () => 0, () => 100, 5, v => v + '%', 10], ['fee', 'Yearly fees', () => 0, () => 2, .1, v => v.toFixed(1) + '%', .1]];
+const SL = [['retire', 'Age you stop work', () => plan.age, () => Math.max(75, plan.age), 1, v => v, 1], ['spend', 'Spending each month', () => 500, () => Math.max(6000, base.spend * 1.5), 25, v => '£' + NF(v), 100], ['save', 'Saving each month', () => 0, () => Math.max(3000, base.save), 25, v => '£' + NF(v), 100], ['stocks', 'Savings in shares', () => 0, () => 100, 5, v => v + '%', 10]];
+const UKSL = [['pension', 'Savings held in a pension (the rest in ISAs)', () => 0, () => 100, 5, v => v + '%', 10], ['state', 'How much of the full State Pension you’ll get', () => 0, () => 100, 5, v => v + '%', 10], ['fee', 'Yearly charges', () => 0, () => 2, .1, v => v.toFixed(1) + '%', .1]];
 for (const [box, list] of [['sliders', SL], ['ukset', UKSL]]) for (const [k, name, lo, hi, step, , nudge] of list) {
-  const l = document.createElement('div'); l.className = 'sl'; l.id = 'c-' + k; l.innerHTML = `<label for="s-${k}">${name}</label><span class="step"><button type="button" aria-label="${name}: less">−</button><b></b><button type="button" aria-label="${name}: more">+</button></span><input type="range" step="${step}" id="s-${k}">`; $(box).append(l);
+  const l = document.createElement('div'); l.className = 'sl'; l.id = 'c-' + k; l.innerHTML = `<label for="s-${k}">${name}</label><span class="step"><button type="button" aria-label="${name}: less">−</button><b></b><button type="button" aria-label="${name}: more">+</button></span><input type="range" step="${step}" id="s-${k}">`; $(box).append(l); if (k === 'stocks') l.querySelector('label').insertAdjacentHTML('beforeend', '<small>Rest in government bonds</small>');
   const set = v => use({ ...plan, [k]: v }, { own: !!mine }); l.lastChild.addEventListener('input', e => set(+e.target.value));
   l.querySelectorAll('button').forEach((b, i) => b.onclick = () => set(Math.round(Math.min(hi(), Math.max(lo(), plan[k] + (i ? nudge : -nudge))) * 100) / 100))
 }
 function levers() {
   for (const [k, , lo, hi, , f] of [...SL, ...UKSL]) { const i = $('s-' + k), box = $('c-' + k); i.min = lo(); i.max = hi(); i.value = plan[k]; box.querySelector('b').textContent = f(plan[k]); i.setAttribute('aria-valuetext', f(plan[k])); if (k === 'save') box.hidden = plan.age >= plan.retire }
-  $('l-n').textContent = `${res.lasted} of ${res.total}`; $('l-of').textContent = `past starts last to ${L.END}`; $('levers').classList.toggle('poor', res.rate < .8); $('undo').hidden = L.encode(plan) === L.encode(base); clearTimeout(levers.t); levers.t = setTimeout(advise, 120)
+  $('l-n').textContent = `${res.lasted} of ${res.total}`; $('l-of').textContent = `tries lasted to age ${L.END}`; $('levers').classList.toggle('poor', res.rate < .8); $('undo').hidden = L.encode(plan) === L.encode(base); clearTimeout(levers.t); levers.t = setTimeout(advise, 120)
 }
 function advise() {
   const box = $('rescue'); box.innerHTML = ''; const p = document.createElement('p'), d = document.createElement('div'); box.append(p, d); const full = res.rate === 1, goal = full || res.rate >= .95 ? 1 : .95, opts = [], per = n => `£${NF(n)}`;
-  if (full) { const r = E.spare(plan, 1); if (r.retire) opts.push([`Stop work at ${r.retire}`, { retire: r.retire }]); if (r.spend) opts.push([`Spend ${per(r.spend - plan.spend)} more a month`, { spend: r.spend }]); if (r.save !== null) opts.push([`Save ${per(plan.save - r.save)} less a month`, { save: r.save }]); p.textContent = opts.length ? 'You have room to spare. Any one of these still lasted every time. They are the very limit, with nothing left for surprises:' : 'Your plan lasted every time.' }
-  else { const r = E.rescue(plan, goal); if (r.retire) opts.push([`Stop work at ${r.retire}`, { retire: r.retire }]); if (r.spend) opts.push([`Spend ${per(plan.spend - r.spend)} less a month`, { spend: r.spend }]); if (r.save) opts.push([`Save ${per(r.save - plan.save)} more a month`, { save: r.save }]); p.textContent = opts.length ? `${opts.length > 1 ? 'Any one of these' : 'This one change'} would have been enough ${goal === 1 ? 'every time' : 'at least 95 times in 100'}:` : 'No single change is enough here. Try combining a few.' }
+  if (full) { const r = E.spare(plan, 1); if (r.retire) opts.push([`Stop work at ${r.retire}`, { retire: r.retire }]); if (r.spend) opts.push([`Spend ${per(r.spend - plan.spend)} more a month`, { spend: r.spend }]); if (r.save !== null) opts.push([`Save ${per(plan.save - r.save)} less a month`, { save: r.save }]); p.textContent = opts.length ? 'You have money to spare. Any one of these still works every time, but leaves nothing for surprises:' : 'Your plan worked every time.' }
+  else { const r = E.rescue(plan, goal); if (r.retire) opts.push([`Stop work at ${r.retire}`, { retire: r.retire }]); if (r.spend) opts.push([`Spend ${per(plan.spend - r.spend)} less a month`, { spend: r.spend }]); if (r.save) opts.push([`Save ${per(r.save - plan.save)} more a month`, { save: r.save }]); p.textContent = opts.length ? `${opts.length > 1 ? 'Any one of these' : 'This change'} makes your money last ${goal === 1 ? 'every time' : 'at least 95 times in 100'}:` : 'One change is not enough. Try two or three together.' }
   d.tabIndex = -1; for (const [t, c] of opts) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => use({ ...plan, ...c }, { own: !!mine }); d.append(b) }
 }
 $('undo').onclick = () => use(base, { own: !!mine });
@@ -84,7 +84,7 @@ $('undo').onclick = () => use(base, { own: !!mine });
 // ---------- UK income
 const PARTS = [['state', 'State Pension', '#ffd166'], ['pen', 'Your pension', '#5fd0c0'], ['isa', 'Your ISA', '#9db8ff'], ['tax', 'Income tax paid', '#ff8a75'], ['short', 'Missing', '#ffffff40']];
 function uk() {
-  const s = $('hist'), was = +s.value, opts = [[picks.middle, 'a typical start'], [picks.worst, 'your toughest finished start'], ...years().map(y => [y, EVENT[y] || 'your choice'])].filter(([y], i, a) => y && a.findIndex(o => o[0] === y) === i); s.innerHTML = opts.map(([y, n]) => `<option value="${y}">${y}, ${n}</option>`).join(''); if (opts.some(o => o[0] === was)) s.value = was; incomeChart()
+  const s = $('hist'), was = +s.value, opts = [[picks.middle, 'a typical case'], [picks.worst, 'your worst case'], ...years().map(y => [y, EVENT[y] || 'your choice'])].filter(([y], i, a) => y && a.findIndex(o => o[0] === y) === i); s.innerHTML = opts.map(([y, n]) => `<option value="${y}">${y}, ${n}</option>`).join(''); if (opts.some(o => o[0] === was)) s.value = was; incomeChart()
 }
 function incomeChart() {
   const y = +$('hist').value, r = E.live(plan, y, true), svg = $('income'), w = svg.clientWidth, h = svg.clientHeight, a0 = plan.retire, n = L.END - a0, bw = w / n, need = plan.spend * 12, spa = L.statePensionAge(plan.age);
@@ -93,12 +93,12 @@ function incomeChart() {
   out += `<line x1="0" x2="${w}" y1="${Y(need)}" y2="${Y(need)}" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/>`;
   const step = n > 24 ? (w < 600 ? 10 : 5) : n > 12 ? 5 : 2; for (let a = a0; a < L.END; a++) if (a === a0 || a % step === 0 && a - a0 >= step * .7) out += `<text x="${a === a0 ? 0 : (a - a0 + .5) * bw}" y="${h - 8}" text-anchor="${a === a0 ? 'start' : 'middle'}">${a === a0 ? 'Age ' + a : a}</text>`; svg.innerHTML = out;
   $('key').innerHTML = PARTS.filter(([k]) => rows.some(i => i[k] > .5)).map(([, n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
-  $('chartnote').textContent = `Each bar is one year. The dashed line is the £${NF(plan.spend)} a month you want to spend.`;
+  $('chartnote').textContent = `Each bar is one year of your life. The dotted line is your £${NF(plan.spend)} a month.`;
   // the same thing in words: the first year of retirement, and the first year with the State Pension
   const first = [rows[0], rows.find(i => i.state > 0)].filter((v, i, a) => v && a.indexOf(v) === i);
   $('months').innerHTML = first.map(i => `<div><h3>Each month at ${i.age}</h3><dl>${PARTS.filter(([k]) => k !== 'tax' && i[k] >= 120).map(([k, n]) => `<div><dt>${k === 'short' ? 'Missing' : n}</dt><dd>£${NF(i[k] / 12)}</dd></div>`).join('')}</dl></div>`).join('');
   const open = plan.age >= 57, tax = r.income.reduce((s, i) => s + i.tax, 0), last = r.income.length;
-  const facts = [[open ? 'Open' : 'Age 57', open ? 'You can already use your private pension' : plan.age >= 55 ? 'You could take pension money now, but the age rises to 57 in April 2028' : 'Your private pension opens'], [spa <= plan.age ? 'Now' : 'Age ' + spa, spa <= plan.age ? 'You’ve reached State Pension age' : 'Your State Pension starts, under current law'], [near(tax), `Income tax over ${last} ${last === 1 ? 'year' : 'years'} of retirement in this history`]]; $('facts').innerHTML = facts.map(([b, t]) => `<p><b>${b}</b>${t}</p>`).join('');
+  const facts = [[open ? 'Open' : 'Age 57', open ? 'You can already take money from your pension' : plan.age >= 55 ? 'You could take pension money now, but the age rises to 57 in April 2028' : 'You can start taking your own pension'], [spa <= plan.age ? 'Now' : 'Age ' + spa, spa <= plan.age ? 'You’ve reached State Pension age' : 'Your State Pension starts (current law)'], [near(tax), `Income tax you pay in total over ${last} ${last === 1 ? 'year' : 'years'} without work, in this case`]]; $('facts').innerHTML = facts.map(([b, t]) => `<p><b>${b}</b>${t}</p>`).join('');
   const al = $('ukalert'); al.hidden = r.failAge === null; if (r.failAge !== null) al.textContent = r.why === 'locked' ? `At ${r.failAge} your ISA is empty and your pension is still locked. Holding less in pensions, or retiring later, closes the gap.` : `From ${r.failAge} the pots are empty, and ${r.failAge >= spa ? 'the State Pension is all that’s left' : `there’s nothing until your State Pension at ${spa}`}.`
 }
 $('hist').onchange = incomeChart;
@@ -108,7 +108,7 @@ function draw() {
   const lost = res.total - res.lasted, q = res.rate;
   $('v-head').textContent = !lost ? 'Yes, every time' : q >= .95 ? 'Almost always' : q >= .8 ? 'Usually, but not always' : q >= .5 ? 'Only some of the time' : q > 0 ? 'Usually not' : 'No, never';
   $('verdict').classList.toggle('poor', q < .8); $('count').textContent = `“${res.lasted} of ${res.total}”`;
-  $('v-text').textContent = !lost ? `Your money lasted to ${L.END} in all ${res.total} past starting years we can follow to the end.` : `Your money lasted to ${L.END} in ${res.lasted} of ${res.total} past starting years. In the other ${lost === 1 ? 'one' : NF(lost)}, it ran out.`;
+  $('v-text').textContent = `We tried your plan ${res.total} times, each with the ups and downs of a different year in the past. ${!lost ? `Your money lasted to age ${L.END} every time.` : `Your money lasted to age ${L.END} in ${res.lasted} of them, and ran out in ${NF(lost)}.`}`;
   const y = $('year'); y.min = L.FROM; y.max = E.lastStart; y.value = sel; buildStory(); year(); levers(); uk(); $('url').textContent = link(); $('kept').textContent = ''; axes(); scroll()
 }
 
@@ -128,6 +128,7 @@ $('year').addEventListener('input', e => { sel = +e.target.value; year() });
 $('fly').onclick = () => { if (![1929, 1973, 2008].includes(sel)) custom = sel; shown = sel; buildStory(); uk(); $('flight').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); play() };
 
 // ---------- keep it
+for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => $(b.dataset.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(link()); $('kept').textContent = 'Copied. Paste it somewhere safe, and it opens exactly this plan.' } catch { const r = document.createRange(); r.selectNodeContents($('url')); getSelection().removeAllRanges(); getSelection().addRange(r); $('kept').textContent = 'Your browser blocked copying, so the link is selected for you to copy.' } };
 if (navigator.share) { $('share').hidden = false; $('share').onclick = () => navigator.share({ title: 'My plan in InvestIQ', url: link() }).catch(() => { }) }
 $('forget').onclick = () => { store.set(null); history.replaceState(null, '', location.pathname + location.search); mine = null; use(EXAMPLE, { own: false, fresh: true }); fill(); $('kept').textContent = 'Forgotten. This device no longer holds your numbers, but any link you copied still does.' };
@@ -144,12 +145,12 @@ function scroll() {
 addEventListener('scroll', scroll, { passive: true });
 
 let marks = []; function axes() {
-  if (!land) return; const n = L.END - plan.age, ys = [1871, 1900, 1929, 1950, 1973, 2000, 2026], ages = [plan.age, plan.retire > plan.age + (innerWidth > 820 ? 4 : 9) ? plan.retire : null, L.END].filter(Boolean); marks = [...ys.map(y => ({ t: y, x: land.W + 1.2, z: land.z(y), y: 1 })), ...ages.map(a => ({ t: a === plan.retire && a !== plan.age ? 'Retire, ' + a : 'Age ' + a, x: (a - plan.age) / n * land.W, z: land.depth + 3, c: 1 }))];
+  if (!land) return; const n = L.END - plan.age, ys = [1871, 1900, 1929, 1950, 1973, 2000, 2026], ages = [plan.age, plan.retire > plan.age + (innerWidth > 820 ? 4 : 9) ? plan.retire : null, L.END].filter(Boolean); marks = [...ys.map(y => ({ t: y, x: land.W + 1.2, z: land.z(y), y: 1 })), ...ages.map(a => ({ t: a === plan.retire && a !== plan.age ? 'Stop work, ' + a : 'Age ' + a, x: (a - plan.age) / n * land.W, z: land.depth + 3, c: 1 }))];
   $('axes').innerHTML = marks.map(m => `<span>${m.t}</span>`).join(''); marks.forEach((m, i) => m.el = $('axes').children[i])
 }
 function overlay() {
   const show = !flying; for (const m of marks) { const p = land.project(m.x, 0, m.z), ok = show && p.on && p.x > (innerWidth > 820 ? innerWidth * .42 : m.c ? 26 : 4) && p.x < innerWidth - 12 && p.y > 60 && p.y < innerHeight - 8; m.el.style.opacity = ok ? 1 : 0; if (ok) m.el.style.transform = `translate(${p.x}px,${p.y}px) translate(${m.c ? '-50%' : p.x > innerWidth - 60 ? '-100%' : '0'},-50%)` }
-  const h = $('head'), s = $('stage').getBoundingClientRect(); if (flying && s.bottom >= innerHeight - 4) { const n = run_.r.monthly.length - 1, m = prog * n, p = land.headAt(m), i = Math.floor(m); h.classList.add('on'); h.classList.toggle('dead', run_.r.failAge !== null && m >= (run_.r.failAge - plan.age) * 12); const w = $('headtext').offsetWidth / 2 + 10, x = Math.max(w, Math.min(innerWidth - w, p.x)); h.style.transform = `translate(${p.x}px,${p.y}px)`; $('headtext').style.marginLeft = (x - p.x) + 'px'; $('headtext').textContent = `${shown + Math.floor(i / 12)}, age ${plan.age + Math.floor(i / 12)}: ${near(run_.r.monthly[i])}` } else h.classList.remove('on')
+  const h = $('head'), s = $('stage').getBoundingClientRect(); if (flying && s.bottom >= innerHeight - 4) { const n = run_.r.monthly.length - 1, m = prog * n, p = land.headAt(m), i = Math.floor(m); const read = Math.max(0, ...[...$('beats').querySelectorAll('.when,.beat.on')].map(e => e.getBoundingClientRect().bottom)); h.classList.toggle('on', innerWidth > 820 || p.y - 45 > read); h.classList.toggle('dead', run_.r.failAge !== null && m >= (run_.r.failAge - plan.age) * 12); const w = $('headtext').offsetWidth / 2 + 10, x = Math.max(w, Math.min(innerWidth - w, p.x)); h.style.transform = `translate(${p.x}px,${p.y}px)`; $('headtext').style.marginLeft = (x - p.x) + 'px'; $('headtext').textContent = `${shown + Math.floor(i / 12)}, age ${plan.age + Math.floor(i / 12)}: ${near(run_.r.monthly[i])}` } else h.classList.remove('on')
 }
 $('land').addEventListener('click', e => { if (scene !== 'verdict' || !land) return; const r = $('land').getBoundingClientRect(), k = land.rowAt(e.clientX - r.left, e.clientY - r.top); if (k >= 0) { sel = L.FROM + k; $('year').value = sel; year() } });
 
