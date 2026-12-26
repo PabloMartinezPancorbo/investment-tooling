@@ -4,11 +4,11 @@
 
 # InvestIQ
 
-### A self-contained investment toolkit for the modern human
+### Interactive investment research and financial modelling
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-16c784?style=flat-square&logo=github)](https://yourusername.github.io/investiq)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-16c784?style=flat-square&logo=github)](https://pablomartinezpancorbo.github.io/investment-tooling/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
-[![No Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square)](index.html)
+[![Browser based](https://img.shields.io/badge/runtime-browser-blue?style=flat-square)](index.html)
 [![Zero Build Step](https://img.shields.io/badge/build_step-none-blue?style=flat-square)](index.html)
 [![Single File](https://img.shields.io/badge/app_size-1_file-orange?style=flat-square)](index.html)
 
@@ -19,7 +19,7 @@
 
 <br/>
 
-![Dark mode screenshot placeholder](https://placehold.co/900x480/0e1219/1a6ef0?text=InvestIQ+Dark+Mode)
+[Explore the interactive application](https://pablomartinezpancorbo.github.io/investment-tooling/)
 
 </div>
 
@@ -42,9 +42,9 @@
 
 ## Overview
 
-InvestIQ is a zero-dependency, single-file web application that puts five professional-grade investment tools in the browser with no backend, no build pipeline, and no accounts to create. It is designed to be forked, deployed to GitHub Pages in under two minutes, and customised without touching a terminal.
+InvestIQ is a browser-based, single-file web application that puts five professional-grade investment tools in the browser with no backend, no build pipeline, and no accounts to create. It is designed to be forked, deployed to GitHub Pages in under two minutes, and customised without touching a terminal.
 
-The design language is inspired by Trading212 and Interactive Brokers — dark navy surfaces, gain green, institutional data density — with an optional **Fun Mode** that transforms the entire UI into a neon terminal aesthetic complete with animated headings, a live ticker tape, and floating decorators.
+The design language is inspired by Trading212 and Interactive Brokers — dark navy surfaces, gain green, institutional data density — with an optional **Fun Mode** that transforms the entire UI into a neon terminal aesthetic complete with animated headings, a decorative ticker tape, and floating decorators.
 
 ```
 No npm install.   No webpack.   No Docker.   No API keys.   Just open index.html.
@@ -62,7 +62,7 @@ No npm install.   No webpack.   No Docker.   No API keys.   Just open index.html
 | Fee and Tax Optimizer | Fee tier comparison with a 3D fee drag surface, plus ISA vs taxable account tax drag calculator |
 | Education Hub | 16 topics from L100 foundations to L400 expert, each with a full modal deep-dive |
 | Dark / Light Mode | Full theme toggle, persisted within the session |
-| Fun Mode | Neon grid, CRT scanlines, Orbitron headings, animated ticker tape |
+| Fun Mode | Neon grid, CRT scanlines, Orbitron headings, decorative animated ticker tape |
 | Responsive | Usable on mobile, tablet, and desktop |
 
 ---
@@ -73,8 +73,8 @@ No npm install.   No webpack.   No Docker.   No API keys.   Just open index.html
 
 ```bash
 # 1. Fork or clone
-git clone https://github.com/yourusername/investiq.git
-cd investiq
+git clone https://github.com/PabloMartinezPancorbo/investment-tooling.git
+cd investment-tooling
 
 # 2. Push to your GitHub account
 git remote set-url origin https://github.com/YOURNAME/investiq.git
@@ -407,6 +407,10 @@ Use it anywhere in a component with the `T()` helper:
 > InvestIQ is an educational and illustrative tool only. Nothing in this application constitutes financial advice, investment advice, or a recommendation to buy or sell any security. All projections assume constant rates of return and simplified tax models. Actual results will differ. Past performance does not guarantee future results. Always conduct your own research and consult a regulated financial adviser before making any investment decisions.
 
 ---
+
+## Research roadmap
+
+Planned, not yet implemented: a unified investment dashboard; seeded Monte Carlo with inflation and correlated assets; constrained portfolio optimisation; historical stress testing with licensed, versioned data; and deterministic regression tests. Historical and synthetic scenarios must be labelled separately. No brokerage integration or personalised investment recommendations are provided.
 
 ## Contributing
 
