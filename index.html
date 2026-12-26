@@ -1065,6 +1065,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:0.01ms!important; transition-duration:0.01ms!important; } }
 </style>
+<style>.research-hero{padding:32px 0 24px}.research-hero h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.05em;line-height:1.1;margin:10px 0}.research-kicker{font-size:11px;letter-spacing:.16em;color:var(--blue)}.research-hero p,.research-page .panel p{color:var(--text-2)}.research-links,.research-fields,.research-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}.research-links button,.research-fields input,.research-kpis>div{background:var(--surface2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:12px}.research-links button,.research-primary{cursor:pointer}.research-fields label{display:grid;gap:6px;font-size:12px}.research-fields input{width:100%;font:inherit}.research-primary{background:var(--blue);color:white;border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:600}.research-kpis strong{display:block;font-size:22px;overflow-wrap:anywhere}.research-kpis small{color:var(--text-2)}.research-page .panel{border-radius:14px}</style><script src="src/research-engine.js"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -2622,7 +2623,20 @@ function FeeTaxPage({ fun, theme }){
 /* ─────────────────────────────────────────
    APP
 ───────────────────────────────────────── */
+function ResearchPage({navigate}){
+ const [initial,S]=useState(100000),[monthly,M]=useState(500),[years,Y]=useState(30),[mean,R]=useState(7),[vol,V]=useState(18),[inflation,I]=useState(2),[fee,F]=useState(.2),[target,T]=useState(500000),[seed,D]=useState(42),[result,Q]=useState(null),[error,E]=useState('');
+ const run=()=>{try{Q(window.InvestIQResearch.simulate({initial,monthly,years,mean:mean/100,vol:vol/100,inflation:inflation/100,fee:fee/100,target,seed,paths:2000}));E('');}catch(e){E(e.message);}};
+ const fields=[['Starting value (£)',initial,S],['Monthly contribution (£)',monthly,M],['Years',years,Y],['Expected annual return (%)',mean,R],['Annual volatility (%)',vol,V],['Inflation (%)',inflation,I],['Annual fee (%)',fee,F],['Real target (£)',target,T],['Random seed',seed,D]];
+ const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n);
+ const bands=result?.bands, max=bands?Math.max(1,...bands.map(b=>b[4])):1;
+ const points=k=>bands.map((b,i)=>[35+620*i/(bands.length-1),235-210*b[k]/max]);
+ const line=k=>points(k).map(p=>p.join(',')).join(' ');
+ const area=(a,b)=>[...points(a),...points(b).reverse()].map(p=>p.join(',')).join(' ');
+ return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVESTIQ / RESEARCH WORKSPACE</div><h1>Invest with perspective.</h1><p>Explore long-term outcomes, uncertainty and portfolio trade-offs with transparent quantitative tools.</p></div><div className="research-links">{[['calculator','Compound growth'],['portfolio','Portfolio analysis'],['feetax','Fees & tax'],['education','Knowledge centre']].map(([k,l])=><button key={k} onClick={()=>navigate(k)}>{l} →</button>)}</div><div className="panel"><h2>Monte Carlo Pro</h2><p>2,000 seeded paths · monthly lognormal returns · inflation-adjusted GBP · illustrative assumptions, not forecasts.</p><div className="research-fields">{fields.map(([l,v,s])=><label key={l}>{l}<input type="number" step="any" value={v} onChange={e=>{s(Number(e.target.value));Q(null);}}/></label>)}</div><button className="research-primary" onClick={run}>Run simulation</button>{error&&<p role="alert">{error}</p>}{result&&<><div className="research-kpis">{[['5th percentile',money(bands.at(-1)[0])],['Median',money(bands.at(-1)[2])],['95th percentile',money(bands.at(-1)[4])],['Target probability',(result.success*100).toFixed(1)+'%']].map(([l,v])=><div key={l}><small>{l}</small><strong>{v}</strong></div>)}</div><svg viewBox="0 0 680 265" role="img" aria-label="Real portfolio value percentile bands over time" style={{width:'100%',height:'auto'}}>{[0,1,2,3,4].map(i=><g key={i}><line x1="35" x2="655" y1={25+i*52.5} y2={25+i*52.5} stroke="currentColor" opacity=".12"/><text x="35" y={20+i*52.5} fill="currentColor" fontSize="10">{money(max*(1-i/4))}</text></g>)}<polygon points={area(0,4)} fill="#4388e8" opacity=".15"/><polygon points={area(1,3)} fill="#4388e8" opacity=".3"/><polyline points={line(2)} fill="none" stroke="#4388e8" strokeWidth="3"/><text x="35" y="255" fill="currentColor" fontSize="12">Year 0</text><text x="655" y="255" textAnchor="end" fill="currentColor" fontSize="12">Year {years}</text></svg><p>Outer band: P5–P95 · inner band: P25–P75 · line: median. Seed {result.seed}. Contributions are fixed nominal amounts.</p></>}</div></div>;
+}
+
 const PAGES = [
+  {key:'research',label:'Research',funLabel:'Research',items:[{key:'research',icon:'◈',label:'Research workspace',sub:'Monte Carlo Pro',bg:'var(--blue-dim)'}]},
   { key:'tools', label:'Tools', funLabel:'🕹️ Tools',
     items:[
       {key:'calculator', icon:'📊',label:'Investment Calculator',   sub:'Compound return projector',        bg:'var(--blue-dim)'  },
@@ -2635,7 +2649,7 @@ const PAGES = [
 ];
 
 function App(){
-  const [page,  setPage]  = useState('calculator');
+  const [page,  setPage]  = useState('research');
   const [theme, setTheme] = useState('dark');
   const [fun,   setFun]   = useState(false);
   const [open,  setOpen]  = useState(null);
@@ -2674,7 +2688,7 @@ function App(){
 
       {/* NAV */}
       <nav className="nav">
-        <a className="nav-brand" href="#" onClick={e=>{e.preventDefault();navigate('calculator');}}>
+        <a className="nav-brand" href="#" onClick={e=>{e.preventDefault();navigate('research');}}>
           <div className="nav-icon">
             <svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 9-9v3.5l-9 9-4-4-5 5V17z"/></svg>
           </div>
@@ -2730,6 +2744,7 @@ function App(){
       {fun && <FunTape/>}
 
       {/* Pages */}
+      {page==='research' && <ResearchPage navigate={navigate}/>}
       {page==='calculator' && <CalculatorPage fun={fun} theme={theme}/>}
       {page==='portfolio'  && <PortfolioPage fun={fun} theme={theme}/>}
       {page==='montecarlo' && <MonteCarloPage fun={fun} theme={theme}/>}
