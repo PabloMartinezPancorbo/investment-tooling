@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InvestIQ: your money in every market since 1871</title>
+<title>InvestIQ: see if your retirement plan holds up</title>
 <meta name="description" content="Test your retirement plan against every market since 1871. See which starting years run out of money, and what you could change.">
 <link rel="canonical" href="https://pablomartinezpancorbo.github.io/investment-tooling/">
-<meta property="og:title" content="Would your money have lasted?">
+<meta property="og:title" content="See if your retirement plan holds up">
 <meta property="og:description" content="Live your retirement through every market since 1871, with UK tax, ISA and pension rules.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://pablomartinezpancorbo.github.io/investment-tooling/data/share.jpg">
@@ -28,9 +28,9 @@
   <div class="scenes">
     <section class="ask" data-scene="ask">
       <div>
-        <p class="step-n">Step 1 of 5 · Your plan</p>
-        <h1>Would your money have lasted?</h1>
-        <p class="sub">Can your savings pay for life after work? Find out using real ups and downs since 1871.</p>
+        <h1>See if your retirement plan holds up</h1>
+        <p class="sub">InvestIQ tests your plan on 150 years of markets and answers three questions:</p>
+        <ol class="three"><li>Am I on track?</li><li>What would help me most?</li><li>What will I do when markets fall?</li></ol>
         <form id="form" novalidate>
           <p class="say">I’m <label><span class="vh">Your age</span><input id="q-age" inputmode="numeric" autocomplete="off" size="2" maxlength="2"></label> with <label>£<input id="q-pot" inputmode="numeric" autocomplete="off" size="8" maxlength="9" aria-label="Pensions and ISAs, in pounds"></label> saved in pensions and ISAs.
           <span class="working">I’ll stop work at <label><span class="vh">Age you’ll stop work</span><input id="q-retire" inputmode="numeric" autocomplete="off" size="2" maxlength="2"></label>, saving <label>£<span class="vh">Monthly saving until then, in pounds</span><input id="q-save" inputmode="numeric" autocomplete="off" size="5" maxlength="5"></label> a month until then.</span>
@@ -48,44 +48,110 @@
     </section>
     <section class="verdict" data-scene="verdict" id="verdict">
       <div>
-        <p class="step-n">Step 2 of 5 · Your answer</p>
+        <p class="step-n">1 of 3 · Am I on track?</p>
         <h2 id="v-head"></h2>
         <p id="v-text" class="big"></p>
         <p class="legend"><span><i class="g"></i>Money lasted</span><span><i class="r"></i>Ran out</span><span><i class="o"></i>Not finished</span></p>
-        <label class="scrub"><span class="try">What if the future went like the years after…</span><canvas id="bars" aria-hidden="true"></canvas><input type="range" id="year" aria-label="Choose a starting year"><span id="scrubtext" aria-live="polite"></span></label>
-        <button class="line" type="button" id="fly"></button>
-        <button class="next" type="button" data-go="levers">Next: what you could change ↓</button>
+        <p class="note">A test on American market history, not a promise.</p>
+        <details class="guide"><summary>Try any starting year</summary>
+          <label class="scrub"><span class="try">What if the future went like the years after…</span><canvas id="bars" aria-hidden="true"></canvas><input type="range" id="year" aria-label="Choose a starting year"><span id="scrubtext" aria-live="polite"></span></label>
+          <button class="line" type="button" id="fly"></button>
+        </details>
+        <button class="next" type="button" data-go="range">How much could I have? ↓</button>
+      </div>
+    </section>
+    <section class="card" data-scene="range" id="range">
+      <div>
+        <p class="step-n">1 of 3 · Am I on track?</p>
+        <h2 id="r-head"></h2>
+        <p id="r-text"></p>
+        <dl class="bars" id="r-bars"></dl>
+        <p id="r-note" class="big"></p>
+        <p class="note">At today’s prices. This is what happened before, not a forecast, and the future can be better or worse.</p>
+        <button class="next" type="button" data-go="help">What would help me most? ↓</button>
+      </div>
+    </section>
+    <section class="card" data-scene="help" id="help">
+      <div>
+        <p class="step-n">2 of 3 · What would help me most?</p>
+        <h2 id="h-head"></h2>
+        <p id="h-text" class="big"></p>
+        <p id="h-intro"></p>
+        <ul class="helps" id="h-list"></ul>
+        <p class="note" id="h-note"></p>
+        <button class="next" type="button" data-go="levers">Try it myself ↓</button>
       </div>
     </section>
     <section class="levers" data-scene="levers" id="levers">
       <div>
-        <p class="step-n">Step 3 of 5 · Try changes</p>
-        <h2>What could you change?</h2>
+        <p class="step-n">2 of 3 · What would help me most?</p>
+        <h2>Try it yourself</h2>
         <p class="score" aria-live="polite"><b id="l-n"></b> <span id="l-of"></span></p>
         <div id="rescue"></div>
         <div id="sliders"></div>
         <button class="line" type="button" id="undo" hidden>Back to my original plan</button>
-        <button class="next" type="button" data-go="flight">Next: bad times ↓</button>
+        <button class="next" type="button" data-go="flight">What if markets fall? ↓</button>
       </div>
     </section>
     <section class="flight" data-scene="flight" id="flight">
       <div>
-        <p class="step-n">Step 4 of 5 · Bad times</p>
+        <p class="step-n">3 of 3 · When markets fall</p>
         <h2>What if bad times hit?</h2>
         <div class="pick" id="pick" role="group" aria-label="Choose a starting year"></div>
         <button class="go" type="button" id="play">Play it</button>
         <div id="beats"></div>
-        <button class="next" type="button" data-go="money">Next: your monthly money ↓</button>
+        <button class="next" type="button" data-go="nerves">Should I sell? ↓</button>
+      </div>
+    </section>
+    <section class="card" data-scene="nerves" id="nerves">
+      <div>
+        <p class="step-n">3 of 3 · When markets fall</p>
+        <h2>What if you sell when markets fall?</h2>
+        <p id="n-falls"></p>
+        <div id="n-sold"></div>
+        <p class="note">This is American history. Some countries’ markets took far longer to recover, and past recoveries don’t promise the next one.</p>
+        <button class="next" type="button" data-go="you">How InvestIQ helps me ↓</button>
       </div>
     </section>
   </div>
 </div>
 
-<section class="uk" id="money">
+<section class="you" id="you">
   <div class="wide">
-    <p class="step-n">Step 5 of 5 · Monthly money</p>
-    <h2>Where your money comes from</h2>
-    <p class="lead">After you stop work, money can come from three places:</p>
+    <p class="step-n">Your plan, in short</p>
+    <h2>How InvestIQ helps you</h2>
+    <ol class="answers">
+      <li><h3>Know where you stand</h3><p id="y-track"></p></li>
+      <li><h3>Find what helps most</h3><p id="y-help"></p></li>
+      <li><h3>Stay steady in bad years</h3><p id="y-calm"></p></li>
+    </ol>
+    <p class="lead">Come back when your life changes, or when markets fall and you feel like selling. No account needed: this link holds your numbers, so only share it with people you trust.</p>
+    <p class="url" id="url"></p>
+    <p class="row"><button class="go" type="button" id="copy">Save my plan link</button><button class="line" type="button" id="share" hidden>Share it</button><button class="line" type="button" id="forget">Forget my numbers</button></p>
+    <p class="note" id="kept" role="status"></p>
+    <p class="note">InvestIQ is for learning. It isn’t financial advice.</p>
+  </div>
+</section>
+
+<section class="detail">
+  <div class="wide">
+    <h2>Want the detail?</h2>
+  </div>
+  <details id="d-future"><summary>1,000 possible futures from 2027</summary>
+    <div class="inner wide" id="future">
+      <div class="pick" id="f-pick" role="group" aria-label="Choose a kind of future"><button type="button" data-f="past">Like the past</button><button type="button" data-f="weak">Weaker returns</button><button type="button" data-f="crash">A crash</button></div>
+        <p id="f-what"></p>
+        <p id="f-score" class="big" aria-live="polite"></p>
+        <svg id="fan" role="img"></svg>
+        <p class="legend"><span><i></i>Middle future</span><span><i class="band"></i>8 in 10 futures</span><span><i class="thin"></i>Single examples</span></p>
+        <p id="f-text"></p>
+        <details class="guide"><summary>How are these made?</summary><p>We cut history into five-year pieces and shuffle them into 1,000 new orders. This is called Monte Carlo. It can’t show anything worse than those pieces, and it ignores how expensive shares are today. Use it to compare plans, not as your real odds.</p></details>
+    </div>
+  </details>
+  <details id="d-money"><summary>Where your money comes from, month by month</summary>
+    <div class="uk" id="money">
+  <div class="wide">
+        <p class="lead">After you stop work, money can come from three places:</p>
     <ul class="places"><li><b>State Pension</b>, paid by the government</li><li><b>Your pension</b>, which you can’t touch until 55 or 57</li><li><b>Your ISA</b>, tax-free savings you can use any time</li></ul>
     <label class="choose">Show the future that goes like <select id="hist"></select></label>
     <div class="months" id="months"></div>
@@ -96,22 +162,13 @@
     <div class="facts" id="facts"></div>
     <div class="ukset" id="ukset"></div>
   </div>
-</section>
+</div>
 
-<section class="keep">
+  </details>
+  <details id="d-how"><summary>How it works, and where it’s wrong</summary>
+    <div class="how">
   <div class="wide">
-    <h2>Save your plan</h2>
-    <p class="lead">You don’t need an account. This link holds your numbers, and we never receive them. Only share it with people you trust.</p>
-    <p class="url" id="url"></p>
-    <p class="row"><button class="go" type="button" id="copy">Copy my link</button><button class="line" type="button" id="share" hidden>Share it</button><button class="line" type="button" id="forget">Forget my numbers</button></p>
-    <p class="note" id="kept" role="status"></p>
-  </div>
-</section>
-
-<section class="how">
-  <div class="wide">
-    <h2>Good to know</h2>
-    <div class="qa">
+        <div class="qa">
       <details><summary>Is this a prediction?</summary><p><span id="count">The score</span> counts how often your plan worked in the past. It isn’t your chance of success. Years next to each other share most of their history, so there are fewer truly different tries than it looks.</p></details>
       <details><summary>Whose markets are these?</summary><p>American shares and government bonds, since 1871. America did better than most countries, so British history would probably look worse.</p></details>
       <details><summary>What does “today’s prices” mean?</summary><p>Rising prices are already taken out, so £100 buys the same in any year shown. Tax bands are assumed to rise with prices too. They are actually frozen until 2031, so you may pay more tax.</p></details>
@@ -121,6 +178,8 @@
     </div>
     <p class="note">Market data prepared by Robert Shiller, from <a href="https://github.com/datasets/s-and-p-500">this open dataset</a>, to September 2026. Check your own State Pension with the <a href="https://www.gov.uk/check-state-pension">GOV.UK forecast</a>. This is for learning. It isn’t financial advice, and I’m not a financial adviser.</p>
   </div>
+</div>
+  </details>
 </section>
 </main>
 <footer><p>InvestIQ by <a href="https://pablomartinezpancorbo.github.io/">Pablo Martinez Pancorbo</a></p><p><a href="lab.html">The Lab: calculators and lessons</a> · <a href="https://github.com/PabloMartinezPancorbo/investment-tooling">Source and tests</a></p></footer>

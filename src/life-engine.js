@@ -96,11 +96,70 @@ function make(history) {
     let sooner = null; for (let a = p.retire - 1; a >= p.age && good({ ...p, retire: a }); a--) sooner = a;
     return { retire: sooner, spend: most('spend', LIMITS.spend[1], 25, 1), save: p.age < p.retire ? most('save', 0, 25, -1) : null };
   }
+  /* The money after some years, across every start in history that has that many years. */
+  function range(plan, years) {
+    const p = clean(plan), v = [];
+    for (let y = FROM; (y - FROM + years) * 12 <= months; y++) v.push({ year: y, money: live(p, y).pots[years] });
+    v.sort((a, b) => a.money - b.money);
+    return { n: v.length, low: v[0], mid: v[v.length >> 1], high: v[v.length - 1] };
+  }
+  /* Every big fall of this mix since 1871, and what moving out of shares for a while would have done.
+     A fall starts at a high and ends when that high is reached again. Selling moves everything to bonds. */
+  function falls(plan, size = .2, waits = [12, 36, 60], after = 120) {
+    const p = clean(plan), mix = p.stocks / 100, keep = Math.pow(1 - p.fee / 100, 1 / 12);
+    const grow = (i, m) => (1 + (m * S[i] + (1 - m) * B[i]) / 1e5) * keep, list = [];
+    let now = 1, high = 1, at = 0, fall = null;
+    for (let i = 0; i < months; i++) {
+      now *= grow(i, mix);
+      if (now >= high) { if (fall) { list.push({ ...fall, years: (i + 1 - fall.from) / 12 }); fall = null } high = now; at = i + 1; continue }
+      if (!fall && 1 - now / high >= size) fall = { from: at, hit: i + 1 };
+    }
+    if (fall) list.push({ ...fall, years: null });
+    const tested = list.filter(f => f.hit + after <= months), sold = waits.map(wait => {
+      let worse = 0;
+      for (const f of tested) { let stay = 1, sell = 1; for (let i = f.hit; i < f.hit + after; i++) { stay *= grow(i, mix); sell *= grow(i, i < f.hit + wait ? 0 : mix) } if (sell < stay) worse++ }
+      return { wait, worse, n: tested.length };
+    });
+    const back = list.filter(f => f.years !== null).map(f => f.years);
+    return { count: list.length, recovered: back.length, shortest: back.length ? Math.min(...back) : null, longest: back.length ? Math.max(...back) : null, sold };
+  }
+  /* Monte Carlo: made-up futures from today, built by shuffling five-year pieces of history.
+     The same seed gives the same pieces, so two plans or two scenarios face the same luck.
+     lower takes that much off every year's return. crash drops shares by that much in the last year of work. */
+  function futures(plan, { runs = 1000, block = 60, seed = 1, lower = 0, crash = 0 } = {}) {
+    const p = clean(plan), length = (END - p.age) * 12, cut = lower / 12 * 1e5, hit = Math.max(0, p.retire - p.age - 1) * 12, down = (Math.pow(1 - crash, 1 / 12) - 1) * 1e5;
+    let a = seed >>> 0;
+    const random = () => { a = a + 0x6D2B79F5 >>> 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
+    const stocks = new Float64Array(length), bonds = new Float64Array(length), one = make({ stocks, bonds }), all = [];
+    let lasted = 0;
+    for (let n = 0; n < runs; n++) {
+      for (let i = 0, j = 0; i < length; i++, j++) { if (i % block === 0) j = Math.floor(random() * months); const m = j % months; stocks[i] = S[m] - cut; bonds[i] = B[m] - cut }
+      if (crash) for (let i = hit; i < Math.min(length, hit + 12); i++) stocks[i] = down;
+      const r = one.live(p, FROM); if (r.failAge === null) lasted++; all.push(r.pots);
+    }
+    const low = [], mid = [], high = [];
+    for (let k = 0; k <= END - p.age; k++) { const v = all.map(x => x[k]).sort((x, y) => x - y), q = f => v[Math.round(f * (v.length - 1))]; low.push(q(.1)); mid.push(q(.5)); high.push(q(.9)) }
+    return { runs, lasted, low, mid, high, some: all.slice(0, 12) };
+  }
+  /* The most that could have been spent each month and still reached the goal. */
+  function safeSpend(plan, goal = 1) {
+    const p = clean(plan); let a = 0, b = LIMITS.spend[1] / 25;
+    while (a < b) { const c = (a + b + 1) >> 1; rate({ ...p, spend: c * 25 }).rate >= goal - 1e-9 ? a = c : b = c - 1 }
+    return a * 25 < LIMITS.spend[0] ? 0 : a * 25;
+  }
+  /* A few everyday changes, ranked by how much each adds to that safe monthly spending. */
+  function helps(plan, goal = 1) {
+    const p = clean(plan), base = safeSpend(p, goal), tries = [];
+    if (p.age < p.retire && p.retire < LIMITS.retire[1]) tries.push(['retire', { retire: p.retire + 1 }]);
+    if (p.age < p.retire && p.save + 200 <= LIMITS.save[1]) tries.push(['save', { save: p.save + 200 }]);
+    if (p.fee >= .2) tries.push(['fee', { fee: Math.round((p.fee - .2) * 100) / 100 }]);
+    return { safe: base, changes: tries.map(([key, change]) => ({ key, change, gain: safeSpend({ ...p, ...change }, goal) - base })).sort((a, b) => b.gain - a.gain) };
+  }
   function pick(result) { // the hardest and the most middling of the finished histories
     const full = result.runs.filter(r => r.complete); if (!full.length) return { worst: null, middle: null };
     const score = r => r.failAge !== null ? r.failAge - 1000 : r.end, s = [...full].sort((a, b) => score(a) - score(b)); return { worst: s[0].start, middle: s[s.length >> 1].start };
   }
-  return { live: (plan, start, detail) => live(clean(plan), start, detail), all, rate, rescue, spare, pick, lastStart, months };
+  return { live: (plan, start, detail) => live(clean(plan), start, detail), all, rate, rescue, spare, range, falls, futures, safeSpend, helps, pick, lastStart, months };
 }
 
 /* A plan as a short, readable link: plan-60-400000-2200-65-500-60-60-100-40 */

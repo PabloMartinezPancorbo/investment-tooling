@@ -6,8 +6,14 @@
 
 ## What it does
 
+InvestIQ answers three questions: **Am I on track? What would help me most? What will I do when markets fall?**
+
+- **What would help you most.** The monthly spending that lasted in every past case, and what saving more, working a year longer or paying lower charges would each add.
 - **155 histories at once.** Your plan is lived from January of every year from 1871, month by month, after inflation.
 - **UK rules for 2026/27.** ISA, private pension (55, then 57 from April 2028), State Pension age and amount, income tax, the 25% tax-free part of each pension withdrawal and its lifetime limit.
+- **How much you could have.** The lowest, middle and highest sums at your stop-work age across history.
+- **Futures from 2027.** 1,000 Monte Carlo futures shuffled from five-year pieces of history, as they were, with weaker returns, or with a crash.
+- **Keeping calm.** How often a mix like yours fell by a fifth, how long it took to come back, and what selling would have done.
 - **What could you change.** The smallest single change to retirement age, spending or saving that would have been enough, or, if the plan already lasts, how far each can go.
 - **No account, and nothing sent.** A plan is stored on your device and in a link you can copy.
 - **The Lab** (`lab.html`) holds the original calculators, research tools and lessons.
