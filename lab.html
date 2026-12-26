@@ -16,6 +16,7 @@
    BASE TOKENS
 ═══════════════════════════════════════════ */
 :root {
+  --ui-font:'Hanken Grotesk';
   --blue:       #1a6ef0;
   --blue-dim:   rgba(26,110,240,0.12);
   --blue-mid:   rgba(26,110,240,0.28);
@@ -62,6 +63,7 @@
    FUN MODE TOKENS
 ═══════════════════════════════════════════ */
 [data-fun="true"] {
+  --ui-font:'JetBrains Mono';
   --bg:      #05050f;
   --surface: #0c0c1a;
   --surface2:#111128;
@@ -438,7 +440,7 @@ input[type="range"].beyond{ opacity:.55; }
 }
 
 .ctrl-val{
-  font-family:uiFont(),monospace; font-size:12px; font-weight:500;
+  font-family:var(--ui-font),monospace; font-size:12px; font-weight:500;
   color:var(--blue); background:var(--blue-dim); border:1px solid var(--blue-mid);
   border-radius:4px; padding:2px 8px;
 }
@@ -479,7 +481,7 @@ input[type="range"]::-moz-range-thumb{
 .freq{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:8px; }
 .freq-btn{
   padding:7px 4px; background:var(--surface2); border:1px solid var(--border);
-  border-radius:4px; font-family:uiFont(),monospace; font-size:11px;
+  border-radius:4px; font-family:var(--ui-font),monospace; font-size:11px;
   color:var(--text-2); cursor:pointer; text-align:center; transition:all 0.12s;
 }
 .freq-btn.active{ background:var(--blue-dim); border-color:var(--blue-mid); color:var(--blue); }
@@ -500,7 +502,7 @@ input[type="range"]::-moz-range-thumb{
 }
 .seg-btn{
   padding:6px 14px; background:transparent; border:none;
-  font-family:uiFont(),monospace; font-size:12px;
+  font-family:var(--ui-font),monospace; font-size:12px;
   color:var(--text-2); cursor:pointer; transition:all 0.15s;
 }
 .seg-btn.active{ background:var(--blue); color:#fff; font-weight:500; }
@@ -537,7 +539,7 @@ input[type="range"]::-moz-range-thumb{
 }
 
 .stat-label{
-  font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.1em;
+  font-family:var(--ui-font),monospace; font-size:11px; letter-spacing:0.1em;
   text-transform:uppercase; color:var(--text-3); margin-bottom:6px;
 }
 .stat.accent .stat-label{ color:rgba(22,199,132,0.6); }
@@ -546,7 +548,7 @@ input[type="range"]::-moz-range-thumb{
 [data-fun="true"] .stat.accent .stat-label { color:rgba(57,255,20,0.5); }
 
 .stat-val{
-  font-family:uiFont(),monospace; font-size:clamp(13px,2vw,17px);
+  font-family:var(--ui-font),monospace; font-size:clamp(13px,2vw,17px);
   font-weight:500; color:var(--text); line-height:1;
 }
 .stat.accent .stat-val{ color:var(--green); }
@@ -564,8 +566,8 @@ input[type="range"]::-moz-range-thumb{
   border-radius:var(--radius);
 }
 .ticker-item{ display:flex; align-items:center; gap:5px; }
-.ticker-key{ font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.07em; color:var(--text-3); text-transform:uppercase; }
-.ticker-val{ font-family:uiFont(),monospace; font-size:12px; font-weight:500; }
+.ticker-key{ font-family:var(--ui-font),monospace; font-size:11px; letter-spacing:0.07em; color:var(--text-3); text-transform:uppercase; }
+.ticker-val{ font-family:var(--ui-font),monospace; font-size:12px; font-weight:500; }
 .ticker-val.up{ color:var(--green); }
 .ticker-val.neu{ color:var(--text-2); }
 .ticker-sep{ width:1px; height:14px; background:var(--border2); }
@@ -581,7 +583,7 @@ input[type="range"]::-moz-range-thumb{
    CHART
 ═══════════════════════════════════════════ */
 .legend{ display:flex; gap:14px; margin-bottom:10px; }
-.legend-item{ display:flex; align-items:center; gap:5px; font-family:uiFont(),monospace; font-size:11px; color:var(--text-3); }
+.legend-item{ display:flex; align-items:center; gap:5px; font-family:var(--ui-font),monospace; font-size:11px; color:var(--text-3); }
 .legend-sq{ width:9px; height:9px; border-radius:2px; flex-shrink:0; }
 
 .chart-wrap{ position:relative; width:100%; height:190px; }
@@ -604,7 +606,7 @@ input[type="range"]::-moz-range-thumb{
   padding:11px 18px; border-bottom:1px solid var(--border);
 }
 .table-title{ font-size:11px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2); }
-.table-badge{ font-family:uiFont(),monospace; font-size:11px; color:var(--text-3); }
+.table-badge{ font-family:var(--ui-font),monospace; font-size:11px; color:var(--text-3); }
 .table-scroll{ max-height:280px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--surface3) transparent; }
 
 [data-fun="true"] .table-panel{
@@ -615,7 +617,7 @@ input[type="range"]::-moz-range-thumb{
 
 table{ width:100%; border-collapse:collapse; }
 thead th{
-  padding:8px 18px; font-family:uiFont(),monospace; font-size:11px;
+  padding:8px 18px; font-family:var(--ui-font),monospace; font-size:11px;
   letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3);
   text-align:right; background:var(--surface); border-bottom:1px solid var(--border);
   position:sticky; top:0;
@@ -626,7 +628,7 @@ tbody tr:hover{ background:var(--surface3); }
 tbody tr:last-child{ border-bottom:none; }
 tbody tr:nth-child(5n){ background:var(--surface2); }
 tbody tr:nth-child(5n):hover{ background:var(--surface3); }
-tbody td{ padding:8px 18px; font-family:uiFont(),monospace; font-size:11px; color:var(--text-2); text-align:right; }
+tbody td{ padding:8px 18px; font-family:var(--ui-font),monospace; font-size:11px; color:var(--text-2); text-align:right; }
 tbody td:first-child{ text-align:left; color:var(--text-3); font-size:11px; }
 tbody td.up{ color:var(--green); }
 tbody td.down{ color:var(--red); }
@@ -665,7 +667,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 
 .edu-hero-tag{
   display:inline-flex; align-items:center; gap:6px;
-  font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+  font-family:var(--ui-font),monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
   color:var(--blue); background:var(--blue-dim); border:1px solid var(--blue-mid);
   border-radius:4px; padding:3px 9px; margin-bottom:14px;
 }
@@ -732,7 +734,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .card-icon{ width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
 .card-meta{ flex:1; }
 .card-level{
-  font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.12em;
+  font-family:var(--ui-font),monospace; font-size:11px; letter-spacing:0.12em;
   text-transform:uppercase; border-radius:3px; padding:2px 6px; margin-bottom:5px; display:inline-block;
 }
 .l100{ background:var(--blue-dim);   color:var(--blue);   border:1px solid var(--blue-mid); }
@@ -838,7 +840,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 }
 .footer-note{ font-size:11px; color:var(--text-3); line-height:1.6; }
 .footer-note strong{ color:var(--red); font-weight:500; }
-.footer-brand{ font-family:uiFont(),monospace; font-size:11px; color:var(--text-3); }
+.footer-brand{ font-family:var(--ui-font),monospace; font-size:11px; color:var(--text-3); }
 .footer-brand span{ color:var(--blue); }
 
 [data-fun="true"] .footer-brand span{ text-shadow:0 0 6px var(--blue); }
@@ -854,7 +856,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .tool-hero-left{}
 .tool-hero-tag{
   display:inline-flex; align-items:center; gap:6px;
-  font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+  font-family:var(--ui-font),monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
   color:var(--blue); background:var(--blue-dim); border:1px solid var(--blue-mid);
   border-radius:4px; padding:3px 9px; margin-bottom:10px;
 }
@@ -871,8 +873,8 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .four-col{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
 @media(max-width:680px){ .four-col{ grid-template-columns:repeat(2,1fr); } }
 
-.sub-label{ font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3); margin-bottom:6px; }
-.big-num{ font-family:uiFont(),monospace; font-size:clamp(16px,2.5vw,22px); font-weight:500; line-height:1; color:var(--text); }
+.sub-label{ font-family:var(--ui-font),monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3); margin-bottom:6px; }
+.big-num{ font-family:var(--ui-font),monospace; font-size:clamp(16px,2.5vw,22px); font-weight:500; line-height:1; color:var(--text); }
 .big-num.green{ color:var(--green); }
 .big-num.amber{ color:var(--amber); }
 .big-num.red  { color:var(--red); }
@@ -900,7 +902,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 }
 .holding-row:last-child{ border-bottom:none; }
 .holding-name{ flex:1; font-weight:500; color:var(--text); font-size:13px; }
-.holding-value{ font-family:uiFont(),monospace; font-size:12px; color:var(--blue); width:90px; text-align:right; }
+.holding-value{ font-family:var(--ui-font),monospace; font-size:12px; color:var(--blue); width:90px; text-align:right; }
 .holding-cat{
   font-size:11px; padding:2px 6px; border-radius:3px;
   background:var(--surface3); color:var(--text-3);
@@ -949,7 +951,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 }
 .health-dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; }
 .health-label{ flex:1; color:var(--text-2); }
-.health-pct{ font-family:uiFont(),monospace; font-size:11px; font-weight:500; }
+.health-pct{ font-family:var(--ui-font),monospace; font-size:11px; font-weight:500; }
 .health-bar-track{ flex:1; height:4px; background:var(--surface3); border-radius:2px; overflow:hidden; min-width:60px; }
 .health-bar-fill{ height:100%; border-radius:2px; transition:width 0.4s ease; }
 
@@ -961,7 +963,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
   width:72px; height:72px; border-radius:50%;
   border:3px solid var(--green);
   display:flex; align-items:center; justify-content:center;
-  font-family:uiFont(),monospace; font-size:14px; font-weight:500;
+  font-family:var(--ui-font),monospace; font-size:14px; font-weight:500;
   color:var(--green); margin:0 auto 8px;
   transition:all 0.3s;
 }
@@ -969,8 +971,8 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 
 .pct-table{ width:100%; border-collapse:collapse; font-size:12px; }
 .pct-table td{ padding:7px 14px; border-bottom:1px solid var(--border); }
-.pct-table td:first-child{ color:var(--text-3); font-family:uiFont(),monospace; font-size:11px; }
-.pct-table td:last-child{ text-align:right; font-family:uiFont(),monospace; color:var(--text); font-weight:500; }
+.pct-table td:first-child{ color:var(--text-3); font-family:var(--ui-font),monospace; font-size:11px; }
+.pct-table td:last-child{ text-align:right; font-family:var(--ui-font),monospace; color:var(--text); font-weight:500; }
 
 /* ─── Fee / Tax ─── */
 .fee-card{
@@ -981,11 +983,11 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .fee-card.best{ border-color:var(--green-mid); background:var(--green-dim); }
 .fee-card.worst{ border-color:rgba(229,57,43,0.25); background:var(--red-dim); }
 .fee-card-name{ font-size:11px; font-weight:500; color:var(--text-2); margin-bottom:4px; }
-.fee-card-pct{ font-family:uiFont(),monospace; font-size:11px; color:var(--text-3); margin-bottom:10px; }
-.fee-card-val{ font-family:uiFont(),monospace; font-size:clamp(14px,2vw,18px); font-weight:500; color:var(--text); line-height:1; }
+.fee-card-pct{ font-family:var(--ui-font),monospace; font-size:11px; color:var(--text-3); margin-bottom:10px; }
+.fee-card-val{ font-family:var(--ui-font),monospace; font-size:clamp(14px,2vw,18px); font-weight:500; color:var(--text); line-height:1; }
 .fee-card.best .fee-card-val{ color:var(--green); }
 .fee-card.worst .fee-card-val{ color:var(--red); }
-.fee-card-loss{ font-family:uiFont(),monospace; font-size:11px; color:var(--text-3); margin-top:4px; }
+.fee-card-loss{ font-family:var(--ui-font),monospace; font-size:11px; color:var(--text-3); margin-top:4px; }
 .fee-card.worst .fee-card-loss{ color:var(--red); }
 [data-fun="true"] .fee-card.best{ box-shadow:0 0 10px rgba(57,255,20,0.2); }
 [data-fun="true"] .fee-card.worst{ box-shadow:0 0 10px rgba(255,0,110,0.15); }
@@ -1068,13 +1070,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .back-link{display:block;padding:9px 18px;background:#0b3c45;color:#eaf5f3;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 </style>
 <style>.research-hero{padding:32px 0 24px}.research-hero h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.05em;line-height:1.1;margin:10px 0}.research-kicker{font-size:11px;letter-spacing:.16em;color:var(--blue)}.research-hero p,.research-page .panel p{color:var(--text-2)}.research-links,.research-fields,.research-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}.research-links button,.research-fields input,.research-kpis>div{background:var(--surface2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:12px}.research-links button,.research-primary{cursor:pointer}.research-fields label{display:grid;gap:6px;font-size:12px}.research-fields input{width:100%;font:inherit}.research-primary{background:var(--blue);color:white;border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:600}.research-kpis strong{display:block;font-size:22px;overflow-wrap:anywhere}.research-kpis small{color:var(--text-2)}.research-page .panel{border-radius:14px}</style><script src="src/research-engine.js"></script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/hanken-grotesk.woff2" crossorigin>
 <link rel="stylesheet" href="lab.css">
 </head>
 <body>
 <div id="root"></div>
 <script type="text/babel">
 const { useState, useEffect, useRef, useCallback } = React;
-const uiFont = () => document.documentElement.getAttribute('data-fun')==='true' ? 'JetBrains Mono' : 'Hanken Grotesk';
+const uiFont = () => document.documentElement.getAttribute('data-fun')==='true' ? "'JetBrains Mono', monospace" : "'Hanken Grotesk', system-ui, sans-serif";
 const uiColor = name => getComputedStyle(document.documentElement).getPropertyValue('--'+name).trim();
 const chartPalette = () => ({
   tick:uiColor('text-2'), grid:uiColor('border2'), surface:uiColor('surface'),
@@ -2844,7 +2847,8 @@ function App(){
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+// canvas text is painted once, so the charts must not draw before the font is in (never wait more than 2s)
+Promise.race([document.fonts.load("500 12px 'Hanken Grotesk'"),new Promise(done=>setTimeout(done,2000))]).catch(()=>{}).then(()=>ReactDOM.createRoot(document.getElementById('root')).render(<App/>));
 </script>
 </body>
 </html>
