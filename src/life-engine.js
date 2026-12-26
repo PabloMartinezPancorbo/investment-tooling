@@ -88,11 +88,19 @@ function make(history) {
     let later = null; for (let a = p.retire + 1; a <= Math.min(80, LIMITS.retire[1]); a++) if (good({ ...p, retire: a })) { later = a; break }
     return { retire: later, spend: least('spend', 100, p.spend, 25, -1), save: p.age < p.retire ? least('save', p.save, LIMITS.save[1], 25, 1) : null };
   }
+  /* The other way round: the furthest each single change can go while still reaching the goal. */
+  function spare(plan, goal) {
+    const p = clean(plan), good = q => rate(q).rate >= goal - 1e-9;
+    if (!good(p)) return { retire: null, spend: null, save: null };
+    const most = (key, limit, step, dir) => { let a = 0, b = Math.floor(Math.abs(limit - p[key]) / step); while (a < b) { const c = (a + b + 1) >> 1; good({ ...p, [key]: p[key] + dir * c * step }) ? a = c : b = c - 1 } return a ? p[key] + dir * a * step : null };
+    let sooner = null; for (let a = p.retire - 1; a >= p.age && good({ ...p, retire: a }); a--) sooner = a;
+    return { retire: sooner, spend: most('spend', LIMITS.spend[1], 25, 1), save: p.age < p.retire ? most('save', 0, 25, -1) : null };
+  }
   function pick(result) { // the hardest and the most middling of the finished histories
     const full = result.runs.filter(r => r.complete); if (!full.length) return { worst: null, middle: null };
     const score = r => r.failAge !== null ? r.failAge - 1000 : r.end, s = [...full].sort((a, b) => score(a) - score(b)); return { worst: s[0].start, middle: s[s.length >> 1].start };
   }
-  return { live: (plan, start, detail) => live(clean(plan), start, detail), all, rate, rescue, pick, lastStart, months };
+  return { live: (plan, start, detail) => live(clean(plan), start, detail), all, rate, rescue, spare, pick, lastStart, months };
 }
 
 /* A plan as a short, readable link: plan-60-400000-2200-65-500-60-60-100-40 */

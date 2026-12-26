@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>InvestIQ: your money in every market since 1871</title>
-<meta name="description" content="Give three numbers and live your retirement through every market since 1871. See which futures run out of money, and the smallest change that saves them.">
+<meta name="description" content="Test your retirement plan against every market since 1871. See which starting years run out of money, and what you could change.">
 <link rel="canonical" href="https://pablomartinezpancorbo.github.io/investment-tooling/">
 <meta property="og:title" content="Would your money have lasted?">
 <meta property="og:description" content="Live your retirement through every market since 1871, with UK tax, ISA and pension rules.">
@@ -29,31 +29,47 @@
     <section class="ask" data-scene="ask">
       <div>
         <h1>Would your money have lasted?</h1>
+        <p class="sub">Test your retirement plan against every year of market history since 1871.</p>
         <form id="form" novalidate>
-          <p class="say">I’m <label><span class="vh">Your age</span><input id="q-age" inputmode="numeric" autocomplete="off" size="2" maxlength="2"></label>, I have <label>£<span class="vh">Your savings and pensions, in pounds</span><input id="q-pot" inputmode="numeric" autocomplete="off" size="8" maxlength="9"></label> saved, and I’d spend <label>£<span class="vh">Monthly spending in retirement, in pounds</span><input id="q-spend" inputmode="numeric" autocomplete="off" size="5" maxlength="6"></label> a month in retirement.</p>
+          <p class="say">I’m <label><span class="vh">Your age</span><input id="q-age" inputmode="numeric" autocomplete="off" size="2" maxlength="2"></label> with <label>£<input id="q-pot" inputmode="numeric" autocomplete="off" size="8" maxlength="9" aria-label="Pensions and ISAs, in pounds"></label> in pensions and ISAs.
+          <span class="working">I’ll stop work at <label><span class="vh">Age you’ll stop work</span><input id="q-retire" inputmode="numeric" autocomplete="off" size="2" maxlength="2"></label>, saving <label>£<span class="vh">Monthly saving until then, in pounds</span><input id="q-save" inputmode="numeric" autocomplete="off" size="5" maxlength="5"></label> a month until then.</span>
+          In retirement I’ll spend <label>£<span class="vh">Monthly spending in retirement, in pounds</span><input id="q-spend" inputmode="numeric" autocomplete="off" size="5" maxlength="6"></label> a month.</p>
+          <label class="tick"><input type="checkbox" id="q-stopped"> I’ve already stopped work</label>
+          <details class="guide"><summary>Not sure what you’ll spend?</summary><div>
+            <button type="button" data-spend="1160">Basic <b>£1,160</b></button><button type="button" data-spend="2725">Moderate <b>£2,725</b></button><button type="button" data-spend="3780">Comfortable <b>£3,780</b></button>
+            <small>A month, one person, no rent or mortgage. <a href="https://www.retirementlivingstandards.org.uk/">Retirement Living Standards</a>, 2026.</small>
+          </div></details>
           <p class="bad" id="bad" role="alert"></p>
-          <button class="go" type="submit">Live it through history</button>
+          <button class="go" type="submit">Test my plan</button>
         </form>
         <p class="note" id="note">These are example numbers. Use yours: they stay on this device.</p>
       </div>
     </section>
     <section class="verdict" data-scene="verdict" id="verdict">
       <div>
-        <h2><span id="v-n"></span> <span id="v-of"></span></h2>
-        <p id="v-text"></p>
-        <label class="scrub"><span id="scrubtext" aria-live="polite"></span><canvas id="bars" aria-hidden="true"></canvas><input type="range" id="year" aria-label="Choose a starting year"></label>
-        <button class="line" type="button" id="fly">Fly through this one</button>
-        <p class="note" id="assume"></p>
+        <h2 id="v-head"></h2>
+        <p id="v-text" class="big"></p>
+        <p class="legend"><span><i class="g"></i>Lasted</span><span><i class="r"></i>Ran out</span><span><i class="o"></i>Still going</span></p>
+        <p class="note">Each line is your plan, started in a different year. Higher means more money.</p>
+        <label class="scrub"><span class="try">Slide to try any starting year</span><canvas id="bars" aria-hidden="true"></canvas><input type="range" id="year" aria-label="Choose a starting year"><span id="scrubtext" aria-live="polite"></span></label>
+        <button class="line" type="button" id="fly">Watch this year play out</button>
       </div>
     </section>
-    <div id="flights"></div>
     <section class="levers" data-scene="levers" id="levers">
       <div>
-        <h2>What saves you?</h2>
+        <h2>What could you change?</h2>
         <p class="score" aria-live="polite"><b id="l-n"></b> <span id="l-of"></span></p>
         <div id="rescue"></div>
         <div id="sliders"></div>
         <button class="line" type="button" id="undo" hidden>Back to my original plan</button>
+      </div>
+    </section>
+    <section class="flight" data-scene="flight" id="flight">
+      <div>
+        <h2>Live through a hard time</h2>
+        <div class="pick" id="pick" role="group" aria-label="Choose a starting year"></div>
+        <button class="go" type="button" id="play">Play it</button>
+        <div id="beats"></div>
       </div>
     </section>
   </div>
@@ -61,10 +77,12 @@
 
 <section class="uk">
   <div class="wide">
-    <h2>Where each pound comes from</h2>
+    <h2>Your money, month by month</h2>
     <p class="lead">A UK retirement has rules about what you can touch, and when. This is your plan under the 2026/27 rules.</p>
-    <label class="choose">Show my income if today were <select id="hist"></select></label>
+    <label class="choose">If you had started in <select id="hist"></select></label>
+    <div class="months" id="months"></div>
     <p class="key" id="key"></p>
+    <p class="note" id="chartnote"></p>
     <svg id="income" role="img" aria-label="Yearly spending by source"></svg>
     <p id="ukalert" class="alert" hidden></p>
     <div class="facts" id="facts"></div>
@@ -87,7 +105,7 @@
     <h2>How it works, and where it’s wrong</h2>
     <div class="cols">
       <div><h3>It’s American history</h3><p>It uses US shares and 10-year government bonds, after US inflation. The US did better than most countries, so British history would probably look harsher. Prices are monthly averages, which softens the worst days.</p></div>
-      <div><h3>The past isn’t a forecast</h3><p>“98 of 121” counts histories. It isn’t an 81% chance for you. Neighbouring years share most of their markets, so there are far fewer independent histories than ridges.</p></div>
+      <div><h3>The past isn’t a forecast</h3><p><span id="count">The score</span> counts past starting years. It isn’t your chance of success. Neighbouring years share most of their markets, so there are far fewer truly separate histories than lines.</p></div>
       <div><h3>Everything is in today’s money</h3><p>Spending, tax bands and the State Pension all keep pace with prices. In fact, income tax bands are frozen until 2031, so real tax bills are likely to be higher.</p></div>
       <div><h3>What’s left out</h3><p>Couples, Scottish tax bands, workplace pensions that pay a set income, savings outside an ISA or pension, tax relief on what you pay in, care costs, inheritance tax, and pay earned after retiring.</p></div>
       <div><h3>How you spend</h3><p>Each January you take the year’s spending: State Pension first, then enough pension to use your tax-free allowance, then your ISA, then more pension. A quarter of each pension withdrawal is tax-free.</p></div>

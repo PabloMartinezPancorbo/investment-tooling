@@ -1,6 +1,6 @@
 # InvestIQ
 
-**Live your retirement through every market since 1871.** Give three numbers (your age, your savings, your monthly spending) and see one ridge for every starting year in history. Fly through 1929, 1973 or 2008 with your own money, then find the smallest change that saves the futures that fail.
+**Live your retirement through every market since 1871.** Say your age, your savings and what you plan to do, and see one ridge for every starting year in history. See the smallest change that saves a plan, or how much room it has to spare, then live through 1929, 1973 or 2008.
 
 [Open InvestIQ](https://pablomartinezpancorbo.github.io/investment-tooling/)
 
@@ -8,7 +8,7 @@
 
 - **155 histories at once.** Your plan is lived from January of every year from 1871, month by month, after inflation.
 - **UK rules for 2026/27.** ISA, private pension (55, then 57 from April 2028), State Pension age and amount, income tax, the 25% tax-free part of each pension withdrawal and its lifetime limit.
-- **What saves you.** The smallest single change to retirement age, spending or saving that would have been enough.
+- **What could you change.** The smallest single change to retirement age, spending or saving that would have been enough, or, if the plan already lasts, how far each can go.
 - **No account, and nothing sent.** A plan is stored on your device and in a link you can copy.
 - **The Lab** (`lab.html`) holds the original calculators, research tools and lessons.
 
