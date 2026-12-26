@@ -68,7 +68,7 @@ export function landscape(canvas, rows, first, calm) {
       tl.set(mix(Math.max(tall ? 3 : 7, x - 2), full / 2, out), mix(4.2, 4.5, out), z); tp.set(tl.x - mix(9, 4, out), mix(7, 9, out), z + mix(near, Math.max(30, full * (tall ? .53 : .62) * wide), out)); HU.uHead.value = x; qx = tall ? 0 : .17; qy = tall ? mix(.33, .27, out) : .06
     } else {
       const sway = calm ? 0 : Math.sin(time * .12) * .03, side = S.view === 'side', a = (tall ? .16 : side ? .3 : .2) + sway, D = tall ? 26.5 * wide : Math.max(66, 36 * wide), high = tall ? .62 : side ? .7 : .58;
-      tl.set(W / 2, 2, tall ? depth * .55 : depth * .56); tp.set(tl.x + Math.sin(a) * D, D * high, tl.z + Math.cos(a) * D); qx = tall ? 0 : .2; qy = tall ? (side ? -.27 : S.view === 'front' ? .24 : .42) : .04
+      tl.set(W / 2, 2, tall ? depth * .55 : depth * .56); tp.set(tl.x + Math.sin(a) * D, D * high, tl.z + Math.cos(a) * D); qx = tall ? 0 : .2; qy = tall ? (side ? -.27 : S.view === 'front' ? .24 : .42) : .04; if (S.aside && !tall) qx = .32
     }
     const was = P.distanceTo(tp); if (!set || calm) { P.copy(tp); L.copy(tl); ox = qx; oy = qy; set = true } else { const c = 1 - Math.exp(-dt * 3); P.lerp(tp, c); L.lerp(tl, c); ox = mix(ox, qx, c); oy = mix(oy, qy, c) }
     hero.visible = U.uFocus.value > .02 && !!heroRun; const moving = was > .004 || U.uMix.value < 1 || U.uFocus.value !== S.focus || U.uReveal.value !== S.reveal; if (!moving && !S.dirty && calm) return false; S.dirty = 0;

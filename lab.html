@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-fun="false">
+<html lang="en" data-theme="light" data-fun="false">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>The Lab: InvestIQ calculators and lessons</title>
+  <title>The Lab: Invest IQ calculators and lessons</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
@@ -438,7 +438,7 @@ input[type="range"].beyond{ opacity:.55; }
 }
 
 .ctrl-val{
-  font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500;
+  font-family:uiFont(),monospace; font-size:12px; font-weight:500;
   color:var(--blue); background:var(--blue-dim); border:1px solid var(--blue-mid);
   border-radius:4px; padding:2px 8px;
 }
@@ -479,7 +479,7 @@ input[type="range"]::-moz-range-thumb{
 .freq{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-top:8px; }
 .freq-btn{
   padding:7px 4px; background:var(--surface2); border:1px solid var(--border);
-  border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:11px;
+  border-radius:4px; font-family:uiFont(),monospace; font-size:11px;
   color:var(--text-2); cursor:pointer; text-align:center; transition:all 0.12s;
 }
 .freq-btn.active{ background:var(--blue-dim); border-color:var(--blue-mid); color:var(--blue); }
@@ -500,7 +500,7 @@ input[type="range"]::-moz-range-thumb{
 }
 .seg-btn{
   padding:6px 14px; background:transparent; border:none;
-  font-family:'JetBrains Mono',monospace; font-size:12px;
+  font-family:uiFont(),monospace; font-size:12px;
   color:var(--text-2); cursor:pointer; transition:all 0.15s;
 }
 .seg-btn.active{ background:var(--blue); color:#fff; font-weight:500; }
@@ -537,7 +537,7 @@ input[type="range"]::-moz-range-thumb{
 }
 
 .stat-label{
-  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em;
+  font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.1em;
   text-transform:uppercase; color:var(--text-3); margin-bottom:6px;
 }
 .stat.accent .stat-label{ color:rgba(22,199,132,0.6); }
@@ -546,7 +546,7 @@ input[type="range"]::-moz-range-thumb{
 [data-fun="true"] .stat.accent .stat-label { color:rgba(57,255,20,0.5); }
 
 .stat-val{
-  font-family:'JetBrains Mono',monospace; font-size:clamp(13px,2vw,17px);
+  font-family:uiFont(),monospace; font-size:clamp(13px,2vw,17px);
   font-weight:500; color:var(--text); line-height:1;
 }
 .stat.accent .stat-val{ color:var(--green); }
@@ -564,8 +564,8 @@ input[type="range"]::-moz-range-thumb{
   border-radius:var(--radius);
 }
 .ticker-item{ display:flex; align-items:center; gap:5px; }
-.ticker-key{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.07em; color:var(--text-3); text-transform:uppercase; }
-.ticker-val{ font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; }
+.ticker-key{ font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.07em; color:var(--text-3); text-transform:uppercase; }
+.ticker-val{ font-family:uiFont(),monospace; font-size:12px; font-weight:500; }
 .ticker-val.up{ color:var(--green); }
 .ticker-val.neu{ color:var(--text-2); }
 .ticker-sep{ width:1px; height:14px; background:var(--border2); }
@@ -581,7 +581,7 @@ input[type="range"]::-moz-range-thumb{
    CHART
 ═══════════════════════════════════════════ */
 .legend{ display:flex; gap:14px; margin-bottom:10px; }
-.legend-item{ display:flex; align-items:center; gap:5px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-3); }
+.legend-item{ display:flex; align-items:center; gap:5px; font-family:uiFont(),monospace; font-size:11px; color:var(--text-3); }
 .legend-sq{ width:9px; height:9px; border-radius:2px; flex-shrink:0; }
 
 .chart-wrap{ position:relative; width:100%; height:190px; }
@@ -604,7 +604,7 @@ input[type="range"]::-moz-range-thumb{
   padding:11px 18px; border-bottom:1px solid var(--border);
 }
 .table-title{ font-size:11px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-2); }
-.table-badge{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-3); }
+.table-badge{ font-family:uiFont(),monospace; font-size:11px; color:var(--text-3); }
 .table-scroll{ max-height:280px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--surface3) transparent; }
 
 [data-fun="true"] .table-panel{
@@ -615,7 +615,7 @@ input[type="range"]::-moz-range-thumb{
 
 table{ width:100%; border-collapse:collapse; }
 thead th{
-  padding:8px 18px; font-family:'JetBrains Mono',monospace; font-size:11px;
+  padding:8px 18px; font-family:uiFont(),monospace; font-size:11px;
   letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3);
   text-align:right; background:var(--surface); border-bottom:1px solid var(--border);
   position:sticky; top:0;
@@ -626,7 +626,7 @@ tbody tr:hover{ background:var(--surface3); }
 tbody tr:last-child{ border-bottom:none; }
 tbody tr:nth-child(5n){ background:var(--surface2); }
 tbody tr:nth-child(5n):hover{ background:var(--surface3); }
-tbody td{ padding:8px 18px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-2); text-align:right; }
+tbody td{ padding:8px 18px; font-family:uiFont(),monospace; font-size:11px; color:var(--text-2); text-align:right; }
 tbody td:first-child{ text-align:left; color:var(--text-3); font-size:11px; }
 tbody td.up{ color:var(--green); }
 tbody td.down{ color:var(--red); }
@@ -665,7 +665,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 
 .edu-hero-tag{
   display:inline-flex; align-items:center; gap:6px;
-  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+  font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
   color:var(--blue); background:var(--blue-dim); border:1px solid var(--blue-mid);
   border-radius:4px; padding:3px 9px; margin-bottom:14px;
 }
@@ -732,7 +732,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .card-icon{ width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
 .card-meta{ flex:1; }
 .card-level{
-  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em;
+  font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.12em;
   text-transform:uppercase; border-radius:3px; padding:2px 6px; margin-bottom:5px; display:inline-block;
 }
 .l100{ background:var(--blue-dim);   color:var(--blue);   border:1px solid var(--blue-mid); }
@@ -838,7 +838,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 }
 .footer-note{ font-size:11px; color:var(--text-3); line-height:1.6; }
 .footer-note strong{ color:var(--red); font-weight:500; }
-.footer-brand{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-3); }
+.footer-brand{ font-family:uiFont(),monospace; font-size:11px; color:var(--text-3); }
 .footer-brand span{ color:var(--blue); }
 
 [data-fun="true"] .footer-brand span{ text-shadow:0 0 6px var(--blue); }
@@ -854,7 +854,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .tool-hero-left{}
 .tool-hero-tag{
   display:inline-flex; align-items:center; gap:6px;
-  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+  font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
   color:var(--blue); background:var(--blue-dim); border:1px solid var(--blue-mid);
   border-radius:4px; padding:3px 9px; margin-bottom:10px;
 }
@@ -871,8 +871,8 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .four-col{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
 @media(max-width:680px){ .four-col{ grid-template-columns:repeat(2,1fr); } }
 
-.sub-label{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3); margin-bottom:6px; }
-.big-num{ font-family:'JetBrains Mono',monospace; font-size:clamp(16px,2.5vw,22px); font-weight:500; line-height:1; color:var(--text); }
+.sub-label{ font-family:uiFont(),monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3); margin-bottom:6px; }
+.big-num{ font-family:uiFont(),monospace; font-size:clamp(16px,2.5vw,22px); font-weight:500; line-height:1; color:var(--text); }
 .big-num.green{ color:var(--green); }
 .big-num.amber{ color:var(--amber); }
 .big-num.red  { color:var(--red); }
@@ -900,7 +900,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 }
 .holding-row:last-child{ border-bottom:none; }
 .holding-name{ flex:1; font-weight:500; color:var(--text); font-size:13px; }
-.holding-value{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--blue); width:90px; text-align:right; }
+.holding-value{ font-family:uiFont(),monospace; font-size:12px; color:var(--blue); width:90px; text-align:right; }
 .holding-cat{
   font-size:11px; padding:2px 6px; border-radius:3px;
   background:var(--surface3); color:var(--text-3);
@@ -949,7 +949,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 }
 .health-dot{ width:8px; height:8px; border-radius:50%; flex-shrink:0; }
 .health-label{ flex:1; color:var(--text-2); }
-.health-pct{ font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:500; }
+.health-pct{ font-family:uiFont(),monospace; font-size:11px; font-weight:500; }
 .health-bar-track{ flex:1; height:4px; background:var(--surface3); border-radius:2px; overflow:hidden; min-width:60px; }
 .health-bar-fill{ height:100%; border-radius:2px; transition:width 0.4s ease; }
 
@@ -961,7 +961,7 @@ tbody td.tot{ color:var(--text); font-weight:500; }
   width:72px; height:72px; border-radius:50%;
   border:3px solid var(--green);
   display:flex; align-items:center; justify-content:center;
-  font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:500;
+  font-family:uiFont(),monospace; font-size:14px; font-weight:500;
   color:var(--green); margin:0 auto 8px;
   transition:all 0.3s;
 }
@@ -969,8 +969,8 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 
 .pct-table{ width:100%; border-collapse:collapse; font-size:12px; }
 .pct-table td{ padding:7px 14px; border-bottom:1px solid var(--border); }
-.pct-table td:first-child{ color:var(--text-3); font-family:'JetBrains Mono',monospace; font-size:11px; }
-.pct-table td:last-child{ text-align:right; font-family:'JetBrains Mono',monospace; color:var(--text); font-weight:500; }
+.pct-table td:first-child{ color:var(--text-3); font-family:uiFont(),monospace; font-size:11px; }
+.pct-table td:last-child{ text-align:right; font-family:uiFont(),monospace; color:var(--text); font-weight:500; }
 
 /* ─── Fee / Tax ─── */
 .fee-card{
@@ -981,11 +981,11 @@ tbody td.tot{ color:var(--text); font-weight:500; }
 .fee-card.best{ border-color:var(--green-mid); background:var(--green-dim); }
 .fee-card.worst{ border-color:rgba(229,57,43,0.25); background:var(--red-dim); }
 .fee-card-name{ font-size:11px; font-weight:500; color:var(--text-2); margin-bottom:4px; }
-.fee-card-pct{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-3); margin-bottom:10px; }
-.fee-card-val{ font-family:'JetBrains Mono',monospace; font-size:clamp(14px,2vw,18px); font-weight:500; color:var(--text); line-height:1; }
+.fee-card-pct{ font-family:uiFont(),monospace; font-size:11px; color:var(--text-3); margin-bottom:10px; }
+.fee-card-val{ font-family:uiFont(),monospace; font-size:clamp(14px,2vw,18px); font-weight:500; color:var(--text); line-height:1; }
 .fee-card.best .fee-card-val{ color:var(--green); }
 .fee-card.worst .fee-card-val{ color:var(--red); }
-.fee-card-loss{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-3); margin-top:4px; }
+.fee-card-loss{ font-family:uiFont(),monospace; font-size:11px; color:var(--text-3); margin-top:4px; }
 .fee-card.worst .fee-card-loss{ color:var(--red); }
 [data-fun="true"] .fee-card.best{ box-shadow:0 0 10px rgba(57,255,20,0.2); }
 [data-fun="true"] .fee-card.worst{ box-shadow:0 0 10px rgba(255,0,110,0.15); }
@@ -1068,11 +1068,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .back-link{display:block;padding:9px 18px;background:#0b3c45;color:#eaf5f3;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 </style>
 <style>.research-hero{padding:32px 0 24px}.research-hero h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.05em;line-height:1.1;margin:10px 0}.research-kicker{font-size:11px;letter-spacing:.16em;color:var(--blue)}.research-hero p,.research-page .panel p{color:var(--text-2)}.research-links,.research-fields,.research-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}.research-links button,.research-fields input,.research-kpis>div{background:var(--surface2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:12px}.research-links button,.research-primary{cursor:pointer}.research-fields label{display:grid;gap:6px;font-size:12px}.research-fields input{width:100%;font:inherit}.research-primary{background:var(--blue);color:white;border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:600}.research-kpis strong{display:block;font-size:22px;overflow-wrap:anywhere}.research-kpis small{color:var(--text-2)}.research-page .panel{border-radius:14px}</style><script src="src/research-engine.js"></script>
+<link rel="stylesheet" href="lab.css">
 </head>
 <body>
 <div id="root"></div>
 <script type="text/babel">
 const { useState, useEffect, useRef, useCallback } = React;
+const uiFont = () => document.documentElement.getAttribute('data-fun')==='true' ? 'JetBrains Mono' : 'Hanken Grotesk';
 const uiColor = name => getComputedStyle(document.documentElement).getPropertyValue('--'+name).trim();
 const chartPalette = () => ({
   tick:uiColor('text-2'), grid:uiColor('border2'), surface:uiColor('surface'),
@@ -1117,7 +1119,7 @@ const FUN = {
   'Rate':                    'Stonk %',
   'Annual':                  'Yearly',
   'Not financial advice.':   'Not financial advice (obv).',
-  'Projections assume a constant rate of return and are illustrative only. Past performance does not guarantee future results.':
+  'Assumes a fixed return. Illustrative only.':
     "Past performance ≠ future results. also crypto is different don't @ me.",
 };
 const T = (key, fun) => fun && FUN[key] ? FUN[key] : key;
@@ -1429,7 +1431,7 @@ function drawViz3D(g,S,D){
   const col=n=>cssRGB(getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim()||n);
   const lightBg=(()=>{ const c=col('surface'); return (0.3*c[0]+0.59*c[1]+0.11*c[2])>150; })();
   const stops=D.ramp.map(col).map(c=>lightBg?c.map(v=>v+(255-v)*0.28):c), ink=col('text-2'), faint=col('text-3'), line=col('border2'), surf=col('surface');
-  const fs=compact?12.5:11, font=`500 ${fs}px JetBrains Mono, monospace`;
+  const fs=compact?12.5:11, font=`500 ${fs}px ${uiFont()}`;
   g.font=font; g.lineJoin='round';
 
   // floor grid + walls
@@ -1482,7 +1484,7 @@ function drawViz3D(g,S,D){
     g.shadowColor=rgbStr(c,0.6); g.shadowBlur=L2.glow===false?0:6;
     g.beginPath(); L2.pts.forEach(([x,y,zz],k)=>{ const p=P(X(x),Y(y),Z(zz)+0.004); k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]); }); g.stroke();
     g.shadowBlur=0; g.setLineDash([]);
-    if(L2.label&&!(compact&&D.lines.length>1)){ const [x,y,zz]=L2.pts[L2.pts.length-1], p=P(X(x),Y(y),Z(zz)); g.fillStyle=rgbStr(c,1); g.font=`700 ${fs}px JetBrains Mono, monospace`; g.textAlign='left'; g.fillText(L2.label,p[0]+6,p[1]-4); g.font=font; }
+    if(L2.label&&!(compact&&D.lines.length>1)){ const [x,y,zz]=L2.pts[L2.pts.length-1], p=P(X(x),Y(y),Z(zz)); g.fillStyle=rgbStr(c,1); g.font=`700 ${fs}px ${uiFont()}`; g.textAlign='left'; g.fillText(L2.label,p[0]+6,p[1]-4); g.font=font; }
   }
 
   // marker pin
@@ -1491,7 +1493,7 @@ function drawViz3D(g,S,D){
     g.strokeStyle=rgbStr(c,0.9); g.lineWidth=1.4; g.setLineDash([3,3]); g.beginPath(); g.moveTo(bot[0],bot[1]); g.lineTo(top[0],top[1]); g.stroke(); g.setLineDash([]);
     g.fillStyle=rgbStr(c,0.25); g.beginPath(); g.arc(top[0],top[1],11,0,7); g.fill();
     g.fillStyle=rgbStr(c,1); g.strokeStyle=rgbStr(surf,1); g.lineWidth=2; g.beginPath(); g.arc(top[0],top[1],compact?7:5.5,0,7); g.fill(); g.stroke();
-    if(m.label){ g.font=`700 ${fs+0.5}px JetBrains Mono, monospace`; const tw=g.measureText(m.label).width, bx=Math.max(4,Math.min(w-tw-14,top[0]-tw/2-5)), by=Math.max(4,top[1]-34);
+    if(m.label){ g.font=`700 ${fs+0.5}px ${uiFont()}`; const tw=g.measureText(m.label).width, bx=Math.max(4,Math.min(w-tw-14,top[0]-tw/2-5)), by=Math.max(4,top[1]-34);
       g.fillStyle=rgbStr(surf,0.92); g.strokeStyle=rgbStr(c,0.9); g.lineWidth=1; g.beginPath(); g.roundRect?g.roundRect(bx,by,tw+10,fs+9,4):g.rect(bx,by,tw+10,fs+9); g.fill(); g.stroke();
       g.fillStyle=rgbStr(c,1); g.textAlign='left'; g.textBaseline='middle'; g.fillText(m.label,bx+5,by+(fs+9)/2); g.textBaseline='alphabetic'; g.font=font; }
   }
@@ -1507,7 +1509,7 @@ function drawViz3D(g,S,D){
   for(let k=compact?1:0;k<=xt;k++){ const v=x0+(x1-x0)*k/xt; label([X(v),frontY*1.14,0],D.fmtX(v),0,6); }
   (D.yTickVals||[0,0.25,0.5,0.75,1].map(t=>y0+(y1-y0)*t)).filter((_,k,arr)=>!compact||k%2===0||k===arr.length-1).forEach(v=>label([frontX*1.16,Y(v),0],D.fmtY(v),0,6));
   zt.slice(1).filter((_,k,a)=>!compact||(a.length-1-k)%2===0).forEach(v=>label([backX,frontY,Z(v)],D.fmtZ(v),backX>0?6:-6,0,backX>0?'left':'right'));
-  g.fillStyle=rgbStr(faint.map((c,i)=>(c+ink[i])/2),1); g.font=`700 ${fs-0.5}px JetBrains Mono, monospace`;
+  g.fillStyle=rgbStr(faint.map((c,i)=>(c+ink[i])/2),1); g.font=`700 ${fs-0.5}px ${uiFont()}`;
   if(D.xLabel&&!compact) label([0,frontY*1.34,0],D.xLabel.toUpperCase(),0,8);
   if(D.yLabel&&!compact) label([frontX*1.42,0,0],D.yLabel.toUpperCase(),0,8);
   if(D.zLabel&&!compact){ const p=P(backX,frontY,Z(zm)*1.08), t=D.zLabel.toUpperCase(), tw=g.measureText(t).width; let x=backX>0?p[0]+6:p[0]-6-tw; x=Math.max(4,Math.min(w-tw-4,x)); g.textAlign='left'; g.fillText(t,x,p[1]-10); }
@@ -1638,6 +1640,9 @@ const Slider = SliderCtrl;
 /* ─────────────────────────────────────────
    CALCULATOR PAGE
 ───────────────────────────────────────── */
+// on a phone, keeps the tool's main result on screen while its sliders move
+const Answer = ({label,value,fun}) => fun?null:<div className="live-answer" aria-hidden="true"><span>{label}</span><b>{value}</b></div>;
+
 function CalculatorPage({ fun, theme }){
   const [principal,setPrincipal] = useState(5000);
   const [rate,setRate]           = useState(7);
@@ -1697,7 +1702,7 @@ function CalculatorPage({ fun, theme }){
             tooltip:{
               backgroundColor:C.tooltip,borderColor:C.ttBorder,borderWidth:1,
               titleColor:C.ttTitle,bodyColor:C.ttBody,
-              titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},
+              titleFont:{family:uiFont(),size:11},bodyFont:{family:uiFont(),size:11},
               callbacks:{
                 title:ctx=>`Year ${ctx[0].label.replace('Y','')}`,
                 label:ctx=>` ${ctx.dataset.label}: ${sym}${Math.round(ctx.raw).toLocaleString(locale)}`,
@@ -1706,9 +1711,9 @@ function CalculatorPage({ fun, theme }){
           },
           scales:{
             x:{stacked:true,grid:{display:false},border:{color:uiColor('border2')},
-              ticks:{color:C.tickColor,font:{family:'JetBrains Mono',size:11},autoSkip:true,maxTicksLimit:12}},
+              ticks:{color:C.tickColor,font:{family:uiFont(),size:11},autoSkip:true,maxTicksLimit:12}},
             y:{stacked:true,grid:{color:C.gridColor},border:{display:false},
-              ticks:{color:C.tickColor,font:{family:'JetBrains Mono',size:11},callback:v=>fmtK(v,sym)}},
+              ticks:{color:C.tickColor,font:{family:uiFont(),size:11},callback:v=>fmtK(v,sym)}},
           },
         },
       });
@@ -1734,10 +1739,8 @@ function CalculatorPage({ fun, theme }){
     <div className="page">
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:20,gap:12,flexWrap:'wrap'}}>
         <div>
-          <div className={`fun-heading`} style={{fontSize:fun?16:20,fontWeight:600,letterSpacing:fun?'0.05em':'-0.01em',color:fun?'var(--blue)':'var(--text)',textShadow:fun?'0 0 10px var(--blue)':'none',fontFamily:fun?'Orbitron, sans-serif':'inherit'}}>
-            {title}
-          </div>
-          <div style={{fontSize:11,color:'var(--text-3)',fontFamily:'JetBrains Mono, monospace'}}>{sub}</div>
+          <h1 className={fun?'fun-heading':'page-title'} style={fun?{fontSize:16,color:'var(--blue)',textShadow:'0 0 10px var(--blue)'}:null}>{title}</h1>
+          <p className="page-sub">{sub}</p>
         </div>
         <div className="seg">
           {Object.keys(CURRENCIES).map(c=>(
@@ -1816,6 +1819,8 @@ function CalculatorPage({ fun, theme }){
         </div>
       </div>
 
+      <Answer fun={fun} label="Total value" value={fmtN(finalBal,sym,locale)}/>
+
       <VizPanel fun={fun} title={fun?'🏔️ money mountain':'Growth landscape'}
         take={<>Every combination of time and return, with your plan as the pin. At {rate}%, {land.plus>years?<>waiting {land.plus-years} more years takes {fmtK(finalBal,sym)} to <b>{fmtK(land.plusVal,sym)}</b>; </>:null}2 points more return over {years} years would give <b>{fmtK(land.plus2,sym)}</b>.</>}
         legend={<><span><i style={{background:'var(--amber)'}}></i>Your path</span><span><i style={{background:'linear-gradient(90deg,var(--blue),var(--teal),var(--green))'}}></i>Final value</span></>}>
@@ -1865,9 +1870,9 @@ function CalculatorPage({ fun, theme }){
       <div className="footer-bar">
         <p className="footer-note">
           <strong>{T('Not financial advice.',fun)}</strong>{' '}
-          {T('Projections assume a constant rate of return and are illustrative only. Past performance does not guarantee future results.',fun)}
+          {T('Assumes a fixed return. Illustrative only.',fun)}
         </p>
-        <div className="footer-brand">InvestIQ · <span>{fun?'v2.0 🤓':'v2.0'}</span></div>
+        <div className="footer-brand">Invest IQ · <span>{fun?'v2.0 🤓':'v2.0'}</span></div>
       </div>
     </div>
   );
@@ -1987,7 +1992,7 @@ function EducationPage({ fun }){
           <strong>{fun?'Not financial advice (obv 🙄).':'Educational purposes only.'}</strong>{' '}
           {fun?'do ur own research. consult a real human with a license. this is a website made by vibes 😌':'Nothing here constitutes financial advice. Always do your own research or consult a regulated financial adviser.'}
         </p>
-        <div className="footer-brand">InvestIQ · <span>{fun?'v2.0 🤓':'v2.0'}</span></div>
+        <div className="footer-brand">Invest IQ · <span>{fun?'v2.0 🤓':'v2.0'}</span></div>
       </div>
     </div>
   );
@@ -2049,7 +2054,7 @@ function PortfolioPage({ fun, theme }){
       type:'doughnut',
       data:{labels:catLabels,datasets:[{data:catVals,backgroundColor:catColors,borderWidth:2,borderColor:uiColor('surface')}]},
       options:{responsive:true,maintainAspectRatio:false,cutout:'65%',animation:false,
-        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.label}: £${Math.round(ctx.raw).toLocaleString('en-GB')} (${((ctx.raw/total)*100).toFixed(1)}%)`}}}},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:uiFont(),size:11},bodyFont:{family:uiFont(),size:11},callbacks:{label:ctx=>` ${ctx.label}: £${Math.round(ctx.raw).toLocaleString('en-GB')} (${((ctx.raw/total)*100).toFixed(1)}%)`}}}},
     });
   },[holdings,fun,theme]);
 
@@ -2061,10 +2066,10 @@ function PortfolioPage({ fun, theme }){
       type:'bar',
       data:{labels:secLabels,datasets:[{data:secVals,backgroundColor:colors,borderRadius:3}]},
       options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,
-        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),bodyColor:uiColor('text-2'),bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` £${Math.round(ctx.raw).toLocaleString('en-GB')} (${((ctx.raw/total)*100).toFixed(1)}%)`}}},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),bodyColor:uiColor('text-2'),bodyFont:{family:uiFont(),size:11},callbacks:{label:ctx=>` £${Math.round(ctx.raw).toLocaleString('en-GB')} (${((ctx.raw/total)*100).toFixed(1)}%)`}}},
         scales:{
-          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},callback:v=>'£'+(v>=1000?(v/1000).toFixed(0)+'k':v)},border:{display:false}},
-          y:{grid:{display:false},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11}},border:{display:false}},
+          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:uiFont(),size:11},callback:v=>'£'+(v>=1000?(v/1000).toFixed(0)+'k':v)},border:{display:false}},
+          y:{grid:{display:false},ticks:{color:uiColor('text-2'),font:{family:uiFont(),size:11}},border:{display:false}},
         }},
     });
   },[holdings,fun,theme]);
@@ -2092,7 +2097,7 @@ function PortfolioPage({ fun, theme }){
         <div className="tool-hero-left">
           <div className="tool-hero-tag">{tagLine}</div>
           <h2>{fun?'YOUR ASSET MATRIX 📊':'Portfolio Analyzer'}</h2>
-          <p>{fun?'add ur bags below. we\'ll tell u if ur cooked (too much tech) or actually diversified 🤓':'Add your holdings to see your true asset allocation, sector exposure, and concentration risks at a glance.'}</p>
+          <p>{fun?'add ur bags below. we\'ll tell u if ur cooked (too much tech) or actually diversified 🤓':'What you hold, and where.'}</p>
         </div>
         <div className="stat accent" style={{minWidth:140,textAlign:'center',flexShrink:0}}>
           <div className="stat-label">{fun?'TOTAL BAGS':'Total Portfolio'}</div>
@@ -2164,8 +2169,8 @@ function PortfolioPage({ fun, theme }){
       </div>
 
       <div className="footer-bar">
-        <p className="footer-note"><strong>{fun?'Not financial advice lol.':'Not financial advice.'}</strong>{' '}{fun?'this is literally just a pie chart 🥧':'Holdings are entered manually. This tool does not connect to any brokerage.'}</p>
-        <div className="footer-brand">InvestIQ · <span>{fun?'v2.0 🤓':'v2.0'}</span></div>
+        <p className="footer-note"><strong>{fun?'Not financial advice lol.':'Not financial advice.'}</strong>{' '}{fun?'this is literally just a pie chart 🥧':'You type in your holdings.'}</p>
+        <div className="footer-brand">Invest IQ · <span>{fun?'v2.0 🤓':'v2.0'}</span></div>
       </div>
     </div>
   );
@@ -2245,10 +2250,10 @@ function MonteCarloPage({ fun, theme }){
       type:'line', data:{labels,datasets},
       options:{responsive:true,maintainAspectRatio:false,animation:false,
         interaction:{mode:'index',intersect:false},
-        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),borderColor:uiColor('border2'),borderWidth:1,titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),borderColor:uiColor('border2'),borderWidth:1,titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:uiFont(),size:11},bodyFont:{family:uiFont(),size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
         scales:{
-          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},autoSkip:true,maxTicksLimit:12},border:{display:false}},
-          y:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},callback:v=>fmtK(v)},border:{display:false}},
+          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:uiFont(),size:11},autoSkip:true,maxTicksLimit:12},border:{display:false}},
+          y:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:uiFont(),size:11},callback:v=>fmtK(v)},border:{display:false}},
         }},
     });
   },[result,fun,theme]);
@@ -2296,7 +2301,7 @@ function MonteCarloPage({ fun, theme }){
         <div className="tool-hero-left">
           <div className="tool-hero-tag">{fun?'> monte_carlo.py --runs 500':'🎲 Monte Carlo Simulation'}</div>
           <h2>{fun?'HOW BIG COULD IT GET?? 🎲':'Portfolio Growth Simulator'}</h2>
-          <p>{fun?'runs 500 random futures of ur portfolio. some will slap, some will flop. the band in the middle is where u probably land 📊':'Runs 500 simulated market paths to show the range of possible outcomes for your portfolio over time. The band shows the 5th–95th percentile range. It doesn’t include spending in retirement: use the history page for that.'}</p>
+          <p>{fun?'runs 500 random futures of ur portfolio. some will slap, some will flop. the band in the middle is where u probably land 📊':'500 possible paths. No retirement spending: use Your plan for that.'}</p>
         </div>
         <div className="mc-stats-grid" style={{flex:'0 0 auto'}}>
           <div className="stat" style={{minWidth:100}}>
@@ -2353,6 +2358,7 @@ function MonteCarloPage({ fun, theme }){
         </div>
       </div>
 
+      <Answer fun={fun} label="Typical outcome" value={fmtK(median)}/>
       {terrain&&<VizPanel fun={fun} title={fun?'🌋 500 futures, as mountains':'Outcome terrain'}
         take={<>Each ridge is one year, and its height shows where the 500 simulated portfolios cluster. The ridges widen as uncertainty compounds, and the long right tail is the lucky few: <b>{terrain.above.toFixed(0)}%</b> of futures end above double the median.</>}
         legend={<><span><i style={{background:'var(--amber)'}}></i>Median path</span><span><i style={{background:'linear-gradient(90deg,var(--blue),var(--teal),var(--green))'}}></i>Early → late years</span></>}>
@@ -2379,8 +2385,8 @@ function MonteCarloPage({ fun, theme }){
       </div>}
 
       <div className="footer-bar">
-        <p className="footer-note"><strong>{fun?'Not financial advice (obviously 🙄).':'Not financial advice.'}</strong>{' '}{fun?'these are random math simulations not prophecy. the future is vibes-based 🎲':'Monte Carlo simulations use random sampling and historical volatility assumptions. Actual returns will vary.'}</p>
-        <div className="footer-brand">InvestIQ · <span>{fun?'v2.0 🤓':'v2.0'}</span></div>
+        <p className="footer-note"><strong>{fun?'Not financial advice (obviously 🙄).':'Not financial advice.'}</strong>{' '}{fun?'these are random math simulations not prophecy. the future is vibes-based 🎲':'Random simulations. Real returns will differ.'}</p>
+        <div className="footer-brand">Invest IQ · <span>{fun?'v2.0 🤓':'v2.0'}</span></div>
       </div>
     </div>
   );
@@ -2465,10 +2471,10 @@ function FeeTaxPage({ fun, theme }){
     else feeChart=new Chart(feeCanvasRef.current,{
       type:'line',data:{labels,datasets},
       options:{responsive:true,maintainAspectRatio:false,animation:false,
-        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:uiFont(),size:11},bodyFont:{family:uiFont(),size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
         scales:{
-          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},autoSkip:true,maxTicksLimit:12},border:{display:false}},
-          y:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},callback:v=>fmtK(v)},border:{display:false}},
+          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:uiFont(),size:11},autoSkip:true,maxTicksLimit:12},border:{display:false}},
+          y:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:uiFont(),size:11},callback:v=>fmtK(v)},border:{display:false}},
         }},
     });
   },[tab,portVal,contrib,years,grossRet,fun,theme]);
@@ -2483,10 +2489,10 @@ function FeeTaxPage({ fun, theme }){
     else taxChart=new Chart(taxCanvasRef.current,{
       type:'line',data:{labels:taxLabels,datasets},
       options:{responsive:true,maintainAspectRatio:false,animation:false,
-        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:'JetBrains Mono',size:11},bodyFont:{family:'JetBrains Mono',size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
+        plugins:{legend:{display:false},tooltip:{backgroundColor:uiColor('surface3'),titleColor:uiColor('text'),bodyColor:uiColor('text-2'),titleFont:{family:uiFont(),size:11},bodyFont:{family:uiFont(),size:11},callbacks:{label:ctx=>` ${ctx.dataset.label}: ${fmtK(ctx.raw)}`}}},
         scales:{
-          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},autoSkip:true,maxTicksLimit:12},border:{display:false}},
-          y:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:'JetBrains Mono',size:11},callback:v=>fmtK(v)},border:{display:false}},
+          x:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:uiFont(),size:11},autoSkip:true,maxTicksLimit:12},border:{display:false}},
+          y:{grid:{color:uiColor('border2')},ticks:{color:uiColor('text-2'),font:{family:uiFont(),size:11},callback:v=>fmtK(v)},border:{display:false}},
         }},
     });
   },[tab,taxPortVal,taxContrib,taxYears,taxReturn,fun,theme]);
@@ -2501,7 +2507,7 @@ function FeeTaxPage({ fun, theme }){
         <div className="tool-hero-left">
           <div className="tool-hero-tag">{fun?'> fees_are_evil.sh --expose':'💸 Fee & Tax Optimizer'}</div>
           <h2>{fun?'HIDDEN COSTS R ROBBING U 🚨':'Fee & Tax Impact Calculator'}</h2>
-          <p>{fun?'a 1% fee sounds tiny but over 30 years it literally eats ur lambo 🏎️. and taxes outside an ISA? don\'t even start':'Fees and taxes are the invisible drag on your portfolio. See exactly how much they cost over your investment horizon — and how much you could save.'}</p>
+          <p>{fun?'a 1% fee sounds tiny but over 30 years it literally eats ur lambo 🏎️. and taxes outside an ISA? don\'t even start':'What charges and tax cost you.'}</p>
         </div>
       </div>
 
@@ -2541,6 +2547,7 @@ function FeeTaxPage({ fun, theme }){
             </div>
           </div>
         </div>
+        <Answer fun={fun} label={`A ${FEE_TIERS[3].fee}% fee costs you extra`} value={fmtK(bestVal-finalVals[3])}/>
         <VizPanel fun={fun} title={fun?'🕳️ the fee black hole':'Fee drag surface'}
           take={<>Money lost against a zero-fee fund, for every fee level and year. It climbs along both axes because fees compound too: a 1% fee costs <b>{fmtK(drag.one)}</b> over {years} years, <b>{(drag.one/drag.base*100).toFixed(0)}%</b> of what you would otherwise have.</>}
           legend={FEE_TIERS.map((t,i)=><span key={t.name}><i style={{background:`var(--${['green','blue','amber','red'][i]})`}}></i>{t.name}</span>)}>
@@ -2597,6 +2604,7 @@ function FeeTaxPage({ fun, theme }){
             </div>
           </div>
         </div>
+        <Answer fun={fun} label="ISA saves you" value={fmtK(taxSaving)}/>
         <div className="warn-box" style={{borderColor:'var(--green-mid)',background:'var(--green-dim)'}}>
           <span className="warn-icon">✅</span>
           <span style={{color:'var(--green)'}}>
@@ -2608,8 +2616,8 @@ function FeeTaxPage({ fun, theme }){
       </>}
 
       <div className="footer-bar">
-        <p className="footer-note"><strong>{fun?'Not financial advice bb 💅.':'Not financial advice.'}</strong>{' '}{fun?'tax rules change. uk only. don\'t sue us 🫶':'Fee and tax calculations are illustrative. Tax treatment depends on individual circumstances. UK-focused assumptions.'}</p>
-        <div className="footer-brand">InvestIQ · <span>{fun?'v2.0 🤓':'v2.0'}</span></div>
+        <p className="footer-note"><strong>{fun?'Not financial advice bb 💅.':'Not financial advice.'}</strong>{' '}{fun?'tax rules change. uk only. don\'t sue us 🫶':'Illustrative, UK rules. Your tax may differ.'}</p>
+        <div className="footer-brand">Invest IQ · <span>{fun?'v2.0 🤓':'v2.0'}</span></div>
       </div>
     </div>
   );
@@ -2622,7 +2630,7 @@ function MarketsPage(){
  const [fx,F]=useState(null),[macro,M]=useState(null),[errors,E]=useState({}),[busy,B]=useState(false),[updated,T]=useState(null),[base,S]=useState('GBP');
  const refresh=async()=>{B(true);E({});F(null);M(null);T(null);const get=async url=>{const response=await fetch(url,{signal:AbortSignal.timeout(15000)});if(!response.ok)throw Error('HTTP '+response.status);return response.json();};const indicators=[['Inflation','FP.CPI.TOTL.ZG','%'],['Real GDP growth','NY.GDP.MKTP.KD.ZG','%'],['Unemployment','SL.UEM.TOTL.ZS','%']];const results=await Promise.allSettled([get('https://api.frankfurter.dev/v1/latest?base='+base+'&symbols='+['GBP','USD','EUR','JPY','CHF','CAD','AUD'].filter(x=>x!==base).join(',')),...indicators.map(async ([name,code,unit])=>{const data=await get('https://api.worldbank.org/v2/country/GBR/indicator/'+code+'?format=json&per_page=15');const rows=(data[1]||[]).filter(x=>typeof x.value==='number');if(!rows.length)throw Error('No observations');return {name,unit,code,rows:rows.reverse()};})]);const e={};if(results[0].status==='fulfilled'&&results[0].value.rates&&results[0].value.date)F(results[0].value);else e.fx='Exchange rates unavailable. Please retry.';const rows=results.slice(1).flatMap((x,i)=>{if(x.status==='fulfilled')return [x.value];e[indicators[i][0]]='Indicator unavailable';return [];});M(rows);E(e);T(new Date().toISOString());B(false);};
  useEffect(()=>{refresh();},[base]);
- return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVESTIQ / MARKETS</div><h1>Markets & economic intelligence.</h1><p>External financial reference data, with observation dates and source attribution. Not streaming exchange quotes.</p></div><div className="panel"><div className="research-links"><button className="research-primary" disabled={busy} onClick={refresh}>{busy?'Fetching data…':'Refresh market data'}</button><label>Base currency <select value={base} disabled={busy} onChange={e=>S(e.target.value)}>{['GBP','USD','EUR','JPY','CHF','CAD','AUD'].map(x=><option key={x}>{x}</option>)}</select></label></div>{updated&&<p>Last retrieval: {new Date(updated).toLocaleString()}</p>}<h2>Foreign exchange</h2><p>Daily reference rates · <a href="https://frankfurter.dev/" target="_blank" rel="noreferrer">Frankfurter</a></p>{errors.fx&&<p role="alert">{errors.fx}</p>}{fx&&<><p>Observation date: {fx.date} · {Math.max(0,Math.floor((Date.now()-Date.parse(fx.date))/86400000))} calendar days old. Weekend and holiday gaps are normal.</p><div className="research-kpis">{Object.entries(fx.rates).map(([currency,value])=><div key={currency}><small>{base} / {currency}</small><strong>{Number(value).toLocaleString('en-GB',{maximumSignificantDigits:7})}</strong><small>1 {base} in {currency}</small></div>)}</div></>}</div><div className="panel" style={{marginTop:16}}><h2>United Kingdom · macroeconomic indicators</h2><p>Annual observations from the <a href="https://data.worldbank.org/country/united-kingdom" target="_blank" rel="noreferrer">World Bank</a>. Publication can lag by years.</p>{Object.entries(errors).filter(([k])=>k!=='fx').map(([k,v])=><p key={k} role="alert">{k}: {v}</p>)}{macro&&macro.map(item=>{const values=item.rows.map(x=>x.value),lo=Math.min(0,...values),hi=Math.max(.01,...values),last=item.rows.at(-1);return <section key={item.code} style={{padding:'16px 0',borderTop:'1px solid var(--border2)'}}><div className="research-kpis"><div><small>{item.name} · {last.date}</small><strong>{last.value.toFixed(2)}{item.unit}</strong></div></div><svg viewBox="0 0 640 120" style={{width:'100%',maxHeight:160}} role="img" aria-label={item.name+' historical observations'}><line x1="30" x2="610" y1={10+85*hi/(hi-lo)} y2={10+85*hi/(hi-lo)} stroke="currentColor" opacity=".3"/><polyline fill="none" stroke="#4388e8" strokeWidth="2.5" points={values.map((v,i)=>(30+580*i/Math.max(1,values.length-1))+','+(10+85*(hi-v)/(hi-lo))).join(' ')}/><text x="30" y="115" fill="currentColor" fontSize="11">{item.rows[0].date}</text><text x="610" y="115" textAnchor="end" fill="currentColor" fontSize="11">{last.date}</text></svg><a href={'https://data.worldbank.org/indicator/'+item.code+'?locations=GB'} target="_blank" rel="noreferrer">Indicator source</a></section>})}</div><p>Data is requested directly from external providers. No fabricated fallback values. FX reference rates are not executable trading prices; macroeconomic observations may be revised.</p></div>;
+ return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVEST IQ / MARKETS</div><h1>Markets</h1><p>Daily reference data, not live prices.</p></div><div className="panel"><div className="research-links"><button className="research-primary" disabled={busy} onClick={refresh}>{busy?'Fetching data…':'Refresh market data'}</button><label>Base currency <select value={base} disabled={busy} onChange={e=>S(e.target.value)}>{['GBP','USD','EUR','JPY','CHF','CAD','AUD'].map(x=><option key={x}>{x}</option>)}</select></label></div>{updated&&<p>Last retrieval: {new Date(updated).toLocaleString()}</p>}<h2>Foreign exchange</h2><p>Daily reference rates · <a href="https://frankfurter.dev/" target="_blank" rel="noreferrer">Frankfurter</a></p>{errors.fx&&<p role="alert">{errors.fx}</p>}{fx&&<><p>Observation date: {fx.date} · {Math.max(0,Math.floor((Date.now()-Date.parse(fx.date))/86400000))} calendar days old. Weekend and holiday gaps are normal.</p><div className="research-kpis">{Object.entries(fx.rates).map(([currency,value])=><div key={currency}><small>{base} / {currency}</small><strong>{Number(value).toLocaleString('en-GB',{maximumSignificantDigits:7})}</strong><small>1 {base} in {currency}</small></div>)}</div></>}</div><div className="panel" style={{marginTop:16}}><h2>United Kingdom · macroeconomic indicators</h2><p>Annual observations from the <a href="https://data.worldbank.org/country/united-kingdom" target="_blank" rel="noreferrer">World Bank</a>. Publication can lag by years.</p>{Object.entries(errors).filter(([k])=>k!=='fx').map(([k,v])=><p key={k} role="alert">{k}: {v}</p>)}{macro&&macro.map(item=>{const values=item.rows.map(x=>x.value),lo=Math.min(0,...values),hi=Math.max(.01,...values),last=item.rows.at(-1);return <section key={item.code} style={{padding:'16px 0',borderTop:'1px solid var(--border2)'}}><div className="research-kpis"><div><small>{item.name} · {last.date}</small><strong>{last.value.toFixed(2)}{item.unit}</strong></div></div><svg viewBox="0 0 640 120" style={{width:'100%',maxHeight:160}} role="img" aria-label={item.name+' historical observations'}><line x1="30" x2="610" y1={10+85*hi/(hi-lo)} y2={10+85*hi/(hi-lo)} stroke="currentColor" opacity=".3"/><polyline fill="none" stroke="#4388e8" strokeWidth="2.5" points={values.map((v,i)=>(30+580*i/Math.max(1,values.length-1))+','+(10+85*(hi-v)/(hi-lo))).join(' ')}/><text x="30" y="115" fill="currentColor" fontSize="11">{item.rows[0].date}</text><text x="610" y="115" textAnchor="end" fill="currentColor" fontSize="11">{last.date}</text></svg><a href={'https://data.worldbank.org/indicator/'+item.code+'?locations=GB'} target="_blank" rel="noreferrer">Indicator source</a></section>})}</div><p>Data is requested directly from external providers. No fabricated fallback values. FX reference rates are not executable trading prices; macroeconomic observations may be revised.</p></div>;
 }
 
 function ResearchGuide({navigate}){
@@ -2635,7 +2643,7 @@ function ResearchGuide({navigate}){
  {key:'lifetime',name:'Lifetime Digital Twin',terms:/retir|pension|mortgage|property|salary|household|financial independence/i,why:'Project household cash flows, pension balances, mortgage repayment and funding gaps.'},
  {key:'feetax',name:'Fee & Tax Optimizer',terms:/tax|isa|fee|cost/i,why:'Explore illustrative fee and tax drag; verify current tax rules separately.'},
  {key:'calculator',name:'Investment Calculator',terms:/compound|saving|contribut|growth|interest/i,why:'Explore deterministic compound growth under a fixed return assumption.'}];
- return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVESTIQ / RESEARCH GUIDE</div><h1>Find the right analytical tool.</h1><p>Rule-based research navigation. No language model, external API or personalised recommendations.</p></div><div className="panel"><form onSubmit={e=>{e.preventDefault();A(topics.filter(t=>t.terms.test(question)));}}><label>What would you like to investigate?<textarea value={question} onChange={e=>{Q(e.target.value);A(null);}} style={{display:'block',width:'100%',minHeight:90,padding:12,background:'var(--surface2)',color:'var(--text)'}}/></label><button className="research-primary" type="submit" disabled={!question.trim()}>Find research tools</button></form><div className="research-links">{['How much might I have at retirement?','How does correlation affect portfolio risk?','Compare trend strategies during a crash'].map(q=><button key={q} onClick={()=>{Q(q);A(topics.filter(t=>t.terms.test(q)));}}>{q}</button>)}</div>{answer&&<div aria-live="polite">{answer.length===0?<p>No matching rule. Try a topic such as fees, retirement, allocation or historical returns.</p>:answer.map(t=><div key={t.key} style={{padding:'16px 0',borderTop:'1px solid var(--border2)'}}><h3>{t.name}</h3><p>{t.why}</p><button className="research-primary" onClick={()=>navigate(t.key)}>Open tool</button></div>)}</div>}<button className="research-primary" onClick={()=>navigate('methodology')}>Explore methodology</button></div></div>;
+ return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVEST IQ / RESEARCH GUIDE</div><h1>Find a tool</h1></div><div className="panel"><form onSubmit={e=>{e.preventDefault();A(topics.filter(t=>t.terms.test(question)));}}><label>What would you like to investigate?<textarea value={question} onChange={e=>{Q(e.target.value);A(null);}} style={{display:'block',width:'100%',minHeight:90,padding:12,background:'var(--surface2)',color:'var(--text)'}}/></label><button className="research-primary" type="submit" disabled={!question.trim()}>Find research tools</button></form><div className="research-links">{['How much might I have at retirement?','How does correlation affect portfolio risk?','Compare trend strategies during a crash'].map(q=><button key={q} onClick={()=>{Q(q);A(topics.filter(t=>t.terms.test(q)));}}>{q}</button>)}</div>{answer&&<div aria-live="polite">{answer.length===0?<p>No matching rule. Try a topic such as fees, retirement, allocation or historical returns.</p>:answer.map(t=><div key={t.key} style={{padding:'16px 0',borderTop:'1px solid var(--border2)'}}><h3>{t.name}</h3><p>{t.why}</p><button className="research-primary" onClick={()=>navigate(t.key)}>Open tool</button></div>)}</div>}<button className="research-primary" onClick={()=>navigate('methodology')}>Explore methodology</button></div></div>;
 }
 function MethodologyPage(){
  const entries=[
@@ -2644,7 +2652,7 @@ function MethodologyPage(){
  ['Historical replay','Wealth compounds by (1 + monthly return) and the monthly fee factor. Drawdown = wealth / running peak − 1.','User-supplied data; no independent verification, intramonth losses or tax model.'],
  ['Strategy Lab','Trend exposure is determined by compounded returns over preceding months only. Both strategies start after the same warm-up.','Monthly execution assumptions, simplified trading costs, no out-of-sample validation.'],
  ['Lifetime Digital Twin','Fixed-rate mortgage amortisation, annual cash flows and asset growth, with nominal balances deflated to present purchasing power.','Deterministic assumptions; simplified pension access, no withdrawal tax or property liquidation.']];
- return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVESTIQ / METHODOLOGY</div><h1>Understand the model behind the result.</h1><p>Assumptions, equations and limitations for the research workspace.</p></div>{entries.map(([name,model,limits])=><section className="panel" key={name} style={{marginBottom:14}}><h2>{name}</h2><p>{model}</p><h3 style={{marginTop:12}}>Limitations</h3><p>{limits}</p></section>)}<section className="panel"><h2>Reproducibility and data provenance</h2><p>Research engine and regression tests are available in the public repository. Historical returns are imported by users; no live feed is supplied. Tax tools are illustrative and may contain outdated rules.</p><a href="https://github.com/PabloMartinezPancorbo/investment-tooling" style={{color:'var(--blue)'}}>Source code and tests</a><p>Educational use only. No personalised financial advice.</p></section></div>;
+ return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVEST IQ / METHODOLOGY</div><h1>How it works</h1></div>{entries.map(([name,model,limits])=><section className="panel" key={name} style={{marginBottom:14}}><h2>{name}</h2><p>{model}</p><h3 style={{marginTop:12}}>Limitations</h3><p>{limits}</p></section>)}<section className="panel"><h2>Reproducibility and data provenance</h2><p>Research engine and regression tests are available in the public repository. Historical returns are imported by users; no live feed is supplied. Tax tools are illustrative and may contain outdated rules.</p><a href="https://github.com/PabloMartinezPancorbo/investment-tooling" style={{color:'var(--blue)'}}>Source code and tests</a><p>Educational use only. No personalised financial advice.</p></section></div>;
 }
 
 function LifetimeLab(){
@@ -2653,21 +2661,21 @@ function LifetimeLab(){
  const fields=[['age','Current age'],['retire','Retirement age'],['end','Projection end age'],['liquid','Liquid investments (£)'],['pension','Pension balance (£)'],['home','Property value (£)'],['debt','Mortgage balance (£)'],['mortgageYears','Mortgage years remaining'],['mortgageRate','Mortgage interest (%)'],['income','Annual take-home pay after pension contributions (£)'],['spend','Annual spending excluding mortgage (£)'],['pensionAdd','Annual total pension contributions (£)'],['pensionIncome','Other annual net retirement income (£)'],['pensionAge','Other retirement income start age'],['returnRate','Annual net investment return (%)'],['homeRate','Annual property growth (%)'],['inflation','Inflation (%)'],['incomeGrowth','Annual nominal pay growth (%)']];
  const run=()=>{try{if(!Object.values(p).every(Number.isFinite)||p.age<18||p.end>120||p.retire<p.age||p.end<=p.retire||!['age','retire','end','mortgageYears','pensionAge'].every(k=>Number.isInteger(p[k]))||['liquid','pension','home','debt','income','spend','pensionAdd','pensionIncome','mortgageYears','mortgageRate'].some(k=>p[k]<0)||['returnRate','homeRate','inflation','incomeGrowth'].some(k=>p[k]<=-100)||p.debt>0&&p.mortgageYears<1)throw Error('Check ages, balances, rates and mortgage term');let l=p.liquid,pen=p.pension,h=p.home,d=p.debt,shortfall=0,first=null;const m=p.mortgageRate/1200,n=p.mortgageYears*12,payment=d===0?0:m===0?d/n:d*m/(-Math.expm1(-n*Math.log1p(m)));const points=[{age:p.age,liquid:l,pension:pen,equity:h-d,net:l+pen+h-d,shortfall:0}];for(let t=1;t<=p.end-p.age;t++){const age=p.age+t-1,working=age<p.retire,inf=(1+p.inflation/100)**(t-1);let mortgage=0;for(let j=0;j<12&&d>0;j++){const due=d*(1+m),pay=Math.min(due,payment);d=Math.max(0,due-pay);mortgage+=pay;}l*=1+p.returnRate/100;pen*=1+p.returnRate/100;h*=1+p.homeRate/100;pen+=working?p.pensionAdd*inf:0;const income=working?p.income*(1+p.incomeGrowth/100)**(t-1):0;const other=age>=p.pensionAge?p.pensionIncome*inf:0;let flow=income+other-p.spend*inf-mortgage;l+=flow;if(l<0&&age>=Math.max(p.retire,57)){const draw=Math.min(pen,-l);pen-=draw;l+=draw;}if(l<0){shortfall+=-l/((1+p.inflation/100)**t);if(first===null)first=age;l=0;}const def=(1+p.inflation/100)**t;if(![l,pen,h,d,shortfall,def].every(Number.isFinite)||def<=0)throw Error('Projection overflow');points.push({age:age+1,liquid:l/def,pension:pen/def,equity:(h-d)/def,net:(l+pen+h-d)/def,shortfall});}O({points,first,shortfall,payment});E('');}catch(e){O(null);E(e.message);}};
  const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n);
- return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVESTIQ / LIFETIME DIGITAL TWIN</div><h1>Model your financial future.</h1><p>Explore household cash flow, retirement funding and property equity in today's purchasing power.</p></div><div className="panel"><div className="research-fields">{fields.map(([k,l])=><label key={k}>{l}<input type="number" step="any" value={p[k]} onChange={e=>{P({...p,[k]:Number(e.target.value)});O(null);}}/></label>)}</div><button className="research-primary" onClick={run}>Project lifetime finances</button>{error&&<p role="alert">{error}</p>}{out&&<><div className="research-kpis">{[['Final net wealth',money(out.points.at(-1).net)],['Final liquid wealth',money(out.points.at(-1).liquid)],['First unfunded year',out.first===null?'None':out.first],['Cumulative real shortfall',money(out.shortfall)],['Initial monthly mortgage',money(out.payment)]].map(([l,v])=><div key={l}><small>{l}</small><strong>{v}</strong></div>)}</div><svg viewBox="0 0 680 260" role="img" aria-label="Real lifetime wealth by asset type" style={{width:'100%'}}>{(()=>{const keys=['net','liquid','pension','equity'],colors=['#4388e8','#16c784','#8b5cf6','#f59e0b'],max=Math.max(1,...out.points.flatMap(q=>keys.map(k=>q[k]))),min=Math.min(0,...out.points.flatMap(q=>keys.map(k=>q[k])));return <>{[0,1,2,3,4].map(i=><g key={i}><line x1="85" x2="650" y1={20+i*50} y2={20+i*50} stroke="currentColor" opacity=".12"/><text x="80" y={24+i*50} textAnchor="end" fill="currentColor" fontSize="10">{money(max-i*(max-min)/4)}</text></g>)}{keys.map((k,i)=><polyline key={k} points={out.points.map((q,j)=>(85+565*j/(out.points.length-1))+','+(20+200*(max-q[k])/(max-min))).join(' ')} fill="none" stroke={colors[i]} strokeWidth="2.5"/>)}<text x="85" y="245" fill="currentColor" fontSize="11">Age {p.age}</text><text x="650" y="245" textAnchor="end" fill="currentColor" fontSize="11">Age {p.end}</text></>})()}</svg><p>Blue: net wealth · green: liquid · purple: pension · amber: property equity.</p></>}<p>Illustrative deterministic model. Fixed-rate repayment mortgage; annual investment growth before year-end cash flows. Pension contributions and spending rise with inflation. Pension withdrawals are assumed available from the later of retirement and age 57, with no withdrawal tax model. Other retirement income is user-defined, not a state pension entitlement estimate. No property sale, tax calculation, rental income, or market uncertainty. Unfunded spending is tracked rather than financed with new debt.</p></div></div>;
+ return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVEST IQ / LIFETIME DIGITAL TWIN</div><h1>Life and retirement</h1><p>In today’s money.</p></div><div className="panel"><div className="research-fields">{fields.map(([k,l])=><label key={k}>{l}<input type="number" step="any" value={p[k]} onChange={e=>{P({...p,[k]:Number(e.target.value)});O(null);}}/></label>)}</div><button className="research-primary" onClick={run}>Project lifetime finances</button>{error&&<p role="alert">{error}</p>}{out&&<><div className="research-kpis">{[['Final net wealth',money(out.points.at(-1).net)],['Final liquid wealth',money(out.points.at(-1).liquid)],['First unfunded year',out.first===null?'None':out.first],['Cumulative real shortfall',money(out.shortfall)],['Initial monthly mortgage',money(out.payment)]].map(([l,v])=><div key={l}><small>{l}</small><strong>{v}</strong></div>)}</div><svg viewBox="0 0 680 260" role="img" aria-label="Real lifetime wealth by asset type" style={{width:'100%'}}>{(()=>{const keys=['net','liquid','pension','equity'],colors=['#4388e8','#16c784','#8b5cf6','#f59e0b'],max=Math.max(1,...out.points.flatMap(q=>keys.map(k=>q[k]))),min=Math.min(0,...out.points.flatMap(q=>keys.map(k=>q[k])));return <>{[0,1,2,3,4].map(i=><g key={i}><line x1="85" x2="650" y1={20+i*50} y2={20+i*50} stroke="currentColor" opacity=".12"/><text x="80" y={24+i*50} textAnchor="end" fill="currentColor" fontSize="10">{money(max-i*(max-min)/4)}</text></g>)}{keys.map((k,i)=><polyline key={k} points={out.points.map((q,j)=>(85+565*j/(out.points.length-1))+','+(20+200*(max-q[k])/(max-min))).join(' ')} fill="none" stroke={colors[i]} strokeWidth="2.5"/>)}<text x="85" y="245" fill="currentColor" fontSize="11">Age {p.age}</text><text x="650" y="245" textAnchor="end" fill="currentColor" fontSize="11">Age {p.end}</text></>})()}</svg><p>Blue: net wealth · green: liquid · purple: pension · amber: property equity.</p></>}<p>Illustrative deterministic model. Fixed-rate repayment mortgage; annual investment growth before year-end cash flows. Pension contributions and spending rise with inflation. Pension withdrawals are assumed available from the later of retirement and age 57, with no withdrawal tax model. Other retirement income is user-defined, not a state pension entitlement estimate. No property sale, tax calculation, rental income, or market uncertainty. Unfunded spending is tracked rather than financed with new debt.</p></div></div>;
 }
 
 function StrategyLab(){
  const [raw,U]=useState(''),[initial,I]=useState(10000),[look,L]=useState(6),[cost,C]=useState(.1),[cash,H]=useState(0),[out,O]=useState(null),[err,E]=useState('');
  const run=()=>{try{if(!Number.isFinite(initial)||initial<=0||!Number.isInteger(look)||look<1||look>60||!Number.isFinite(cost)||cost<0||cost>=100||!Number.isFinite(cash)||cash<=-100)throw Error('Invalid assumptions');const rows=raw.trim().split(/\r?\n/);if(rows.shift()?.trim().toLowerCase()!=='date,return')throw Error('Expected date,return header');if(rows.length<=look||rows.length>10000)throw Error('Need more observations than lookback, maximum 10,000');let prev=null;const data=rows.map(row=>{const [d,s,...rest]=row.split(',').map(x=>x.trim());const v=Number(s);if(rest.length||!/^\d{4}-(0[1-9]|1[0-2])$/.test(d)||!s||!Number.isFinite(v)||v< -1)throw Error('Invalid row: '+row);const [y,m]=d.split('-').map(Number),t=y*12+m;if(prev!==null&&t!==prev+1)throw Error('Months must be consecutive');prev=t;return {d,v};});let buy=initial,trend=initial,pos=0,trades=0;const points=[{d:'Start',buy,trend}],monthlyCash=Math.pow(1+cash/100,1/12)-1;for(let i=look;i<data.length;i++){const signal=data.slice(i-look,i).reduce((p,r)=>p*(1+r.v),1)>1?1:0;if(signal!==pos){trend*=1-cost/100;trades++;pos=signal;}buy*=1+data[i].v;if(i===look)buy*=1-cost/100;trend*=1+(pos?data[i].v:monthlyCash);if(!Number.isFinite(buy)||!Number.isFinite(trend))throw Error('Value overflow');points.push({d:data[i].d,buy,trend});}const metrics=k=>{let peak=initial,dd=0;for(const p of points){peak=Math.max(peak,p[k]);dd=Math.min(dd,p[k]/peak-1);}return {final:points.at(-1)[k],cagr:Math.pow(points.at(-1)[k]/initial,12/(points.length-1))-1,dd};};O({points,buy:metrics('buy'),trend:metrics('trend'),trades});E('');}catch(e){O(null);E(e.message);}};
  const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n),pct=n=>(n*100).toFixed(2)+'%';
- return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVESTIQ / STRATEGY LAB</div><h1>Compare investment strategies.</h1><p>Buy and hold versus trailing-return trend following, on the same monthly return series.</p></div><div className="panel"><p>Import consecutive monthly total returns in decimal format: date,return (YYYY-MM).</p><input type="file" accept=".csv,text/csv" onChange={async e=>{const f=e.target.files[0];if(f&&f.size<=2000000){U(await f.text());O(null);}else if(f)E('File exceeds 2 MB');}}/><textarea aria-label="Monthly returns CSV" value={raw} onChange={e=>{U(e.target.value);O(null);}} style={{width:'100%',minHeight:130,background:'var(--surface2)',color:'var(--text)',padding:12}}/><div className="research-fields">{[['Starting capital (£)',initial,I],['Lookback months',look,L],['One-way trading cost (%)',cost,C],['Annual cash return (%)',cash,H]].map(([l,v,s])=><label key={l}>{l}<input type="number" step="any" value={v} onChange={e=>{s(Number(e.target.value));O(null);}}/></label>)}</div><button className="research-primary" onClick={run}>Compare strategies</button>{err&&<p role="alert">{err}</p>}{out&&<><table style={{width:'100%',textAlign:'right',margin:'20px 0'}}><thead><tr><th>Metric</th><th>Buy & hold</th><th>Trend</th></tr></thead><tbody>{[['Final value','final',money],['CAGR','cagr',pct],['Maximum drawdown','dd',pct]].map(([l,k,f])=><tr key={k}><th>{l}</th><td>{f(out.buy[k])}</td><td>{f(out.trend[k])}</td></tr>)}</tbody></table><svg viewBox="0 0 680 240" role="img" aria-label="Comparative portfolio growth" style={{width:'100%'}}>{(()=>{const max=Math.max(1,...out.points.map(p=>Math.max(p.buy,p.trend)));return <>{[0,1,2,3,4].map(i=><g key={i}><line x1="75" x2="650" y1={20+i*45} y2={20+i*45} stroke="currentColor" opacity=".12"/><text x="70" y={24+i*45} textAnchor="end" fill="currentColor" fontSize="10">{money(max*(1-i/4))}</text></g>)}{['buy','trend'].map((k,i)=><polyline key={k} fill="none" stroke={i?'#16c784':'#4388e8'} strokeWidth="2.5" points={out.points.map((p,j)=>(75+575*j/(out.points.length-1))+','+(200-180*p[k]/max)).join(' ')}/>)}<text x="75" y="225" fill="currentColor" fontSize="10">{out.points[1].d}</text><text x="650" y="225" textAnchor="end" fill="currentColor" fontSize="10">{out.points.at(-1).d}</text></>})()}</svg><p>Blue: buy and hold · green: trend · trend position changes: {out.trades}.</p></>}<p>Both strategies start after the same warm-up period. Trend holds the asset only when compounded returns over the preceding lookback are positive; otherwise it holds cash. Trading costs apply on entry and position changes, no forced liquidation. No taxes or fund fees. Monthly data cannot capture intramonth drawdowns. Imported data is not verified; results are not forecasts.</p></div></div>;
+ return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVEST IQ / STRATEGY LAB</div><h1>Strategies</h1><p>Buy and hold against trend following.</p></div><div className="panel"><p>Import consecutive monthly total returns in decimal format: date,return (YYYY-MM).</p><input type="file" accept=".csv,text/csv" onChange={async e=>{const f=e.target.files[0];if(f&&f.size<=2000000){U(await f.text());O(null);}else if(f)E('File exceeds 2 MB');}}/><textarea aria-label="Monthly returns CSV" value={raw} onChange={e=>{U(e.target.value);O(null);}} style={{width:'100%',minHeight:130,background:'var(--surface2)',color:'var(--text)',padding:12}}/><div className="research-fields">{[['Starting capital (£)',initial,I],['Lookback months',look,L],['One-way trading cost (%)',cost,C],['Annual cash return (%)',cash,H]].map(([l,v,s])=><label key={l}>{l}<input type="number" step="any" value={v} onChange={e=>{s(Number(e.target.value));O(null);}}/></label>)}</div><button className="research-primary" onClick={run}>Compare strategies</button>{err&&<p role="alert">{err}</p>}{out&&<><table style={{width:'100%',textAlign:'right',margin:'20px 0'}}><thead><tr><th>Metric</th><th>Buy & hold</th><th>Trend</th></tr></thead><tbody>{[['Final value','final',money],['CAGR','cagr',pct],['Maximum drawdown','dd',pct]].map(([l,k,f])=><tr key={k}><th>{l}</th><td>{f(out.buy[k])}</td><td>{f(out.trend[k])}</td></tr>)}</tbody></table><svg viewBox="0 0 680 240" role="img" aria-label="Comparative portfolio growth" style={{width:'100%'}}>{(()=>{const max=Math.max(1,...out.points.map(p=>Math.max(p.buy,p.trend)));return <>{[0,1,2,3,4].map(i=><g key={i}><line x1="75" x2="650" y1={20+i*45} y2={20+i*45} stroke="currentColor" opacity=".12"/><text x="70" y={24+i*45} textAnchor="end" fill="currentColor" fontSize="10">{money(max*(1-i/4))}</text></g>)}{['buy','trend'].map((k,i)=><polyline key={k} fill="none" stroke={i?'#16c784':'#4388e8'} strokeWidth="2.5" points={out.points.map((p,j)=>(75+575*j/(out.points.length-1))+','+(200-180*p[k]/max)).join(' ')}/>)}<text x="75" y="225" fill="currentColor" fontSize="10">{out.points[1].d}</text><text x="650" y="225" textAnchor="end" fill="currentColor" fontSize="10">{out.points.at(-1).d}</text></>})()}</svg><p>Blue: buy and hold · green: trend · trend position changes: {out.trades}.</p></>}<p>Both strategies start after the same warm-up period. Trend holds the asset only when compounded returns over the preceding lookback are positive; otherwise it holds cash. Trading costs apply on entry and position changes, no forced liquidation. No taxes or fund fees. Monthly data cannot capture intramonth drawdowns. Imported data is not verified; results are not forecasts.</p></div></div>;
 }
 
 function MarketReplay(){
  const [raw,U]=useState(''),[capital,C]=useState(10000),[fee,F]=useState(.1),[result,S]=useState(null),[error,E]=useState('');
  const run=()=>{try{if(!Number.isFinite(capital)||capital<=0||!Number.isFinite(fee)||fee<0||fee>=100)throw Error('Invalid capital or fee');const rows=raw.trim().split(/\r?\n/);if(rows.shift()?.trim().toLowerCase()!=='date,return')throw Error('Expected header: date,return');if(rows.length<2||rows.length>10000)throw Error('Provide 2–10,000 monthly observations');let prev='',v=capital,peak=capital,dd=0;const points=[{date:'Start',v,dd:0}];for(const row of rows){const [date,s,...extra]=row.split(',').map(x=>x.trim());const ret=Number(s);if(extra.length||!/^\d{4}-(0[1-9]|1[0-2])$/.test(date)||date<=prev||!s||!Number.isFinite(ret)||ret< -1)throw Error('Invalid or unordered monthly observation: '+row);if(prev){const [y,m]=date.split('-').map(Number),[py,pm]=prev.split('-').map(Number);if(y*12+m-py*12-pm!==1)throw Error('Missing monthly observation before '+date);}prev=date;v*= (1+ret)*Math.pow(1-fee/100,1/12);if(!Number.isFinite(v))throw Error('Value overflow');peak=Math.max(peak,v);dd=Math.min(dd,v/peak-1);points.push({date,v,dd:v/peak-1});}S({points,dd,cagr:Math.pow(v/capital,12/rows.length)-1,total:v/capital-1});E('');}catch(e){S(null);E(e.message);}};
  const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n),pct=n=>(100*n).toFixed(2)+'%';
- return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVESTIQ / MARKET TIME MACHINE</div><h1>Replay market history.</h1><p>Import consecutive monthly total returns from your own verified source. Compare portfolio growth and drawdown without look-ahead assumptions.</p></div><div className="panel"><h2>Historical buy-and-hold replay</h2><p>CSV format: date,return. Dates YYYY-MM; returns as decimals (0.02 means 2%). Use one currency and consistent dividend treatment.</p><input type="file" accept=".csv,text/csv" onChange={async e=>{const file=e.target.files[0];if(file){if(file.size>2000000){E('File exceeds 2 MB');return;}U(await file.text());S(null);E('');}}}/><textarea aria-label="Monthly returns CSV" value={raw} onChange={e=>{U(e.target.value);S(null);}} placeholder={'date,return\n2020-01,-0.01\n2020-02,-0.08'} style={{display:'block',width:'100%',minHeight:140,marginTop:12,padding:12,background:'var(--surface2)',color:'var(--text)',border:'1px solid var(--border2)'}}/><div className="research-fields"><label>Starting capital (£)<input type="number" value={capital} onChange={e=>{C(Number(e.target.value));S(null);}}/></label><label>Annual fee (%)<input type="number" step=".01" value={fee} onChange={e=>{F(Number(e.target.value));S(null);}}/></label></div><button className="research-primary" onClick={run}>Replay returns</button>{error&&<p role="alert">{error}</p>}{result&&<><div className="research-kpis">{[['Final value',money(result.points.at(-1).v)],['Total return',pct(result.total)],['Annualised return',pct(result.cagr)],['Maximum drawdown',pct(result.dd)]].map(([l,v])=><div key={l}><small>{l}</small><strong>{v}</strong></div>)}</div>{['v','dd'].map(k=>{const max=k==='v'?Math.max(1,...result.points.map(p=>p.v)):1,min=k==='v'?0:Math.min(-.01,result.dd);return <div key={k}><h3>{k==='v'?'Portfolio value':'Drawdown'}</h3><svg viewBox="0 0 680 240" role="img" aria-label={k==='v'?'Portfolio value over time':'Drawdown over time'} style={{width:'100%'}}>{[0,1,2,3,4].map(i=>{const top=k==='v'?max:0;return <g key={i}><line x1="75" x2="650" y1={20+i*45} y2={20+i*45} stroke="currentColor" opacity=".12"/><text x="70" y={24+i*45} textAnchor="end" fontSize="10" fill="currentColor">{k==='v'?money(top-i*(top-min)/4):pct(top-i*(top-min)/4)}</text></g>})}<polyline fill="none" stroke={k==='v'?'#4388e8':'#e5392b'} strokeWidth="2.5" points={result.points.map((p,i)=>(75+575*i/(result.points.length-1))+','+(k==='v'?200-180*p.v/max:20+180*p.dd/min)).join(' ')}/><text x="75" y="225" fontSize="10" fill="currentColor">{result.points[1].date}</text><text x="650" y="225" textAnchor="end" fontSize="10" fill="currentColor">{result.points.at(-1).date}</text></svg></div>})}<p>Monthly observations only; intramonth losses are not captured. No taxes, contributions or trading costs beyond the specified annual fee. Imported data is not independently verified.</p></>}</div></div>;
+ return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVEST IQ / MARKET TIME MACHINE</div><h1>Market replay</h1><p>Use your own monthly returns.</p></div><div className="panel"><h2>Historical buy-and-hold replay</h2><p>CSV format: date,return. Dates YYYY-MM; returns as decimals (0.02 means 2%). Use one currency and consistent dividend treatment.</p><input type="file" accept=".csv,text/csv" onChange={async e=>{const file=e.target.files[0];if(file){if(file.size>2000000){E('File exceeds 2 MB');return;}U(await file.text());S(null);E('');}}}/><textarea aria-label="Monthly returns CSV" value={raw} onChange={e=>{U(e.target.value);S(null);}} placeholder={'date,return\n2020-01,-0.01\n2020-02,-0.08'} style={{display:'block',width:'100%',minHeight:140,marginTop:12,padding:12,background:'var(--surface2)',color:'var(--text)',border:'1px solid var(--border2)'}}/><div className="research-fields"><label>Starting capital (£)<input type="number" value={capital} onChange={e=>{C(Number(e.target.value));S(null);}}/></label><label>Annual fee (%)<input type="number" step=".01" value={fee} onChange={e=>{F(Number(e.target.value));S(null);}}/></label></div><button className="research-primary" onClick={run}>Replay returns</button>{error&&<p role="alert">{error}</p>}{result&&<><div className="research-kpis">{[['Final value',money(result.points.at(-1).v)],['Total return',pct(result.total)],['Annualised return',pct(result.cagr)],['Maximum drawdown',pct(result.dd)]].map(([l,v])=><div key={l}><small>{l}</small><strong>{v}</strong></div>)}</div>{['v','dd'].map(k=>{const max=k==='v'?Math.max(1,...result.points.map(p=>p.v)):1,min=k==='v'?0:Math.min(-.01,result.dd);return <div key={k}><h3>{k==='v'?'Portfolio value':'Drawdown'}</h3><svg viewBox="0 0 680 240" role="img" aria-label={k==='v'?'Portfolio value over time':'Drawdown over time'} style={{width:'100%'}}>{[0,1,2,3,4].map(i=>{const top=k==='v'?max:0;return <g key={i}><line x1="75" x2="650" y1={20+i*45} y2={20+i*45} stroke="currentColor" opacity=".12"/><text x="70" y={24+i*45} textAnchor="end" fontSize="10" fill="currentColor">{k==='v'?money(top-i*(top-min)/4):pct(top-i*(top-min)/4)}</text></g>})}<polyline fill="none" stroke={k==='v'?'#4388e8':'#e5392b'} strokeWidth="2.5" points={result.points.map((p,i)=>(75+575*i/(result.points.length-1))+','+(k==='v'?200-180*p.v/max:20+180*p.dd/min)).join(' ')}/><text x="75" y="225" fontSize="10" fill="currentColor">{result.points[1].date}</text><text x="650" y="225" textAnchor="end" fontSize="10" fill="currentColor">{result.points.at(-1).date}</text></svg></div>})}<p>Monthly observations only; intramonth losses are not captured. No taxes, contributions or trading costs beyond the specified annual fee. Imported data is not independently verified.</p></>}</div></div>;
 }
 
 function AllocationLab(){
@@ -2677,8 +2685,14 @@ function AllocationLab(){
  const f=valid?window.InvestIQResearch.frontier(means,cov):[], selected=valid?window.InvestIQResearch.portfolio([weight/100,1-weight/100],means,cov):null;
  const min=f.reduce((x,y)=>!x||y.vol<x.vol?y:x,null),score=p=>p.vol>1e-10?(p.mean-rf/100)/p.vol:-Infinity,best=f.filter(p=>p.vol>1e-10).reduce((x,y)=>!x||score(y)>score(x)?y:x,null);
  const pct=x=>(x*100).toFixed(2)+'%', xmax=Math.max(.01,...f.map(p=>p.vol))*1.1,ymin=Math.min(0,...means),ymax=Math.max(.01,...means),X=p=>65+570*p.vol/xmax,Y=p=>220-190*(p.mean-ymin)/(ymax-ymin);
- return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVESTIQ / PORTFOLIO LAB</div><h1>Explore the risk–return trade-off.</h1><p>Two-asset, long-only allocation sweep using hypothetical annual return and covariance assumptions.</p></div><div className="panel"><div className="research-fields">{[['Asset A return (%)',a,A],['Asset B return (%)',b,B],['Asset A volatility (%)',va,VA],['Asset B volatility (%)',vb,VB],['Correlation (-1 to 1)',rho,R],['Risk-free rate (%)',rf,RF]].map(([l,v,s])=><label key={l}>{l}<input type="number" step="any" value={v} onChange={e=>s(Number(e.target.value))}/></label>)}</div>{!valid?<p role="alert">Enter non-negative volatility and correlation between -1 and 1.</p>:<><label>Asset A weight: {weight}% · Asset B: {100-weight}%<input style={{width:'100%'}} type="range" min="0" max="100" value={weight} onChange={e=>W(Number(e.target.value))}/></label><div className="research-kpis">{[['Expected return',pct(selected.mean)],['Volatility',pct(selected.vol)],['Sharpe ratio',Number.isFinite(score(selected))?score(selected).toFixed(2):'Undefined'],['Minimum volatility',pct(min.vol)]].map(([l,v])=><div key={l}><small>{l}</small><strong>{v}</strong></div>)}</div><svg viewBox="0 0 680 260" role="img" aria-label="Portfolio allocation risk return curve" style={{width:'100%'}}>{[0,1,2,3,4].map(i=><g key={i}><line x1="65" x2="635" y1={30+i*47.5} y2={30+i*47.5} stroke="currentColor" opacity=".12"/><text x="60" y={34+i*47.5} textAnchor="end" fill="currentColor" fontSize="10">{pct(ymax-i*(ymax-ymin)/4)}</text><text x={65+i*142.5} y="238" textAnchor="middle" fill="currentColor" fontSize="10">{pct(xmax*i/4)}</text></g>)}<polyline points={f.map(p=>X(p)+','+Y(p)).join(' ')} fill="none" stroke="#4388e8" strokeWidth="3"/><circle cx={X(selected)} cy={Y(selected)} r="7" fill="#4388e8"/><circle cx={X(min)} cy={Y(min)} r="5" fill="#16c784"/>{best&&<circle cx={X(best)} cy={Y(best)} r="5" fill="#f59e0b"/>}<text x="350" y="255" textAnchor="middle" fill="currentColor" fontSize="11">Annual volatility</text></svg><p>Blue: selected · green: minimum volatility · amber: highest sampled Sharpe ratio.</p><div className="research-links"><button onClick={()=>W(Math.round(min.weights[0]*100))}>Inspect minimum volatility</button>{best&&<button onClick={()=>W(Math.round(best.weights[0]*100))}>Inspect maximum Sharpe</button>}</div><h3>Correlation matrix</h3><table style={{width:'100%',textAlign:'center'}}><thead><tr><th></th><th>Asset A</th><th>Asset B</th></tr></thead><tbody><tr><th>Asset A</th><td>1.00</td><td>{rho.toFixed(2)}</td></tr><tr><th>Asset B</th><td>{rho.toFixed(2)}</td><td>1.00</td></tr></tbody></table><p>101 allocations at 1% intervals. The curve includes inefficient portfolios. No live market data or investment recommendation.</p></>}</div></div>;
+ return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVEST IQ / PORTFOLIO LAB</div><h1>Risk and return</h1><p>Mix two assets.</p></div><div className="panel"><div className="research-fields">{[['Asset A return (%)',a,A],['Asset B return (%)',b,B],['Asset A volatility (%)',va,VA],['Asset B volatility (%)',vb,VB],['Correlation (-1 to 1)',rho,R],['Risk-free rate (%)',rf,RF]].map(([l,v,s])=><label key={l}>{l}<input type="number" step="any" value={v} onChange={e=>s(Number(e.target.value))}/></label>)}</div>{!valid?<p role="alert">Enter non-negative volatility and correlation between -1 and 1.</p>:<><label>Asset A weight: {weight}% · Asset B: {100-weight}%<input style={{width:'100%'}} type="range" min="0" max="100" value={weight} onChange={e=>W(Number(e.target.value))}/></label><div className="research-kpis">{[['Expected return',pct(selected.mean)],['Volatility',pct(selected.vol)],['Sharpe ratio',Number.isFinite(score(selected))?score(selected).toFixed(2):'Undefined'],['Minimum volatility',pct(min.vol)]].map(([l,v])=><div key={l}><small>{l}</small><strong>{v}</strong></div>)}</div><svg viewBox="0 0 680 260" role="img" aria-label="Portfolio allocation risk return curve" style={{width:'100%'}}>{[0,1,2,3,4].map(i=><g key={i}><line x1="65" x2="635" y1={30+i*47.5} y2={30+i*47.5} stroke="currentColor" opacity=".12"/><text x="60" y={34+i*47.5} textAnchor="end" fill="currentColor" fontSize="10">{pct(ymax-i*(ymax-ymin)/4)}</text><text x={65+i*142.5} y="238" textAnchor="middle" fill="currentColor" fontSize="10">{pct(xmax*i/4)}</text></g>)}<polyline points={f.map(p=>X(p)+','+Y(p)).join(' ')} fill="none" stroke="#4388e8" strokeWidth="3"/><circle cx={X(selected)} cy={Y(selected)} r="7" fill="#4388e8"/><circle cx={X(min)} cy={Y(min)} r="5" fill="#16c784"/>{best&&<circle cx={X(best)} cy={Y(best)} r="5" fill="#f59e0b"/>}<text x="350" y="255" textAnchor="middle" fill="currentColor" fontSize="11">Annual volatility</text></svg><p>Blue: selected · green: minimum volatility · amber: highest sampled Sharpe ratio.</p><div className="research-links"><button onClick={()=>W(Math.round(min.weights[0]*100))}>Inspect minimum volatility</button>{best&&<button onClick={()=>W(Math.round(best.weights[0]*100))}>Inspect maximum Sharpe</button>}</div><h3>Correlation matrix</h3><table style={{width:'100%',textAlign:'center'}}><thead><tr><th></th><th>Asset A</th><th>Asset B</th></tr></thead><tbody><tr><th>Asset A</th><td>1.00</td><td>{rho.toFixed(2)}</td></tr><tr><th>Asset B</th><td>{rho.toFixed(2)}</td><td>1.00</td></tr></tbody></table><p>101 allocations at 1% intervals. The curve includes inefficient portfolios. No live market data or investment recommendation.</p></>}</div></div>;
 }
+
+const HUB = [
+ ['Plan',[['calculator','Compound growth'],['lifetime','Life and retirement'],['feetax','Fees and tax'],['montecarlo','Monte Carlo']]],
+ ['Test',[['portfolio','My portfolio'],['allocation','Risk and return'],['strategy','Strategies'],['replay','Market replay']]],
+ ['Understand',[['education','Learn investing'],['markets','Markets'],['guide','Find a tool'],['methodology','How it works']]],
+];
 
 function ResearchPage({navigate}){
  const [initial,S]=useState(100000),[monthly,M]=useState(500),[years,Y]=useState(30),[mean,R]=useState(7),[vol,V]=useState(18),[inflation,I]=useState(2),[fee,F]=useState(.2),[target,T]=useState(500000),[seed,D]=useState(42),[result,Q]=useState(null),[error,E]=useState('');
@@ -2689,7 +2703,7 @@ function ResearchPage({navigate}){
  const points=k=>bands.map((b,i)=>[35+620*i/(bands.length-1),235-210*b[k]/max]);
  const line=k=>points(k).map(p=>p.join(',')).join(' ');
  const area=(a,b)=>[...points(a),...points(b).reverse()].map(p=>p.join(',')).join(' ');
- return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVESTIQ / RESEARCH WORKSPACE</div><h1>Invest with perspective.</h1><p>Explore long-term outcomes, uncertainty and portfolio trade-offs with transparent quantitative tools.</p></div><div className="research-links">{[['markets','Market dashboard'],['guide','Research Guide'],['methodology','Methodology'],['lifetime','Lifetime Digital Twin'],['strategy','Strategy Lab'],['replay','Market Time Machine'],['allocation','Portfolio Lab'],['calculator','Compound growth'],['portfolio','Portfolio analysis'],['feetax','Fees & tax'],['education','Knowledge centre']].map(([k,l])=><button key={k} onClick={()=>navigate(k)}>{l} →</button>)}</div><div className="panel"><h2>Monte Carlo Pro</h2><p>2,000 seeded paths · monthly lognormal returns · inflation-adjusted GBP · illustrative assumptions, not forecasts.</p><div className="research-fields">{fields.map(([l,v,s])=><label key={l}>{l}<input type="number" step="any" value={v} onChange={e=>{s(Number(e.target.value));Q(null);}}/></label>)}</div><button className="research-primary" onClick={run}>Run simulation</button>{error&&<p role="alert">{error}</p>}{result&&<><div className="research-kpis">{[['5th percentile',money(bands.at(-1)[0])],['Median',money(bands.at(-1)[2])],['95th percentile',money(bands.at(-1)[4])],['Target probability',(result.success*100).toFixed(1)+'%']].map(([l,v])=><div key={l}><small>{l}</small><strong>{v}</strong></div>)}</div><svg viewBox="0 0 680 265" role="img" aria-label="Real portfolio value percentile bands over time" style={{width:'100%',height:'auto'}}>{[0,1,2,3,4].map(i=><g key={i}><line x1="35" x2="655" y1={25+i*52.5} y2={25+i*52.5} stroke="currentColor" opacity=".12"/><text x="35" y={20+i*52.5} fill="currentColor" fontSize="10">{money(max*(1-i/4))}</text></g>)}<polygon points={area(0,4)} fill="#4388e8" opacity=".15"/><polygon points={area(1,3)} fill="#4388e8" opacity=".3"/><polyline points={line(2)} fill="none" stroke="#4388e8" strokeWidth="3"/><text x="35" y="255" fill="currentColor" fontSize="12">Year 0</text><text x="655" y="255" textAnchor="end" fill="currentColor" fontSize="12">Year {years}</text></svg><p>Outer band: P5–P95 · inner band: P25–P75 · line: median. Seed {result.seed}. Contributions are fixed nominal amounts.</p></>}</div></div>;
+ return <div className="page research-page"><div className="research-hero"><div className="research-kicker">INVEST IQ / RESEARCH WORKSPACE</div><h1>Calculators</h1></div><div className="hub">{HUB.map(([group,tools])=><div className="hub-group" key={group}><h2>{group}</h2>{tools.map(([k,name])=><button key={k} type="button" onClick={()=>navigate(k)}><strong>{name}</strong><i aria-hidden="true">→</i></button>)}</div>)}</div><details className="panel pro"><summary>Monte Carlo Pro</summary><p>2,000 paths, after inflation. Not a forecast.</p><div className="research-fields">{fields.map(([l,v,s])=><label key={l}>{l}<input type="number" step="any" value={v} onChange={e=>{s(Number(e.target.value));Q(null);}}/></label>)}</div><button className="research-primary" onClick={run}>Run simulation</button>{error&&<p role="alert">{error}</p>}{result&&<><div className="research-kpis">{[['5th percentile',money(bands.at(-1)[0])],['Median',money(bands.at(-1)[2])],['95th percentile',money(bands.at(-1)[4])],['Target probability',(result.success*100).toFixed(1)+'%']].map(([l,v])=><div key={l}><small>{l}</small><strong>{v}</strong></div>)}</div><svg viewBox="0 0 680 265" role="img" aria-label="Real portfolio value percentile bands over time" style={{width:'100%',height:'auto'}}>{[0,1,2,3,4].map(i=><g key={i}><line x1="35" x2="655" y1={25+i*52.5} y2={25+i*52.5} stroke="currentColor" opacity=".12"/><text x="35" y={20+i*52.5} fill="currentColor" fontSize="10">{money(max*(1-i/4))}</text></g>)}<polygon points={area(0,4)} fill="#4388e8" opacity=".15"/><polygon points={area(1,3)} fill="#4388e8" opacity=".3"/><polyline points={line(2)} fill="none" stroke="#4388e8" strokeWidth="3"/><text x="35" y="255" fill="currentColor" fontSize="12">Year 0</text><text x="655" y="255" textAnchor="end" fill="currentColor" fontSize="12">Year {years}</text></svg><p>Outer band: P5–P95 · inner band: P25–P75 · line: median. Seed {result.seed}. Contributions are fixed nominal amounts.</p></>}</details></div>;
 }
 
 const PAGES = [
@@ -2707,8 +2721,9 @@ const PAGES = [
 ];
 
 function App(){
-  const [page,  setPage]  = useState('research');
-  const [theme, setTheme] = useState('dark');
+  const fromHash = ()=>{const k=location.hash.slice(1);return PAGES.some(p=>p.items.some(i=>i.key===k))?k:'research';};
+  const [page,  setPage]  = useState(fromHash);
+  const [theme, setTheme] = useState('light');
   const [fun,   setFun]   = useState(false);
   const [open,  setOpen]  = useState(null);
 
@@ -2729,10 +2744,22 @@ function App(){
     refreshChartContrast();
   };
 
-  const navigate = key=>{
+  const show = key=>{
     setPage(key); setOpen(null);
     if(key!=='calculator'&&chartInst){chartInst.destroy();chartInst=null;}
+    window.scrollTo(0,0);
   };
+  const navigate = key=>{
+    // some embedded viewers refuse to change the address; the tool still opens
+    if(key!==fromHash()) try{history.pushState(null,'',key==='research'?location.pathname+location.search:'#'+key);}catch{}
+    show(key);
+  };
+
+  useEffect(()=>{
+    const back=()=>show(fromHash()), esc=e=>{if(e.key==='Escape')setOpen(null);};
+    window.addEventListener('popstate',back); document.addEventListener('keydown',esc);
+    return()=>{window.removeEventListener('popstate',back);document.removeEventListener('keydown',esc);};
+  },[]);
 
   useEffect(()=>{
     const h=()=>setOpen(null);
@@ -2745,13 +2772,12 @@ function App(){
       <FunFloaters fun={fun}/>
 
       {/* NAV */}
-      <a className="back-link" href="./">← Live your retirement through every market since 1871</a>
       <nav className="nav">
         <a className="nav-brand" href="#" onClick={e=>{e.preventDefault();navigate('research');}}>
           <div className="nav-icon">
             <svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 9-9v3.5l-9 9-4-4-5 5V17z"/></svg>
           </div>
-          <span className="nav-brand-name">{fun?'INVESTIQ.EXE':'InvestIQ'}</span>
+          <span className="nav-brand-name">{fun?'INVEST_IQ.EXE':'Invest IQ'}</span>
         </a>
 
         <div className="nav-menu" onClick={e=>e.stopPropagation()}>
@@ -2768,11 +2794,11 @@ function App(){
               </button>
               <div className={`dropdown${open===pg.key?' open':''}`}>
                 {pg.items.map(item=>(
-                  <div key={item.key} className={`dropdown-item${page===item.key?' active':''}`}
+                  <button type="button" key={item.key} className={`dropdown-item${page===item.key?' active':''}`}
                     onClick={()=>navigate(item.key)}>
                     <div className="di-icon" style={{background:item.bg,fontSize:15}}>{item.icon}</div>
                     <div><div className="di-label">{item.label}</div><div className="di-sub">{item.sub}</div></div>
-                  </div>
+                  </button>
                 ))}
               </div>
             </div>
@@ -2780,6 +2806,7 @@ function App(){
         </div>
 
         <div className="nav-right">
+          <a className="nav-plan" href="./">Your plan</a>
           {/* Theme toggle */}
           <button className="icon-btn" onClick={toggleTheme} title="Toggle theme" style={{display:fun?'none':'flex'}}>
             {theme==='dark'
@@ -2788,14 +2815,6 @@ function App(){
             }
           </button>
 
-          {/* Fun toggle */}
-          <button
-            className={`icon-btn fun-toggle-btn${fun?' fun-on':''}`}
-            onClick={toggleFun}
-            title={fun?'turn off chaotic energy':'activate CHAOS MODE 🤓'}
-          >
-            🤓
-          </button>
         </div>
       </nav>
 
@@ -2816,6 +2835,11 @@ function App(){
       {page==='montecarlo' && <MonteCarloPage fun={fun} theme={theme}/>}
       {page==='feetax'     && <FeeTaxPage fun={fun} theme={theme}/>}
       {page==='education'  && <EducationPage  fun={fun}/>}
+
+      <footer className="lab-foot">
+        <span>Invest IQ is for learning. It isn’t financial advice.</span>
+        <button type="button" onClick={toggleFun} aria-pressed={fun}>{fun?'Turn chaos mode off':'Chaos mode 🤓'}</button>
+      </footer>
     </>
   );
 }
