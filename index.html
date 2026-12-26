@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InvestIQ: see if your retirement plan holds up</title>
+<title>Invest IQ: see if your retirement plan holds up</title>
 <meta name="description" content="Test your retirement plan against every market since 1871. See which starting years run out of money, and what you could change.">
 <link rel="canonical" href="https://pablomartinezpancorbo.github.io/investment-tooling/">
 <meta property="og:title" content="See if your retirement plan holds up">
@@ -13,11 +13,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e6f1ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b2a33'/%3E%3Cpath d='M2 24 11 11l6 8 4-5 9 10z' fill='none' stroke='%23e6f1ef' stroke-width='2.5'/%3E%3C/svg%3E">
-<link rel="preload" as="font" type="font/woff2" href="fonts/bodoni-moda.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/inter-display.woff" crossorigin>
 <link rel="stylesheet" href="life.css">
 </head>
-<body>
-<header><b>InvestIQ</b><a href="lab.html">Open the Lab</a></header>
+<body class="at-ask">
+<header><b>Invest IQ</b><a href="lab.html">All tools</a></header>
 <main>
 <div class="story" id="story">
   <div class="stage" id="stage">
@@ -28,75 +28,80 @@
   <div class="scenes">
     <section class="ask" data-scene="ask">
       <div>
-        <h1>See if your retirement plan holds up</h1>
-        <p class="sub">InvestIQ tests your plan on 150 years of markets and answers three questions:</p>
-        <ol class="three"><li>Am I on track?</li><li>What would help me most?</li><li>What will I do when markets fall?</li></ol>
+        <nav class="tools" aria-label="Tools">
+          <span aria-current="page">Will it last?</span>
+          <a href="lab.html#calculator">Savings growth</a>
+          <a href="lab.html#feetax">Fees and tax</a>
+          <a href="lab.html">All tools →</a>
+        </nav>
+        <h1>Will your money last?</h1>
         <form id="form" novalidate>
-          <p class="say">I’m <label><span class="vh">Your age</span><input id="q-age" inputmode="numeric" autocomplete="off" size="2" maxlength="2"></label> with <label>£<input id="q-pot" inputmode="numeric" autocomplete="off" size="8" maxlength="9" aria-label="Pensions and ISAs, in pounds"></label> saved in pensions and ISAs.
-          <span class="working">I’ll stop work at <label><span class="vh">Age you’ll stop work</span><input id="q-retire" inputmode="numeric" autocomplete="off" size="2" maxlength="2"></label>, saving <label>£<span class="vh">Monthly saving until then, in pounds</span><input id="q-save" inputmode="numeric" autocomplete="off" size="5" maxlength="5"></label> a month until then.</span>
-          After that I’ll spend <label>£<span class="vh">Monthly spending in retirement, in pounds</span><input id="q-spend" inputmode="numeric" autocomplete="off" size="5" maxlength="6"></label> a month.</p>
-          <label class="tick"><input type="checkbox" id="q-stopped"> I’ve already stopped work</label>
-          <details class="guide"><summary>Not sure what you’ll spend?</summary><div>
+          <div class="fields">
+            <label>Your age<input id="q-age" inputmode="numeric" autocomplete="off" maxlength="2"></label>
+            <label>Saved so far, £<input id="q-pot" inputmode="numeric" autocomplete="off" maxlength="9"></label>
+            <div class="working"><label>Stop work at<input id="q-retire" inputmode="numeric" autocomplete="off" maxlength="2"></label>
+            <label>Save a month, £<input id="q-save" inputmode="numeric" autocomplete="off" maxlength="5"></label></div>
+            <label class="wide-field">Spend a month when retired, £<input id="q-spend" inputmode="numeric" autocomplete="off" maxlength="6"></label>
+          </div>
+          <label class="tick"><input type="checkbox" id="q-stopped"> Already retired</label>
+          <details class="guide"><summary>Help me pick spending</summary><div>
             <button type="button" data-spend="1160">Basic <b>£1,160</b></button><button type="button" data-spend="2725">Moderate <b>£2,725</b></button><button type="button" data-spend="3780">Comfortable <b>£3,780</b></button>
-            <small>A month, one person, no rent or mortgage. <a href="https://www.retirementlivingstandards.org.uk/">Retirement Living Standards</a>, 2026.</small>
+            <small>One person, no rent or mortgage. <a href="https://www.retirementlivingstandards.org.uk/">Source</a></small>
           </div></details>
           <p class="bad" id="bad" role="alert"></p>
           <button class="go" type="submit">Show my answer</button>
         </form>
-        <p class="note" id="note">These are example numbers. Use yours: they stay on this device.</p>
+        <p class="note" id="note">Example numbers. Yours stay on this device.</p>
       </div>
     </section>
     <section class="verdict" data-scene="verdict" id="verdict">
       <div>
-        <p class="step-n">1 of 3 · Am I on track?</p>
+        <p class="step-n">Am I on track?</p>
         <h2 id="v-head"></h2>
         <p id="v-text" class="big"></p>
-        <p class="legend"><span><i class="g"></i>Money lasted</span><span><i class="r"></i>Ran out</span><span><i class="o"></i>Not finished</span></p>
-        <p class="note">A test on American market history, not a promise.</p>
-        <details class="guide"><summary>Try any starting year</summary>
-          <label class="scrub"><span class="try">What if the future went like the years after…</span><canvas id="bars" aria-hidden="true"></canvas><input type="range" id="year" aria-label="Choose a starting year"><span id="scrubtext" aria-live="polite"></span></label>
+        <p class="legend"><span><i class="g"></i>Lasted</span><span><i class="r"></i>Ran out</span><span><i class="o"></i>Unfinished</span></p>
+        <p class="note">US market history. Not a promise.</p>
+        <details class="guide"><summary>Try any year</summary>
+          <label class="scrub"><span class="try">If the future repeats from…</span><canvas id="bars" aria-hidden="true"></canvas><input type="range" id="year" aria-label="Choose a starting year"><span id="scrubtext" aria-live="polite"></span></label>
           <button class="line" type="button" id="fly"></button>
         </details>
-        <button class="next" type="button" data-go="range">How much could I have? ↓</button>
+        <button class="next" type="button" data-go="range">How much? ↓</button>
       </div>
     </section>
     <section class="card" data-scene="range" id="range">
       <div>
-        <p class="step-n">1 of 3 · Am I on track?</p>
+        <p class="step-n" id="r-step"></p>
         <h2 id="r-head"></h2>
         <p id="r-text"></p>
         <dl class="bars" id="r-bars"></dl>
-        <p id="r-note" class="big"></p>
-        <p class="note">At today’s prices. This is what happened before, not a forecast, and the future can be better or worse.</p>
-        <button class="next" type="button" data-go="help">What would help me most? ↓</button>
+        <p class="note">Past results, not a forecast.</p>
+        <button class="next" type="button" data-go="help">What helps? ↓</button>
       </div>
     </section>
     <section class="card" data-scene="help" id="help">
       <div>
-        <p class="step-n">2 of 3 · What would help me most?</p>
+        <p class="step-n">What helps most?</p>
         <h2 id="h-head"></h2>
         <p id="h-text" class="big"></p>
         <p id="h-intro"></p>
         <ul class="helps" id="h-list"></ul>
-        <p class="note" id="h-note"></p>
-        <button class="next" type="button" data-go="levers">Try it myself ↓</button>
+        <button class="next" type="button" data-go="levers">Try it ↓</button>
       </div>
     </section>
     <section class="levers" data-scene="levers" id="levers">
       <div>
-        <p class="step-n">2 of 3 · What would help me most?</p>
-        <h2>Try it yourself</h2>
+        <h2>Try it</h2>
         <p class="score" aria-live="polite"><b id="l-n"></b> <span id="l-of"></span></p>
         <div id="rescue"></div>
         <div id="sliders"></div>
         <button class="line" type="button" id="undo" hidden>Back to my original plan</button>
-        <button class="next" type="button" data-go="flight">What if markets fall? ↓</button>
+        <button class="next" type="button" data-go="flight">Bad years ↓</button>
       </div>
     </section>
     <section class="flight" data-scene="flight" id="flight">
       <div>
-        <p class="step-n">3 of 3 · When markets fall</p>
-        <h2>What if bad times hit?</h2>
+        <p class="step-n">When markets fall</p>
+        <h2>Live a crash</h2>
         <div class="pick" id="pick" role="group" aria-label="Choose a starting year"></div>
         <button class="go" type="button" id="play">Play it</button>
         <div id="beats"></div>
@@ -105,12 +110,12 @@
     </section>
     <section class="card" data-scene="nerves" id="nerves">
       <div>
-        <p class="step-n">3 of 3 · When markets fall</p>
-        <h2>What if you sell when markets fall?</h2>
+        <p class="step-n">If you sell in a fall</p>
+        <h2 id="n-head"></h2>
         <p id="n-falls"></p>
         <div id="n-sold"></div>
-        <p class="note">This is American history. Some countries’ markets took far longer to recover, and past recoveries don’t promise the next one.</p>
-        <button class="next" type="button" data-go="you">How InvestIQ helps me ↓</button>
+        <p class="note">US history. The next fall may differ.</p>
+        <button class="next" type="button" data-go="you">Finish ↓</button>
       </div>
     </section>
   </div>
@@ -118,26 +123,32 @@
 
 <section class="you" id="you">
   <div class="wide">
-    <p class="step-n">Your plan, in short</p>
-    <h2>How InvestIQ helps you</h2>
-    <ol class="answers">
-      <li><h3>Know where you stand</h3><p id="y-track"></p></li>
-      <li><h3>Find what helps most</h3><p id="y-help"></p></li>
-      <li><h3>Stay steady in bad years</h3><p id="y-calm"></p></li>
-    </ol>
-    <p class="lead">Come back when your life changes, or when markets fall and you feel like selling. No account needed: this link holds your numbers, so only share it with people you trust.</p>
+    <h2>How Invest IQ helps you</h2>
+    <dl class="answers">
+      <div><dt>Where you stand</dt><dd id="y-track"></dd></div>
+      <div><dt>What helps most</dt><dd id="y-help"></dd></div>
+      <div><dt>When markets fall</dt><dd id="y-calm"></dd></div>
+    </dl>
+    <h3>Go further with the tools</h3>
+    <nav class="tools" aria-label="More tools">
+      <a href="lab.html#calculator">Savings growth</a>
+      <a href="lab.html#feetax">Fees and tax</a>
+      <a href="lab.html#portfolio">My portfolio</a>
+      <a href="lab.html">All tools →</a>
+    </nav>
+    <p class="note">Your link holds your numbers. Come back any time.</p>
     <p class="url" id="url"></p>
-    <p class="row"><button class="go" type="button" id="copy">Save my plan link</button><button class="line" type="button" id="share" hidden>Share it</button><button class="line" type="button" id="forget">Forget my numbers</button></p>
+    <p class="row"><button class="go" type="button" id="copy">Save my plan</button><button class="line" type="button" id="share" hidden>Share</button><button class="line" type="button" id="forget">Forget me</button></p>
     <p class="note" id="kept" role="status"></p>
-    <p class="note">InvestIQ is for learning. It isn’t financial advice.</p>
+    <p class="note">For learning. Not financial advice.</p>
   </div>
 </section>
 
 <section class="detail">
   <div class="wide">
-    <h2>Want the detail?</h2>
+    <h2>More detail</h2>
   </div>
-  <details id="d-future"><summary>1,000 possible futures from 2027</summary>
+  <details id="d-future"><summary>1,000 possible futures</summary>
     <div class="inner wide" id="future">
       <div class="pick" id="f-pick" role="group" aria-label="Choose a kind of future"><button type="button" data-f="past">Like the past</button><button type="button" data-f="weak">Weaker returns</button><button type="button" data-f="crash">A crash</button></div>
         <p id="f-what"></p>
@@ -148,7 +159,7 @@
         <details class="guide"><summary>How are these made?</summary><p>We cut history into five-year pieces and shuffle them into 1,000 new orders. This is called Monte Carlo. It can’t show anything worse than those pieces, and it ignores how expensive shares are today. Use it to compare plans, not as your real odds.</p></details>
     </div>
   </details>
-  <details id="d-money"><summary>Where your money comes from, month by month</summary>
+  <details id="d-money"><summary>Monthly income</summary>
     <div class="uk" id="money">
   <div class="wide">
         <p class="lead">After you stop work, money can come from three places:</p>
@@ -165,7 +176,7 @@
 </div>
 
   </details>
-  <details id="d-how"><summary>How it works, and where it’s wrong</summary>
+  <details id="d-how"><summary>How it works</summary>
     <div class="how">
   <div class="wide">
         <div class="qa">
@@ -182,7 +193,7 @@
   </details>
 </section>
 </main>
-<footer><p>InvestIQ by <a href="https://pablomartinezpancorbo.github.io/">Pablo Martinez Pancorbo</a></p><p><a href="lab.html">The Lab: calculators and lessons</a> · <a href="https://github.com/PabloMartinezPancorbo/investment-tooling">Source and tests</a></p></footer>
+<footer><p>Invest IQ by <a href="https://pablomartinezpancorbo.github.io/">Pablo Martinez Pancorbo</a></p><p><a href="lab.html">All tools and lessons</a> · <a href="https://github.com/PabloMartinezPancorbo/investment-tooling">Source and tests</a></p></footer>
 <script src="src/life-engine.js"></script>
 <script type="module" src="src/page.js"></script>
 </body>

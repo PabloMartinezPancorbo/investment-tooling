@@ -1,4 +1,4 @@
-/* InvestIQ research engine. Annual inputs are decimal rates. */
+/* Invest IQ research engine. Annual inputs are decimal rates. */
 (function(root){
 'use strict';
 function rng(seed){let s=seed>>>0;return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return (s+.5)/4294967296;};}

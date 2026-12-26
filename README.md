@@ -1,12 +1,12 @@
-# InvestIQ
+# Invest IQ
 
 **Live your retirement through every market since 1871.** Say your age, your savings and what you plan to do, and see one ridge for every starting year in history. See the smallest change that saves a plan, or how much room it has to spare, then live through 1929, 1973 or 2008.
 
-[Open InvestIQ](https://pablomartinezpancorbo.github.io/investment-tooling/)
+[Open Invest IQ](https://pablomartinezpancorbo.github.io/investment-tooling/)
 
 ## What it does
 
-InvestIQ answers three questions: **Am I on track? What would help me most? What will I do when markets fall?**
+Invest IQ answers three questions: **Am I on track? What would help me most? What will I do when markets fall?**
 
 - **What would help you most.** The monthly spending that lasted in every past case, and what saving more, working a year longer or paying lower charges would each add.
 - **155 histories at once.** Your plan is lived from January of every year from 1871, month by month, after inflation.
@@ -16,7 +16,7 @@ InvestIQ answers three questions: **Am I on track? What would help me most? What
 - **Keeping calm.** How often a mix like yours fell by a fifth, how long it took to come back, and what selling would have done.
 - **What could you change.** The smallest single change to retirement age, spending or saving that would have been enough, or, if the plan already lasts, how far each can go.
 - **No account, and nothing sent.** A plan is stored on your device and in a link you can copy.
-- **The Lab** (`lab.html`) holds the original calculators, research tools and lessons.
+- **The Lab** (`lab.html`) holds the original calculators, research tools and lessons, styled by `lab.css` to match.
 
 ## How the model works
 
@@ -54,4 +54,4 @@ The Lab still loads React, Babel, Chart.js and fonts from public CDNs. The main 
 
 ## Credits
 
-Market data prepared by [Robert Shiller](https://shillerdata.com/), from [datasets/s-and-p-500](https://github.com/datasets/s-and-p-500) (PDDL). [three.js](https://threejs.org/) (MIT). Bodoni Moda and Hanken Grotesk (SIL Open Font License). Code under the MIT License.
+Market data prepared by [Robert Shiller](https://shillerdata.com/), from [datasets/s-and-p-500](https://github.com/datasets/s-and-p-500) (PDDL). [three.js](https://threejs.org/) (MIT). Inter and Hanken Grotesk (SIL Open Font License). Code under the MIT License.

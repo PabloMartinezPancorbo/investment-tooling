@@ -2,7 +2,7 @@ const L = window.InvestIQLife, $ = i => document.getElementById(i), calm = match
 const NF = n => Math.round(n).toLocaleString('en-GB'), near = n => { const a = Math.abs(n); return a >= 1e6 ? '£' + (n / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace(/\.0$/, '') + ' million' : a >= 1e4 ? '£' + NF(Math.round(n / 1e3) * 1e3) : '£' + NF(Math.round(n / 100) * 100) };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], when = (start, m) => MONTHS[m % 12] + ' ' + (start + Math.floor(m / 12)), pct = x => Math.round(x * 100) + '%';
 const EXAMPLE = { ...L.DEFAULTS, spend: 2700 };
-const PAST = { 1929: 'Shares have been rising for years. A huge crash is nine months away.', 1973: 'Oil is about to get expensive, and prices in shops will soar.', 2008: 'Big banks are about to fail.' };
+const PAST = { 1929: 'A great crash is coming.', 1973: 'Oil shock and soaring prices ahead.', 2008: 'Banks are about to fail.' };
 
 const E = L.make(await (await fetch('data/history.json')).json()), store = { get() { try { return localStorage.getItem(KEY) } catch { return null } }, set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY) } catch { } } };
 let mine = L.decode(location.hash) || L.decode(store.get()), base = mine || L.clean(EXAMPLE), plan = base, res = E.all(plan), picks = E.pick(res), sel = picks.worst ?? 1929, custom = null, land = null, shown = null, run_ = null, playing = 0, played = 1;
@@ -11,7 +11,7 @@ let mine = L.decode(location.hash) || L.decode(store.get()), base = mine || L.cl
 try { const { landscape } = await import('./landscape.js'); land = window.LAND = landscape($('land'), res.runs.length, L.FROM, calm); land.scale(res.runs); land.set(res); land.reveal = 1 } catch (e) { console.warn(e); document.body.classList.add('nogl') }
 
 // ---------- applying a plan
-const fill = () => { const off = base.retire <= base.age; $('q-age').value = base.age; $('q-pot').value = NF(base.pot); $('q-spend').value = NF(base.spend); $('q-retire').value = off ? Math.min(85, base.age + 1) : base.retire; $('q-save').value = NF(base.save); $('q-stopped').checked = off; stopped(); pressed(); $('note').textContent = mine ? 'These are your numbers. They stay on this device.' : 'These are example numbers. Use yours: they stay on this device.' };
+const fill = () => { const off = base.retire <= base.age; $('q-age').value = base.age; $('q-pot').value = NF(base.pot); $('q-spend').value = NF(base.spend); $('q-retire').value = off ? Math.min(85, base.age + 1) : base.retire; $('q-save').value = NF(base.save); $('q-stopped').checked = off; stopped(); pressed(); $('note').textContent = mine ? 'Your numbers. They stay on this device.' : 'Example numbers. Yours stay on this device.' };
 const link = () => location.href.split('#')[0] + '#' + L.encode(plan);
 function use(p, { own = true, fresh = false } = {}) {
   plan = L.clean(p); res = E.all(plan); picks = E.pick(res); if (fresh) { base = plan; custom = null; sel = picks.worst ?? 1929; land?.scale(res.runs) } land?.set(res);
@@ -33,20 +33,20 @@ function story(y) {
   const r = E.live(plan, y, true), m = r.monthly, ix = r.index, n = m.length - 1, stop = r.failAge === null ? n : (r.failAge - plan.age) * 12, age = i => plan.age + Math.floor(i / 12), out = [];
   const deepest = to => { let peak = 0, best = { fall: 0 }; for (let i = 0; i <= to; i++) { if (ix[i] > ix[peak]) peak = i; const f = 1 - ix[i] / ix[peak]; if (f > best.fall) best = { fall: f, i, peak } } return best }; // market falls only, before any spending
   const early = deepest(Math.min(stop, 120)), ever = deepest(stop);
-  out.push({ at: .02, text: PAST[y] || (y === picks.worst ? 'This was the worst time to start your plan.' : 'You don’t know what’s coming. Nobody did.') });
-  if (early.fall > .05) { out.push({ at: early.i / n, text: `${when(y, early.i)}, age ${age(early.i)}: your investments have fallen ${pct(early.fall)}. You have ${near(m[early.i])}.` }); let back = -1; for (let i = early.i; i <= stop; i++) if (ix[i] >= ix[early.peak]) { back = i; break } if (back > 0) out.push({ at: back / n, text: `By ${when(y, back)} they have recovered.` }) }
-  else out.push({ at: .1, text: 'No big fall in your first ten years.' });
-  if (ever.fall > early.fall + .1) out.push({ at: ever.i / n, text: `Later, a bigger fall: ${pct(ever.fall)} by ${when(y, ever.i)}, when you’re ${age(ever.i)}.` });
-  const spa = L.statePensionAge(plan.age), f = r.failAge; let end;
-  if (r.state === 'failed') end = r.why === 'locked' ? `In ${y + f - plan.age} you’re ${f} and can’t pay the bills. The rest is locked in your pension until 57.` : `In ${y + f - plan.age}, at ${f}, the money runs out. ${f >= spa ? 'From here you’d have only the State Pension.' : `Your State Pension doesn’t start until ${spa}.`}`;
-  else if (r.state === 'lasted') end = `At age ${L.END} you still have ${near(r.end)}.`; else end = `Today, in this story, you’d be ${age(n)} with ${near(m[n])}. We don’t know the rest yet.`;
+  out.push({ at: .02, text: PAST[y] || (y === picks.worst ? 'Your worst possible start.' : 'Nobody knows what’s next.') });
+  if (early.fall > .05) { out.push({ at: early.i / n, text: `Age ${age(early.i)}: down ${pct(early.fall)}, ${near(m[early.i])} left.` }); let back = -1; for (let i = early.i; i <= stop; i++) if (ix[i] >= ix[early.peak]) { back = i; break } if (back > 0) out.push({ at: back / n, text: `Recovered at ${age(back)}.` }) }
+  else out.push({ at: .1, text: 'No big early fall.' });
+  if (ever.fall > early.fall + .1) out.push({ at: ever.i / n, text: `Age ${age(ever.i)}: down ${pct(ever.fall)}.` });
+  const f = r.failAge; let end;
+  if (r.state === 'failed') end = r.why === 'locked' ? `Age ${f}: cash gone, pension locked until 57.` : `Money runs out at ${f}.`;
+  else if (r.state === 'lasted') end = `At ${L.END}: ${near(r.end)} left.`; else end = `Today, age ${age(n)}: ${near(m[n])}.`;
   out.push({ at: r.state === 'failed' ? Math.min(.985, stop / n) : .97, text: end, end: r.state }); return { r, beats: out.sort((a, b) => a.at - b.at) }
 }
 const years = () => [...new Set([1929, 1973, 2008, custom ?? picks.worst ?? 1966])];
 function reveal(p) { prog = p; if (run_) for (const b of run_.beats) b.p.classList.toggle('on', p >= b.at - .012); if (land && scene === 'flight') { land.head = p; land.dirty = 1 } }
 function stopPlay() { cancelAnimationFrame(playing); playing = 0; $('play').textContent = run_ && played ? 'Play it' : 'Show the ending' }
 function show(y) {
-  stopPlay(); shown = y; run_ = story(y); const box = $('beats'); box.innerHTML = `<p class="when">Imagine you start in January ${y}. Money is shown at today’s prices.</p>`; for (const b of run_.beats) { const p = document.createElement('p'); p.className = 'beat ' + (b.end ? 'end ' + b.end : ''); p.textContent = b.text; box.append(p); b.p = p }
+  stopPlay(); shown = y; run_ = story(y); const box = $('beats'); box.innerHTML = `<p class="when">You start in ${y}.</p>`; for (const b of run_.beats) { const p = document.createElement('p'); p.className = 'beat ' + (b.end ? 'end ' + b.end : ''); p.textContent = b.text; box.append(p); b.p = p }
   for (const b of $('pick').children) b.setAttribute('aria-pressed', +b.dataset.y === y); played = 1; reveal(1); $('play').textContent = 'Play it'; if (land && scene === 'flight') { land.fly(run_.r); land.head = prog; land.dirty = 1 }
 }
 function play() {
@@ -62,21 +62,21 @@ function buildStory() {
 }
 
 // ---------- what could you change
-const SL = [['retire', 'Age you stop work', () => plan.age, () => Math.max(75, plan.age), 1, v => v, 1], ['spend', 'Spending each month', () => 500, () => Math.max(6000, base.spend * 1.5), 25, v => '£' + NF(v), 100], ['save', 'Saving each month', () => 0, () => Math.max(3000, base.save), 25, v => '£' + NF(v), 100], ['stocks', 'Savings in shares', () => 0, () => 100, 5, v => v + '%', 10]];
+const SL = [['retire', 'Stop work at', () => plan.age, () => Math.max(75, plan.age), 1, v => v, 1], ['spend', 'Spend a month', () => 500, () => Math.max(6000, base.spend * 1.5), 25, v => '£' + NF(v), 100], ['save', 'Save a month', () => 0, () => Math.max(3000, base.save), 25, v => '£' + NF(v), 100], ['stocks', 'Savings in shares', () => 0, () => 100, 5, v => v + '%', 10]];
 const UKSL = [['pension', 'Savings held in a pension (the rest in ISAs)', () => 0, () => 100, 5, v => v + '%', 10], ['state', 'How much of the full State Pension you’ll get', () => 0, () => 100, 5, v => v + '%', 10], ['fee', 'Yearly charges', () => 0, () => 2, .1, v => v.toFixed(1) + '%', .1]];
 for (const [box, list] of [['sliders', SL], ['ukset', UKSL]]) for (const [k, name, lo, hi, step, , nudge] of list) {
-  const l = document.createElement('div'); l.className = 'sl'; l.id = 'c-' + k; l.innerHTML = `<label for="s-${k}">${name}</label><span class="step"><button type="button" aria-label="${name}: less">−</button><b></b><button type="button" aria-label="${name}: more">+</button></span><input type="range" step="${step}" id="s-${k}">`; $(box).append(l); if (k === 'stocks') l.querySelector('label').insertAdjacentHTML('beforeend', '<small>Rest in government bonds</small>');
+  const l = document.createElement('div'); l.className = 'sl'; l.id = 'c-' + k; l.innerHTML = `<label for="s-${k}">${name}</label><span class="step"><button type="button" aria-label="${name}: less">−</button><b></b><button type="button" aria-label="${name}: more">+</button></span><input type="range" step="${step}" id="s-${k}">`; $(box).append(l); if (k === 'stocks') l.querySelector('label').insertAdjacentHTML('beforeend', '<small>Rest in bonds</small>');
   const set = v => use({ ...plan, [k]: v }, { own: !!mine }); l.lastChild.addEventListener('input', e => set(+e.target.value));
   l.querySelectorAll('button').forEach((b, i) => b.onclick = () => set(Math.round(Math.min(hi(), Math.max(lo(), plan[k] + (i ? nudge : -nudge))) * 100) / 100))
 }
 function levers() {
   for (const [k, , lo, hi, , f] of [...SL, ...UKSL]) { const i = $('s-' + k), box = $('c-' + k); i.min = lo(); i.max = hi(); i.value = plan[k]; box.querySelector('b').textContent = f(plan[k]); i.setAttribute('aria-valuetext', f(plan[k])); if (k === 'save') box.hidden = plan.age >= plan.retire }
-  $('l-n').textContent = `${res.lasted} of ${res.total}`; $('l-of').textContent = `tries lasted to age ${L.END}`; $('levers').classList.toggle('poor', res.rate < .8); $('undo').hidden = L.encode(plan) === L.encode(base); clearTimeout(levers.t); levers.t = setTimeout(advise, 120)
+  $('l-n').textContent = `${res.lasted} of ${res.total}`; $('l-of').textContent = `tests lasted`; $('levers').classList.toggle('poor', res.rate < .8); $('undo').hidden = L.encode(plan) === L.encode(base); clearTimeout(levers.t); levers.t = setTimeout(advise, 120)
 }
 function advise() {
   const box = $('rescue'); box.innerHTML = ''; const p = document.createElement('p'), d = document.createElement('div'); box.append(p, d); const full = res.rate === 1, goal = full || res.rate >= .95 ? 1 : .95, opts = [], per = n => `£${NF(n)}`;
-  if (full) { const r = E.spare(plan, 1); if (r.retire) opts.push([`Stop work at ${r.retire}`, { retire: r.retire }]); if (r.spend) opts.push([`Spend ${per(r.spend - plan.spend)} more a month`, { spend: r.spend }]); if (r.save !== null) opts.push([`Save ${per(plan.save - r.save)} less a month`, { save: r.save }]); p.textContent = opts.length ? 'You have money to spare. Any one of these still works every time, but leaves nothing for surprises:' : 'Your plan worked every time.' }
-  else { const r = E.rescue(plan, goal); if (r.retire) opts.push([`Stop work at ${r.retire}`, { retire: r.retire }]); if (r.spend) opts.push([`Spend ${per(plan.spend - r.spend)} less a month`, { spend: r.spend }]); if (r.save) opts.push([`Save ${per(r.save - plan.save)} more a month`, { save: r.save }]); p.textContent = opts.length ? `${opts.length > 1 ? 'Any one of these' : 'This change'} makes your money last ${goal === 1 ? 'every time' : 'at least 95 times in 100'}:` : 'One change is not enough. Try two or three together.' }
+  if (full) { const r = E.spare(plan, 1); if (r.retire) opts.push([`Stop work at ${r.retire}`, { retire: r.retire }]); if (r.spend) opts.push([`Spend ${per(r.spend - plan.spend)} more`, { spend: r.spend }]); if (r.save !== null) opts.push([`Save ${per(plan.save - r.save)} less`, { save: r.save }]); p.textContent = opts.length ? 'Room to spare. Any one still works:' : 'Worked every time.' }
+  else { const r = E.rescue(plan, goal); if (r.retire) opts.push([`Stop work at ${r.retire}`, { retire: r.retire }]); if (r.spend) opts.push([`Spend ${per(plan.spend - r.spend)} less`, { spend: r.spend }]); if (r.save) opts.push([`Save ${per(r.save - plan.save)} more`, { save: r.save }]); p.textContent = opts.length ? `${opts.length > 1 ? 'Any one' : 'This'} ${goal === 1 ? 'fixes it' : 'gets you to 95 in 100'}:` : 'Change two or three things.' }
   d.tabIndex = -1; for (const [t, c] of opts) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => use({ ...plan, ...c }, { own: !!mine }); d.append(b) }
 }
 $('undo').onclick = () => use(base, { own: !!mine });
@@ -106,28 +106,27 @@ $('hist').onchange = incomeChart;
 // ---------- everything that depends on the plan
 function draw() {
   const lost = res.total - res.lasted, q = res.rate;
-  $('v-head').textContent = !lost ? 'Yes, you’re on track' : q >= .95 ? 'Nearly there' : 'Not yet';
+  $('v-head').textContent = !lost ? 'Yes' : q >= .95 ? 'Nearly' : 'Not yet';
   $('verdict').classList.toggle('poor', q < .8); $('count').textContent = `“${res.lasted} of ${res.total}”`;
-  $('v-text').textContent = !lost ? `Your money would have lasted to ${L.END} in all ${res.total} past cases we tested.` : `Your money would have lasted to ${L.END} in ${res.lasted} of ${res.total} past cases we tested.`;
+  $('v-text').textContent = !lost ? `Lasted to ${L.END} in all ${res.total} past tests.` : `Lasted to ${L.END} in ${res.lasted} of ${res.total} past tests.`;
   const y = $('year'); y.min = L.FROM; y.max = E.lastStart; y.value = sel; buildStory(); year(); money(); if ($('d-future').open) future(); help(); levers(); nerves(); summary(); uk(); $('url').textContent = link(); $('kept').textContent = ''; axes(); scroll()
 }
 
 // ---------- how much you could have
 function money() {
   const work = plan.age < plan.retire, k = work ? plan.retire - plan.age : Math.min(10, L.END - plan.age), at = plan.age + k, r = E.range(plan, k), paid = plan.pot + (work ? plan.save * 12 * k : 0);
-  $('r-head').textContent = `How much could you have at ${at}?`;
-  $('r-text').textContent = `We looked at ${r.n} past stretches of ${k} ${k === 1 ? 'year' : 'years'}${work ? `, with you saving £${NF(plan.save)} a month` : `, with you spending £${NF(plan.spend)} a month`}.`;
-  const rows = [['Worst', r.low.money, 'worst'], ['Middle', r.mid.money, ''], ['Best', r.high.money, ''], ...(work ? [['You paid in', paid, 'paid']] : [['You have now', paid, 'paid']])], top = Math.max(...rows.map(x => x[1]), 1);
-  $('r-bars').innerHTML = rows.map(([n, v, c]) => `<div class="${c}"><dt>${n}</dt><dd>${near(v)}</dd><i style="width:${v / top * 100}%"></i></div>`).join('');
-  $('r-note').textContent = !work ? '' : r.low.money < paid ? `In the worst case (starting ${r.low.year}) you’d have less than you paid in.` : 'Even in the worst case you’d have more than you paid in.'
+  $('r-step').textContent = `At ${at}, you could have`; $('r-head').textContent = near(r.mid.money);
+  $('r-text').textContent = 'Typical result, in today’s money.';
+  const rows = [['Worst', r.low.money, 'worst'], ['Best', r.high.money, ''], [work ? 'You paid in' : 'You have now', paid, 'paid']], top = Math.max(...rows.map(x => x[1]), 1);
+  $('r-bars').innerHTML = rows.map(([n, v, c]) => `<div class="${c}"><dt>${n}</dt><dd>${near(v)}</dd><i style="width:${v / top * 100}%"></i></div>`).join('')
 }
 function nerves() {
   const f = E.falls(plan), box = $('n-sold'); box.innerHTML = '';
-  if (plan.stocks < 10 || !f.count) { $('n-falls').textContent = plan.stocks < 10 ? 'You have almost nothing in shares, so there is little to sell. Bonds can still fall.' : 'Savings mixed like yours have not fallen by a fifth since 1871.'; return }
-  const yrs = x => Math.round(x), open = f.count - f.recovered;
-  $('n-falls').textContent = `Since 1871, savings mixed like yours (${plan.stocks}% shares) fell by a fifth or more ${f.count} ${f.count === 1 ? 'time' : 'times'}. ${f.recovered ? `${f.recovered === f.count ? 'Every time' : f.recovered + ' of those times'} they got back to where they were, after ${yrs(f.shortest) === yrs(f.longest) ? yrs(f.longest) : yrs(f.shortest) + ' to ' + yrs(f.longest)} years.` : ''} ${open ? 'The latest fall hasn’t got back yet.' : ''}`;
-  const n = f.sold[0].n; if (!n) return; const share = f.sold.reduce((a, s) => a + s.worse, 0) / (n * f.sold.length);
-  box.innerHTML = `<h3>${share > .6 ? 'Selling in a fall usually cost money' : share < .4 ? 'Selling in a fall often helped' : 'Selling in a fall went both ways'}</h3><p>Say you moved your shares into bonds after the fall, then bought back later. Ten years after the fall, you’d have been worse off than if you had waited:</p><dl class="sold">${f.sold.map(s => `<div><dt>Bought back after ${s.wait / 12} ${s.wait === 12 ? 'year' : 'years'}</dt><dd>${s.worse} of ${s.n} times</dd></div>`).join('')}</dl><p>If a fall like this would worry you a lot, try fewer shares under question 2 and see what changes.</p>`
+  if (plan.stocks < 10 || !f.count) { $('n-head').textContent = 'Little to sell'; $('n-falls').textContent = plan.stocks < 10 ? 'You hold almost no shares. Bonds can still fall.' : 'No fall of 20% or more since 1871.'; return }
+  const yrs = x => Math.round(x), open = f.count - f.recovered, n = f.sold[0].n, share = n ? f.sold.reduce((a, s) => a + s.worse, 0) / (n * f.sold.length) : .5;
+  $('n-head').textContent = share > .6 ? 'It usually cost money' : share < .4 ? 'It often helped' : 'It went both ways';
+  $('n-falls').textContent = `${f.count} ${f.count === 1 ? 'fall' : 'falls'} of 20%+ since 1871. ${f.recovered ? `${f.recovered === f.count ? 'All' : f.recovered} recovered, in ${yrs(f.shortest) === yrs(f.longest) ? yrs(f.longest) : yrs(f.shortest) + '–' + yrs(f.longest)} years.` : ''}${open ? ` ${open} still ${open === 1 ? 'hasn’t' : 'haven’t'}.` : ''}`;
+  if (n) box.innerHTML = `<p>Worse off than waiting, if you bought back after:</p><dl class="sold">${f.sold.map(s => `<div><dt>${s.wait / 12} ${s.wait === 12 ? 'year' : 'years'}</dt><dd>${s.worse} of ${s.n} times</dd></div>`).join('')}</dl>`
 }
 
 // ---------- made-up futures from today
@@ -137,9 +136,9 @@ function future() {
   const work = plan.age < plan.retire, [what, how] = KINDS[kind]; ahead = E.futures(plan, how);
   for (const b of $('f-pick').children) b.setAttribute('aria-pressed', b.dataset.f === kind);
   $('f-what').textContent = !work && kind === 'crash' ? 'Shares lose 35% in the next year.' : what;
-  $('f-score').textContent = `Your money lasted to ${L.END} in ${ahead.lasted === ahead.runs ? 'all' : NF(ahead.lasted) + ' of'} ${NF(ahead.runs)} made-up futures.`; $('d-future').classList.toggle('poor', ahead.lasted < ahead.runs * .8);
+  $('f-score').textContent = `Lasted in ${ahead.lasted === ahead.runs ? 'all' : NF(ahead.lasted) + ' of'} ${NF(ahead.runs)}.`; $('d-future').classList.toggle('poor', ahead.lasted < ahead.runs * .8);
   const k = work ? plan.retire - plan.age : Math.min(10, L.END - plan.age);
-  $('f-text').textContent = `At ${plan.age + k}, the middle future has ${near(ahead.mid[k])}. 1 in 10 has less than ${near(ahead.low[k])}, and 1 in 10 has more than ${near(ahead.high[k])}. These are today’s prices.`;
+  $('f-text').textContent = `At ${plan.age + k}: typically ${near(ahead.mid[k])} (${near(ahead.low[k])} to ${near(ahead.high[k])}).`;
   fan()
 }
 function fan() {
@@ -154,21 +153,20 @@ function fan() {
 for (const b of $('f-pick').children) b.onclick = () => { kind = b.dataset.f; future() };
 
 // ---------- what would help most, and the short version
-const DO = { retire: c => `Work one year longer, to ${c.retire}`, save: () => 'Save £200 more a month', fee: c => `Pay lower charges: ${c.fee.toFixed(1)}% a year, not ${plan.fee.toFixed(1)}%` };
+const DO = { retire: c => `Work to ${c.retire}`, save: () => 'Save £200 more', fee: c => `Cut fees to ${c.fee.toFixed(1)}%` };
 let top = null;
 function help() {
-  const h = E.helps(plan), gap = plan.spend - h.safe, useful = h.changes.filter(c => c.gain > 0), best = useful[0] || null, retired = plan.age >= plan.retire; top = { ...h, gap, best, fix: retired ? 'spend less' : 'spend less, work longer, or both' };
-  $('h-head').textContent = gap <= 0 ? 'You don’t need to change anything' : best && best.gain >= gap ? DO[best.key](best.change) : retired ? 'Spending less helps most' : 'No small change is enough';
-  $('h-text').textContent = gap <= 0 ? `You plan to spend £${NF(plan.spend)} a month. In every past case you could have spent up to £${NF(h.safe)}.` : `In every past case you could have spent £${NF(h.safe)} a month. You plan £${NF(plan.spend)}, which is £${NF(gap)} more.`;
-  $('h-intro').textContent = !useful.length ? '' : gap <= 0 ? 'If you want even more room, this is what each change adds:' : 'What each change adds to the amount you could safely spend:';
-  $('h-list').innerHTML = useful.map((c, i) => `<li${!i ? ' class="best"' : ''}><span>${DO[c.key](c.change)}${!i ? '<em>Helps most</em>' : ''}</span><b>+£${NF(c.gain)} a month</b></li>`).join('');
-  $('h-note').textContent = gap > 0 && !(best && best.gain >= gap) ? `To close the gap, ${top.fix}. Try it on the next screen.` : '“Safely” means it lasted in every past case. The future can be worse.'
+  const h = E.helps(plan), gap = plan.spend - h.safe, useful = h.changes.filter(c => c.gain > 0), best = useful[0] || null, retired = plan.age >= plan.retire; top = { ...h, gap, best };
+  $('h-head').textContent = gap <= 0 ? 'Nothing to change' : best && best.gain >= gap ? DO[best.key](best.change) : retired ? 'Spend less' : 'No single fix';
+  $('h-text').textContent = gap <= 0 ? `Safe to spend: £${NF(h.safe)} a month. You plan £${NF(plan.spend)}.` : `Safe to spend: £${NF(h.safe)} a month. You plan £${NF(plan.spend)}.`;
+  $('h-intro').textContent = useful.length ? 'Extra a month, if you:' : '';
+  $('h-list').innerHTML = useful.map((c, i) => `<li${!i ? ' class="best"' : ''}><span>${DO[c.key](c.change)}</span><b>+£${NF(c.gain)}</b></li>`).join('')
 }
 function summary() {
-  const lost = res.total - res.lasted, f = E.falls(plan);
-  $('y-track').textContent = !lost ? `On past markets your plan held up, in all ${res.total} cases.` : `Your plan lasted in ${res.lasted} of ${res.total} past cases, so it needs a change.`;
-  $('y-help').textContent = top.gap <= 0 ? `You have room to spare: up to £${NF(top.safe)} a month would have lasted.` : top.best && top.best.gain >= top.gap ? `${DO[top.best.key](top.best.change)}. It adds about £${NF(top.best.gain)} a month.` : `Close a gap of £${NF(top.gap)} a month: ${top.fix}.`;
-  $('y-calm').textContent = plan.stocks < 10 || !f.count ? 'Expect falls, and decide before one comes what you will do.' : `Expect big falls: a mix like yours had ${f.count} since 1871. ${(() => { const n = f.sold[0].n, x = n ? f.sold.reduce((a, s) => a + s.worse, 0) / (n * f.sold.length) : .5; return x > .6 ? 'Selling after one usually cost money.' : x < .4 ? 'Selling after one often helped.' : 'Selling after one went both ways.' })()}`
+  const lost = res.total - res.lasted, f = E.falls(plan), n = f.count ? f.sold[0].n : 0, x = n ? f.sold.reduce((a, s) => a + s.worse, 0) / (n * f.sold.length) : .5;
+  $('y-track').textContent = !lost ? 'On track' : `${res.lasted} of ${res.total} lasted`;
+  $('y-help').textContent = top.gap <= 0 ? 'Nothing to change' : top.best && top.best.gain >= top.gap ? DO[top.best.key](top.best.change) : `Close a £${NF(top.gap)} gap`;
+  $('y-calm').textContent = plan.stocks < 10 || !n ? 'Decide before it happens' : x > .6 ? 'Selling usually cost money' : x < .4 ? 'Selling often helped' : 'Selling went both ways'
 }
 $('d-future').addEventListener('toggle', () => { if ($('d-future').open) future() });
 $('d-money').addEventListener('toggle', () => { if ($('d-money').open) incomeChart() });
@@ -191,8 +189,8 @@ $('fly').onclick = () => { if (![1929, 1973, 2008].includes(sel)) custom = sel; 
 
 // ---------- keep it
 for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => $(b.dataset.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
-$('copy').onclick = async () => { try { await navigator.clipboard.writeText(link()); $('kept').textContent = 'Copied. Paste it somewhere safe, and it opens exactly this plan.' } catch { const r = document.createRange(); r.selectNodeContents($('url')); getSelection().removeAllRanges(); getSelection().addRange(r); $('kept').textContent = 'Your browser blocked copying, so the link is selected for you to copy.' } };
-if (navigator.share) { $('share').hidden = false; $('share').onclick = () => navigator.share({ title: 'My plan in InvestIQ', url: link() }).catch(() => { }) }
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(link()); $('kept').textContent = 'Copied. Paste it somewhere safe, and it opens exactly this plan.' } catch { $('url').classList.add('show'); const r = document.createRange(); r.selectNodeContents($('url')); getSelection().removeAllRanges(); getSelection().addRange(r); $('kept').textContent = 'Your browser blocked copying, so the link is selected for you to copy.' } };
+if (navigator.share) { $('share').hidden = false; $('share').onclick = () => navigator.share({ title: 'My plan in Invest IQ', url: link() }).catch(() => { }) }
 $('forget').onclick = () => { store.set(null); history.replaceState(null, '', location.pathname + location.search); mine = null; use(EXAMPLE, { own: false, fresh: true }); fill(); $('kept').textContent = 'Forgotten. This device no longer holds your numbers, but any link you copied still does.' };
 addEventListener('hashchange', () => { const p = L.decode(location.hash); if (p && L.encode(p) !== L.encode(plan)) { mine = p; use(p, { fresh: true }); fill() } });
 
@@ -200,7 +198,7 @@ addEventListener('hashchange', () => { const p = L.decode(location.hash); if (p 
 let scene = 'ask', flying = false, prog = 1; let list = [];
 function measure() { list = [...document.querySelectorAll('[data-scene]')] }
 function scroll() {
-  if (!list.length) return; const mid = innerHeight * .5; let s = list[0]; for (const e of list) if (e.getBoundingClientRect().top <= mid) s = e; const was = scene; scene = s.dataset.scene; document.body.classList.toggle('at-levers', scene === 'levers');
+  if (!list.length) return; const mid = innerHeight * .5; let s = list[0]; for (const e of list) if (e.getBoundingClientRect().top <= mid) s = e; const was = scene; scene = s.dataset.scene; document.body.classList.toggle('at-levers', scene === 'levers'); document.body.classList.toggle('at-ask', scene === 'ask'); document.body.classList.toggle('at-card', !!s.classList.contains('card')); if (land && land.aside !== (scene === 'ask')) { land.aside = scene === 'ask'; land.dirty = 1 }
   flying = scene === 'flight' && !!run_; if (was === 'flight' && scene !== 'flight' && playing) play();
   if (land) { land.focus = flying ? 1 : 0; if (flying) { land.fly(run_.r); land.head = prog } land.view = scene === 'levers' ? 'side' : scene === 'ask' ? 'ask' : 'front'; const sl = scene === 'verdict' ? sel - L.FROM : -1; if (land.sel !== sl) land.sel = sl; land.dirty = 1 } if (was !== scene) axes()
 }
